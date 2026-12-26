@@ -42,4 +42,6 @@ footer{width:max-content}
  body>canvas{transform:translateZ(0);will-change:transform}
  header,footer,aside{box-shadow:none}
 }
+pre{max-height:calc(100dvh - 165px);line-height:1.4}
+@media(max-height:510px){pre{columns:2;display:block;top:58px;max-height:calc(100dvh - 108px)}pre[hidden]{display:none}}
 

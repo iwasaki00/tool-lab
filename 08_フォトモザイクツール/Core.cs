@@ -11,7 +11,7 @@ using System.Web.Script.Serialization;
 
 public class Settings {
     public int Columns=40, Rows=30, Pixels=48, Tint=25, Limit=0, Distance=1, Seed=42, Mode=4, Background=-1;
-    public bool Fit=false;
+    public bool Fit=false,Strict=false;
     public long Memory { get { return 12L*Columns*Rows*Pixels*Pixels + 4096L*Columns*Rows + 128L*1048576; } }
     public void Validate(){
         if(Columns<1||Rows<1||Columns>400||Rows>400||Pixels<8||Pixels>512||

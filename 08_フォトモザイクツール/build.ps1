@@ -20,13 +20,13 @@ foreach($set in @('world10','world30','world100','photo13')){
         Copy-Item -LiteralPath $set -Destination $folder -Recurse -Force
         Copy-Item viewer\* $dest -Force
         $checks=Join-Path $dest 'checksums.json'
-        if(Test-Path $checks){
-            $list=Get-Content $checks -Encoding UTF8 -Raw | ConvertFrom-Json
-            foreach($file in Get-ChildItem viewer -File){
-                $list | Add-Member -NotePropertyName $file.Name -NotePropertyValue ((Get-FileHash $file.FullName).Hash.ToLowerInvariant()) -Force
+        $list=[ordered]@{}
+        foreach($file in Get-ChildItem $dest -File){
+            if($file.Name -ne 'checksums.json'){
+                $list[$file.Name]=(Get-FileHash -LiteralPath $file.FullName).Hash.ToLowerInvariant()
             }
-            [IO.File]::WriteAllText((Resolve-Path $checks),($list | ConvertTo-Json -Compress))
         }
+        [IO.File]::WriteAllText($checks,($list | ConvertTo-Json -Compress))
     }
 }
 if(Test-Path 'docs'){Copy-Item -LiteralPath docs -Destination $folder -Recurse -Force}

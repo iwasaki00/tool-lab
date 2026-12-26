@@ -76,6 +76,8 @@ partial class MainWindow:Form {
         header.Controls.AddRange(new Control[]{logo,Btn("目標画像",PickTarget,true),Btn("＋ 素材ファイル",PickFiles),Btn("＋ フォルダ",PickFolder),
             Btn("開く",OpenProject),Btn("設定保存",()=>Save("pml")),Btn("DEBUG LAB",DebugLab,true),Btn("エラー一覧",()=>ShowText("読み込みエラー",errors.Count==0?"なし":string.Join("\r\n",errors)))});
         header.Controls.Add(Btn("作品管理",Manage,true));
+        header.Controls.Add(Btn("かんたん作成",SimpleMode,true));
+        header.AutoScroll=true;
         sidebar=Strip(paper,0);sidebar.Dock=DockStyle.Left;sidebar.FlowDirection=FlowDirection.TopDown;sidebar.AutoScroll=true;sidebar.Width=321;sidebar.Padding=new Padding(12,6,0,10);
         Section("01    素材ライブラリ");
         count.AutoSize=false;count.Width=124;count.Height=25;count.TextAlign=ContentAlignment.MiddleLeft;
@@ -93,6 +95,8 @@ partial class MainWindow:Form {
         foreach(string ext in new[]{"PNG","JPEG","配置 JSON"})export.Controls.Add(Btn(ext,()=>Save(ext=="PNG"?"png":ext=="JPEG"?"jpg":"json")));
         sidebar.Controls.Add(export);
         Section("04    作品ネットワーク");
+        var quick=Strip(paper,44);quick.Dock=DockStyle.None;quick.Width=290;quick.Padding=Padding.Empty;
+        quick.Controls.Add(Btn("かんたん作成",SimpleMode,true));quick.Controls.Add(Btn("LAN 閲覧",()=>OpenViewer(this,null,true)));sidebar.Controls.Add(quick);
         var samples=Strip(paper,44);samples.Dock=DockStyle.None;samples.Width=290;samples.Padding=Padding.Empty;
         foreach(int n in new[]{10,30,100})samples.Controls.Add(Btn(n+" 作品",()=>OpenSample(n)));
         sidebar.Controls.Add(samples);
@@ -166,6 +170,22 @@ partial class MainWindow:Form {
         Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);
         using(var w=new MainWindow()){
             int exit=0;
+            if(args.Length==2&&args[0]=="--simple-test")w.Shown+=(s,e)=>w.BeginInvoke(new Action(async ()=>{
+                string dir=Path.GetFullPath(args[1]);
+                try{
+                    if(Directory.Exists(dir))throw new IOException("新しい試験フォルダが必要です");
+                    Directory.CreateDirectory(dir);
+                    Images.Cache=Path.Combine(dir,"cache");
+                    var project=await Task.Run(()=>Lab.Create(dir,60,CancellationToken.None,v=>{}));
+                    using(var shot=new Bitmap(w.Width,w.Height)){w.DrawToBitmap(shot,new Rectangle(0,0,w.Width,w.Height));shot.Save(Path.Combine(dir,"windows.png"));}
+                    using(var wizard=new Simple(w,dir)){
+                        wizard.Show(w);
+                        await wizard.Trial(Path.GetDirectoryName(project.Target),project.Target);
+                        wizard.Close();
+                    }
+                }catch(Exception ex){File.WriteAllText(Path.Combine(dir,"failure-"+Guid.NewGuid()+".txt"),ex.ToString());exit=1;}
+                w.Close();
+            }));
             if(args.Length==2&&args[0]=="--network-test")w.Shown+=(s,e)=>w.BeginInvoke(new Action(()=>{
                 try{w.NetworkCheck(args[1]);}catch(Exception ex){File.WriteAllText(Path.Combine(args[1],"error.txt"),ex.ToString());exit=1;}
                 w.Close();

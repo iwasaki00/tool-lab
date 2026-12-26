@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PHOTO MOSAIC LAB / v0.4.0　検証ギャラリー</title>
+<style>
+*{box-sizing:border-box}body{background:#0a111b;color:#e6eef5;font:16px/1.7 system-ui;margin:0}main{width:min(1100px,94vw);margin:5vh auto}b,a{color:#80edd0}h1{font-size:clamp(1.6rem,4vw,3.5rem);margin:.2em 0}h2{margin:2em 0 .5em}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:1rem}figure{margin:0;background:#172434;border-radius:14px;overflow:hidden}figcaption{padding:1em}video,img{width:100%;display:block;background:#060910;object-fit:contain}video{aspect-ratio:16/10}a{margin-right:1em}p{max-width:85ch}
+</style>
+<main>
+<b>PHOTO MOSAIC LAB　 /　 v0.4.0</b>
+<h1>GPU Infinite Art</h1>
+<p>最初の3本は左右比較です。後半は操作パネルを隠した鑑賞映像と操作例です。全て無音です。WebKit の計測とモバイル動画の端末エミュレーションは別試験です。</p>
+<section><figure><video controls preload="metadata" playsinline src="movies/01-render.mp4"></video><figcaption><b>01</b>　D と E の高精細ズーム</figcaption></figure>
+<figure><video controls preload="metadata" playsinline src="movies/02-detail.mp4"></video><figcaption><b>02</b>　中心のみと周辺高精細化</figcaption></figure>
+<figure><video controls preload="metadata" playsinline src="movies/03-motion.mp4"></video><figcaption><b>03</b>　従来と連続加減速</figcaption></figure>
+<figure><video controls preload="metadata" playsinline src="movies/04-INFINITE-FLIGHT.mp4"></video><figcaption><b>04</b>　INFINITE FLIGHT</figcaption></figure>
+<figure><video controls preload="metadata" playsinline src="movies/05-DREAM.mp4"></video><figcaption><b>05</b>　DREAM</figcaption></figure>
+<figure><video controls preload="metadata" playsinline src="movies/06-SPIRAL.mp4"></video><figcaption><b>06</b>　SPIRAL</figcaption></figure>
+<figure><video controls preload="metadata" playsinline src="movies/07-BOOMERANG.mp4"></video><figcaption><b>07</b>　BOOMERANG</figcaption></figure>
+<figure><video controls preload="metadata" playsinline src="movies/08-CINEMA-PRO.mp4"></video><figcaption><b>08</b>　CINEMA PRO</figcaption></figure>
+<figure><video controls preload="metadata" playsinline src="movies/09-touch.mp4"></video><figcaption><b>09</b>　モバイル操作・Chromium 合成タッチ</figcaption></figure>
+<figure><video controls preload="metadata" playsinline src="movies/10-simple.mp4"></video><figcaption><b>10</b>　かんたん作成・各ステップの画面記録</figcaption></figure></section>
+<h2>カメラの比較</h2>
+<p><a href="video/curve-0.webm">従来</a><a href="video/curve-1.webm">Smoothstep</a><a href="video/curve-2.webm">Cubic</a><a href="video/curve-3.webm">Spline</a><a href="video/curve-4.webm">連続加減速</a></p>
+<h2>実写真と色補正</h2>
+<p>上から100、500、1,000枚。左から0、25、50、75、100%。最下段は1,000枚での中央付近の切り抜きです。<a href="flowers/target.jpg">目標画像</a><a href="flowers/quality.csv">数値一覧</a></p>
+<a href="flowers/compare.png"><img src="flowers/compare.png" alt="花のモザイク15条件"></a>
+<p>目標写真 Samantha Forsberg ほか、TensorFlow Flowers、CC BY 2.0。切り抜き、縮小、色補正、再配置を行いました。<a href="flowers/CREDITS.txt">全撮影者・原典・ライセンス</a></p>
+<h2>画面と拡大結果</h2>
+<section><figure><a href="windows/windows.png"><img src="windows/windows.png" loading="lazy" alt="Windows 版"></a><figcaption>Windows 版</figcaption></figure><figure><a href="windows/step6.png"><img src="windows/step6.png" loading="lazy" alt="かんたん作成"></a><figcaption>かんたん作成</figcaption></figure><figure><a href="check4/web.png"><img src="check4/web.png" loading="lazy" alt="Web 版"></a><figcaption>Web 版</figcaption></figure><figure><a href="check4/lab.png"><img src="check4/lab.png" loading="lazy" alt="CAMERA LAB"></a><figcaption>CAMERA LAB</figcaption></figure><figure><a href="detail/D-center.png"><img src="detail/D-center.png" loading="lazy" alt="D 中心のみ"></a><figcaption>D 中心のみ</figcaption></figure><figure><a href="detail/D.png"><img src="detail/D.png" loading="lazy" alt="D 周辺も高精細"></a><figcaption>D 周辺も高精細</figcaption></figure><figure><a href="detail/A.png"><img src="detail/A.png" loading="lazy" alt="A"></a><figcaption>A</figcaption></figure><figure><a href="detail/E.png"><img src="detail/E.png" loading="lazy" alt="E"></a><figcaption>E</figcaption></figure></section>
+<p><a href="long/report.json">30分試験</a><a href="pc-final/data.jsonl">PC</a><a href="mobile-final/data.jsonl">WebKit</a><a href="windows/result.txt">Windows</a></p></main></html>

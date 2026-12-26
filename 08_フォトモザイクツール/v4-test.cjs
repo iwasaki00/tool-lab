@@ -93,6 +93,7 @@ async function checks({p,out,wait,log,browser,url}){
  log({reverse,restored:restored.textures,boomerang:true,free:true,fallback:true})
 }
 module.exports=async ctx=>{
+ if(ctx.task==='v4detail')return require('./detail4.cjs')(ctx)
  if(ctx.task==='v4checks')return checks(ctx)
  if(ctx.task==='v4video')return require('./video4.cjs')({...ctx,setup,start,desktop,portrait})
  return bench(ctx)

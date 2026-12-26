@@ -73,7 +73,7 @@ public static class Engine {
                                 if(pass==0&&o.Distance>0&&Near(grid,x,y,cols,o.Distance,i))continue;
                                 score=sum;best=i;
                             }
-                            if(pass==1)result.Relaxed++;
+                            if(pass==1){if(o.Strict)throw new Exception("近接条件を満たせません。素材を追加してください。");result.Relaxed++;}
                         }
                         grid[k]=best;counts[best]++;
                         Photo photo=photos[best];

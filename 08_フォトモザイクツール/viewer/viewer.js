@@ -16,8 +16,8 @@ const attempts=new Map(),blocked=new Set(),historyLimit=32
 let spilled=0,lost=0,recordKey='mosaic3:'+manifest.start,seq=Date.now()+'-',loaded=0
 const depth=()=>spilled+lost+stack.length
 const monitor=new Monitor(),camera=new Camera()
-let policy=profile(0,1),dpr=1,gpu=null,useGL=false,clip=null,lastUI=0,uiDirty=true,prevFrame=0
-let playingBack=false,replaySeed=0,randomState=0
+let policy=profile(0,1),dpr=1,gpu=null,useGL=false,clip=null,lastUI=0,uiDirty=true
+let playingBack=false,randomState=0
 const levelsByCell=new Map()
 const pref=$('#preset'),method=$('#method'),section=$('section'),debug=$('pre'),profileSelect=$('#profile')
 const speedControl=$('footer input'),around=$('#around')
@@ -170,10 +170,19 @@ function travel(dt,m){
    return
  }
  if(p==='BOOMERANG'&&depth()>=tune.turnEvery)camera.returning=true
+ if(camera.returning&&camera.rewind){
+   const saved=camera.rewind,src=works.get(id)
+   saved.t=Math.max(0,saved.t-dt*speed()*(tune.lowMotion?.55:1))
+   route={c:m.Cells[saved.cell],from:saved.from,t:saved.t}
+   box=camera.advance({route,dt:0,w:W,h:H,preset:p,speed:speed(),tune,base:base(id),aspect:src.width/src.height,ready:true,end:settings.end,depth:depth()})
+   direction=-1;focus={x:W/2,y:H/2}
+   if(saved.t<=0){camera.rewind=route=null;if(!stack.length)camera.returning=false}
+   return
+ }
  if(camera.returning){
-   if(!stack.length&&camera.reverse?.elapsed>=2400){camera.returning=false;camera.reverse=null;route=null;return}
+   if(!stack.length&&camera.reverse?.elapsed>=2400){camera.returning=false;camera.rewind=null;camera.reverse=null;route=null;return}
    const parent=stack.at(-1)
-   box=camera.retreat({dt,box,parent,w:W,h:H,speed:speed(),base:base(parent?.id||id)})
+   box=camera.retreat({dt,box,parent,w:W,h:H,speed:speed()*(tune.lowMotion?.55:1),base:base(parent?.id||id)})
    direction=-1;focus={x:W/2,y:H/2}
    return
  }
@@ -227,7 +236,7 @@ function dropArchive(){
   try{while(spilled)sessionStorage.removeItem(recordKey+seq+(--spilled))}catch{spilled=0}
 }
 let idleAt=0,lastSaved=0
-function wake(){document.body.classList.remove('quiet');idleAt=performance.now()}
+function wake(){if(document.body.classList.contains('quiet'))document.body.classList.remove('quiet');idleAt=performance.now()}
 function quiet(){document.body.classList.add('quiet');$('section').hidden=true}
 document.addEventListener('pointermove',wake)
 document.addEventListener('keydown',wake)
@@ -383,7 +392,7 @@ function resize(){
   W=w;H=h;canvas.width=w*d;canvas.height=h*d;g.setTransform(d,0,0,d,0,0)
   if(w!==oldW||h!==oldH)route=null;focus={x:W/2,y:H/2};dirty=true
 }
-function stop(){playingBack=camera.returning=false;camera.reverse=null;camera.spin=0;journey=paused=false;route=null;$('#auto').textContent='▶ AUTO JOURNEY'}
+function stop(){playingBack=camera.returning=false;camera.reverse=camera.rewind=null;camera.spin=0;journey=paused=false;route=null;$('#auto').textContent='▶ AUTO JOURNEY'}
 function reset(){
   stop();camera.reset();camera.angle=+$("#angle").value*Math.PI/180;dropArchive();lost=0;id=manifest.start;stack.length=0;box=base(id);focus={x:W/2,y:H/2}
   active=null;fade=direction=0;dirty=true
@@ -443,10 +452,17 @@ function ratio(b){return Math.min(b.w/W,b.h/H)}
 function render(dt){
   needed.clear();displayPx=0
   let parent=stack.at(-1)
-  if(parent&&direction<0&&ratio(rect(inverse(box,parent.rel),parent.tile))<settings.back){
+  if(parent&&!camera.rewind&&direction<0&&ratio(rect(inverse(box,parent.rel),parent.tile))<settings.back){
     const pw=works.get(parent.id)
     if(resource(pw.image)&&resource(pw.map)){pop();parent=stack.at(-1)}
     else{resource(pw.map);dirty=true}
+  }
+  if(journey&&!paused&&pref.value==='BOOMERANG'&&depth()>=tune.turnEvery)camera.returning=true
+  if(journey&&!paused&&camera.returning&&!camera.rewind&&parent?.path){
+    const pw=works.get(parent.id)
+    if(!resource(pw.image)||!resource(pw.map)){dirty=true;return}
+    camera.rewind=parent.path
+    pop();parent=stack.at(-1)
   }
   const w=works.get(id),map=resource(w.map),im=resource(mode===1?w.preview:w.image)
   if(!map||!im){phase='読込中';if(!available(id)){stop();note.textContent='読み込み失敗。初期位置に戻るか再読み込みしてください'}return}
@@ -501,7 +517,7 @@ function render(dt){
           phase=manual?'手動リンク':'重ね合わせ'
           setClip(b);draw(ci,cb,fade,c,c.TintPercent/100*(1-(mode>=3?smooth(fade):fade)));endClip()
           if(fade>=1&&direction>0&&r>=settings.end&&(!journey||!paused)){
-            const crossing=performance.now();camera.cross();pushFrame({id,cell:selection,tile,rel,crop:c.Crop,before:{...box},focus:{...focus},scale:box.w/base(id).w,fade,entry:cb.w/Math.min(W,H),aspect:cb.w/cb.h})
+            const crossing=performance.now();camera.cross();pushFrame({id,path:pref.value==='BOOMERANG'&&route?{from:route.from,t:route.t,cell:selection}:null,cell:selection,tile,rel,crop:c.Crop,before:{...box},focus:{...focus},scale:box.w/base(id).w,fade,entry:cb.w/Math.min(W,H),aspect:cb.w/cb.h})
             const un=inverse(cb,rel)
             performanceLog.drift=Math.hypot(un.x-box.x,un.y-box.y)
             performanceLog.scaleDelta=Math.abs(un.w/box.w-1)
@@ -622,7 +638,7 @@ $('#debug').onclick=()=>{section.hidden=true;uiDirty=true;$('pre').hidden=!$('pr
 $('#method').options[1].disabled=$('#method').options[2].disabled=!manifest.experiments
 $('#method').options[3].disabled=method.options[4].disabled=!manifest.detail
 $('#method').selectedIndex=mode
-$('#preset').onchange=()=>{route=null;dirty=true}
+$('#preset').onchange=()=>{camera.returning=false;camera.rewind=null;camera.reverse=null;route=null;dirty=true}
 window.addEventListener('pagehide',()=>{saveRecord();dropArchive()})
 method.onchange=()=>setMode(method.selectedIndex)
 profileSelect.onchange=()=>{monitor.switches++;selectPolicy();dirty=uiDirty=true}

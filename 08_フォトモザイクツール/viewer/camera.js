@@ -60,7 +60,7 @@ export class Camera{
   const intro=cinema?1250/t.center:0,origin=cinema?base:from
   const hold=cinema?intro+(p==='CINEMA'?800:1500):0
   const center=1450/t.pan
-  const flight=['INFINITE FLIGHT','ENDLESS','SPIRAL','DREAM'].includes(p)
+  const flight=t.curve!==0&&['INFINITE FLIGHT','ENDLESS','SPIRAL','DREAM'].includes(p)
   const lead=flight?0:center*.34
   const length=flight?3100:3400
   const progress=(route.t-hold-t.dwell-t.still-lead)/length
@@ -97,7 +97,9 @@ export class Camera{
   const f=smoother(clamp(r.elapsed/2400)),a=r.from
   const goal=parent?{x:base.x+parent.rel.x*base.w,y:base.y+parent.rel.y*base.h,w:base.w*parent.rel.w,h:base.h*parent.rel.h}:base
   const width=a.w*(goal.w/a.w)**f,height=a.h*(goal.h/a.h)**f
-  const coord=(k,d,n,size)=>n/2-((n/2-a[k])/a[d]*(1-f)+(n/2-goal[k])/goal[d]*f)*size
+  // Interpolate the visible centre in screen space. A distant endpoint in
+  // normalized coordinates can otherwise throw the shrinking image off screen.
+  const coord=(k,d,n,size)=>(a[k]+a[d]/2)*(1-f)+(goal[k]+goal[d]/2)*f-size/2
   return {x:coord('x','w',w,width),y:coord('y','h',h,height),w:width,h:height}
  }
 }

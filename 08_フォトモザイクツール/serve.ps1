@@ -3,6 +3,38 @@ $ErrorActionPreference='Stop'
 $root=(Resolve-Path -LiteralPath $Folder).Path
 if (!(Test-Path -LiteralPath (Join-Path $root 'manifest.json'))) {throw 'Missing manifest.json'}
 $types=@{'.js'='text/javascript';'.json'='application/json';'.html'='text/html';'.css'='text/css';'.jpg'='image/jpeg';'.png'='image/png'}
+$allowed=@{}
+foreach($name in @('index.html','style.css','viewer.js','gpu.js','camera.js','lab.js','manifest.json')){$allowed[$name]=$true}
+$index=Get-Content -LiteralPath (Join-Path $root 'manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+foreach($w in $index.works){
+  if($w.id -notmatch '^[0-9a-f]{32}$'){throw 'Invalid work ID'}
+  foreach($suffix in @('.jpg','.small.jpg','.json')){$allowed[$w.id+$suffix]=$true}
+  if($index.experiments){
+    if($w.width -gt 2048 -or $w.height -gt 2048){throw 'Invalid work size'}
+    for($x=0;$x -lt $w.width;$x+=256){
+      for($y=0;$y -lt $w.height;$y+=256){$allowed["$($w.id)-$($x/256)-$($y/256).jpg"]=$true}
+    }
+    $mapFile=Join-Path $root ($w.id+'.json')
+    if((Test-Path -LiteralPath $mapFile) -and !((Get-Item -LiteralPath $mapFile).Attributes -band [IO.FileAttributes]::ReparsePoint)){
+      $map=Get-Content -LiteralPath $mapFile -Encoding UTF8 -Raw | ConvertFrom-Json
+      foreach($p in $map.direct.PSObject.Properties){
+        if($p.Value -match '^[a-f0-9]{64}-[a-f0-9]{6}-[01]\.jpg$'){$allowed[$p.Value+'.png']=$true}
+      }
+    }
+  }
+}
+if($index.detail -eq 'detail.json'){
+  $allowed['detail.json']=$true
+  $detailFile=Join-Path $root 'detail.json'
+  if((Test-Path -LiteralPath $detailFile) -and !((Get-Item -LiteralPath $detailFile).Attributes -band [IO.FileAttributes]::ReparsePoint)){
+    $details=Get-Content -LiteralPath $detailFile -Raw -Encoding UTF8 | ConvertFrom-Json
+    foreach($p in $details.PSObject.Properties){
+      foreach($item in $p.Value){
+        if($item.src -match '^[a-f0-9]{64}-[a-f0-9]{6}-[01]-[0-9]+\.jpg$'){$allowed[$item.src]=$true}
+      }
+    }
+  }
+}
 $listener=[Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback,18433)
 try {$listener.Start()} catch {
   $listener=[Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback,0)
@@ -29,7 +61,7 @@ try {
         $file=Join-Path $root $name
         if($name -in @('index.html','style.css','viewer.js','gpu.js','camera.js','lab.js')){$file=Join-Path "$PSScriptRoot\viewer" $name}
         $ext=[IO.Path]::GetExtension($name)
-        if($types.ContainsKey($ext) -and (Test-Path -LiteralPath $file -PathType Leaf) -and !((Get-Item -LiteralPath $file).Attributes -band [IO.FileAttributes]::ReparsePoint)){
+        if($allowed.ContainsKey($name) -and $types.ContainsKey($ext) -and (Test-Path -LiteralPath $file -PathType Leaf) -and !((Get-Item -LiteralPath $file).Attributes -band [IO.FileAttributes]::ReparsePoint)){
           $status='200 OK';$mime=$types[$ext];$bytes=[IO.File]::ReadAllBytes($file)
         }
       }
