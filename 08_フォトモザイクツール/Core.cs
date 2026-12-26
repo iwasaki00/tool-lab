@@ -10,7 +10,7 @@ using System.Threading;
 using System.Web.Script.Serialization;
 
 public class Settings {
-    public int Columns=40, Rows=30, Pixels=48, Tint=25, Limit=0, Distance=1, Seed=42, Mode=2, Background=-1;
+    public int Columns=40, Rows=30, Pixels=48, Tint=25, Limit=0, Distance=1, Seed=42, Mode=4, Background=-1;
     public bool Fit=false;
     public long Memory { get { return 12L*Columns*Rows*Pixels*Pixels + 4096L*Columns*Rows + 128L*1048576; } }
     public void Validate(){
@@ -63,7 +63,7 @@ public static class Disk {
 }
 public static class Images {
     public static string Cache=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"PhotoMosaicLab","cache-v1");
-    static string Digest(Stream s,CancellationToken ct){
+    public static string Digest(Stream s,CancellationToken ct){
         using(var sha=SHA256.Create()){
             byte[] b=new byte[65536];int n;
             while((n=s.Read(b,0,b.Length))>0){ct.ThrowIfCancellationRequested();sha.TransformBlock(b,0,n,b,0);}
@@ -71,7 +71,11 @@ public static class Images {
             s.Position=0;return BitConverter.ToString(sha.Hash).Replace("-","").ToLowerInvariant();
         }
     }
-    static Image Decode(Stream s,Photo p){
+    public static Image Decode(Stream s,Photo p){
+        var header=new byte[12];int length=s.Read(header,0,header.Length);s.Position=0;
+        string magic=BitConverter.ToString(header);
+        if(length<8||!new[]{"FF-D8-FF","89-50-4E-47","42-4D","47-49-46-38","49-49-2A-00","4D-4D-00-2A","00-00-01-00"}.Any(magic.StartsWith))
+            throw new InvalidDataException("未対応の画像形式または画像以外のファイルです。");
         Image im=Image.FromStream(s,false,false);
         try{
             Guid f=im.RawFormat.Guid;
@@ -134,9 +138,13 @@ public static class Images {
             if(File.Exists(meta)&&File.Exists(thumb)){
                 try{
                     p=Disk.Read<Photo>(meta);
-                    using(var check=new Bitmap(thumb))if(check.Width!=128||p.Hash!=hash||p.Detail.Length!=16||p.Quad.Length!=4)throw new Exception();
+                    using(var check=new Bitmap(thumb))if(check.Width!=128||check.Height!=128||p.Id!=hash||p.Hash!=hash||p.Detail.Length!=16||p.Quad.Length!=4)throw new Exception();
                     hit=true;
-                }catch{p=null;}
+                }catch{
+                    p=null;
+                    string fallback=key+"_"+Guid.NewGuid().ToString("N");
+                    meta=fallback+".json";thumb=fallback+".png";
+                }
             }
             if(!hit){
                 p=new Photo{Id=hash,Hash=hash};

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PHOTO MOSAIC LAB • Infinite Zoom</title><link rel="stylesheet" href="style.css">
+<canvas tabindex="0" aria-label="モザイク。ホイールまたはピンチで拡大、ドラッグで移動"></canvas>
+<header><b>PHOTO MOSAIC LAB</b><span id="title"></span><span id="level"></span></header>
+<aside><button id="back">↶ 戻る</button><button id="home">初期位置</button><button id="full">全画面</button><button id="debug">DEBUG</button></aside>
+<pre hidden></pre><output>ホイール・ピンチで作品の中へ</output>
+<footer><button id="auto">▶ AUTO JOURNEY</button><button id="stop">■ 停止</button>
+<label>速度 <input type="range" min=".25" max="6" value="1" step=".25"></label>
+<select aria-label="描画方式"><option>A 完成画像</option><option>B 分割</option><option>C 素材</option></select></footer>
+<script type="module" src="viewer.js"></script></html>

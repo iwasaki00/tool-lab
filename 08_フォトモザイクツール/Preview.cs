@@ -50,6 +50,12 @@ class Preview:Control {
         float old=Zoom;Zoom=Math.Max(.1f,Math.Min(64,Zoom*(e.Delta>0?1.2f:1/1.2f)));
         pan.X+=(e.X-Width/2-pan.X)*(1-Zoom/old);pan.Y+=(e.Y-Height/2-pan.Y)*(1-Zoom/old);Invalidate();
     }
+    public void VerifyZoom(){
+        OnMouseWheel(new MouseEventArgs(MouseButtons.None,0,Width/2,Height/2,120));
+        if(Zoom<=1)throw new Exception("zoom in");
+        OnMouseWheel(new MouseEventArgs(MouseButtons.None,0,Width/2,Height/2,-120));
+        if(Math.Abs(Zoom-1)>.001)throw new Exception("zoom out");
+    }
     protected override void OnMouseDown(MouseEventArgs e){
         Focus();Capture=true;down=last=e.Location;var b=BoundsForImage();
         sliding=Mode==2&&Math.Abs(e.X-b.X-b.Width*Split)<12;

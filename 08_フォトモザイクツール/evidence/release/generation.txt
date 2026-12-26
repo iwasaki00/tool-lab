@@ -1,0 +1,17 @@
+﻿100 images, analysis 816 ms, cache 0
+A   185 ms    RGB RMSE 33.16    使用 45 種    再利用 96.3%    近接緩和 0    ワーキングセット  現在 58.9 MiB   最大 68.9 MiB
+B 2×2   192 ms    RGB RMSE 30.03    使用 48 種    再利用 96.0%    近接緩和 0    ワーキングセット  現在 58.9 MiB   最大 70.0 MiB
+B 4×4   183 ms    RGB RMSE 29.66    使用 51 種    再利用 95.8%    近接緩和 0    ワーキングセット  現在 58.9 MiB   最大 70.0 MiB
+500 images, analysis 3362 ms, cache 100
+A   175 ms    RGB RMSE 30.39    使用 90 種    再利用 92.5%    近接緩和 0    ワーキングセット  現在 60.1 MiB   最大 71.6 MiB
+B 2×2   157 ms    RGB RMSE 22.74    使用 94 種    再利用 92.2%    近接緩和 0    ワーキングセット  現在 60.2 MiB   最大 71.6 MiB
+B 4×4   150 ms    RGB RMSE 22.46    使用 89 種    再利用 92.6%    近接緩和 0    ワーキングセット  現在 60.1 MiB   最大 71.6 MiB
+1000 images, analysis 9486 ms, cache 500
+A   798 ms    RGB RMSE 29.14    使用 120 種    再利用 90.0%    近接緩和 0    ワーキングセット  現在 60.8 MiB   最大 72.6 MiB
+B 2×2   487 ms    RGB RMSE 20.02    使用 112 種    再利用 90.7%    近接緩和 0    ワーキングセット  現在 61.2 MiB   最大 72.7 MiB
+B 4×4   570 ms    RGB RMSE 19.64    使用 108 種    再利用 91.0%    近接緩和 0    ワーキングセット  現在 61.2 MiB   最大 72.8 MiB
+PNG 936588 bytes JPEG 394091 bytes
+PASS
+復元  素材成功 1000   失敗 0   重複 0   キャッシュ 1000   分析 5,948 ms
+混在  素材成功 2   失敗 1   重複 1   キャッシュ 2   分析 62 ms
+GUI restore, regeneration sample pixels, zoom, animation, skip PASS
