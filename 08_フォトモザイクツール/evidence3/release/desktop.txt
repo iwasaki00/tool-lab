@@ -1,0 +1,3 @@
+load / automatic / manual / broken PASS
+cancel / resume / skip / retry / selected export / privacy PASS
+v0.1 layout and project read PASS

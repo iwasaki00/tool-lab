@@ -18,7 +18,7 @@ public class Hybrid {
         if(levels.ContainsKey(key))return;
         var data=levels[key]=new List<Level>();
         int native=o.Fit?Math.Max(p.Width,p.Height):Math.Min(p.Width,p.Height);
-        foreach(int size in new[]{48,128,256,512,1024,Math.Min(1024,native)}.Distinct().OrderBy(x=>x)){
+        foreach(int size in new[]{48,128,256,512,1024,2048,Math.Min(2048,native)}.Distinct().OrderBy(x=>x)){
             if(size>native)continue;
             ct.ThrowIfCancellationRequested();
             string file=key+"-"+size+".jpg";

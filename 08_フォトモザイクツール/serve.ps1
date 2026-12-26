@@ -27,6 +27,7 @@ try {
         $name=$Matches[1]
         if(!$name){$name='index.html'}
         $file=Join-Path $root $name
+        if($name -in @('index.html','style.css','viewer.js','gpu.js','camera.js','lab.js')){$file=Join-Path "$PSScriptRoot\viewer" $name}
         $ext=[IO.Path]::GetExtension($name)
         if($types.ContainsKey($ext) -and (Test-Path -LiteralPath $file -PathType Leaf) -and !((Get-Item -LiteralPath $file).Attributes -band [IO.FileAttributes]::ReparsePoint)){
           $status='200 OK';$mime=$types[$ext];$bytes=[IO.File]::ReadAllBytes($file)

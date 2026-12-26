@@ -129,7 +129,7 @@ public class Shelf {
         if(Directory.Exists(dir))throw new Exception("新規フォルダを指定してください。");
         var temp=dir+".partial-"+Guid.NewGuid().ToString("N");
         Directory.CreateDirectory(temp);
-        foreach(string f in new[]{"index.html","viewer.js","style.css"})File.Copy(Path.Combine(template,f),Path.Combine(temp,f));
+        foreach(string f in new[]{"index.html","viewer.js","style.css","gpu.js","camera.js","lab.js"})File.Copy(Path.Combine(template,f),Path.Combine(temp,f));
         var items=new List<object>();var textures=new HashSet<string>();
         var edges=new Dictionary<string,string[]>();var details=new Hybrid();
         var photos=new Dictionary<string,Photo>();

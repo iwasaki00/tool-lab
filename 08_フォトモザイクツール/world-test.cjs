@@ -39,6 +39,7 @@ server.listen(0,'127.0.0.1',async()=>{
   }
   test()
  })
+ if(task.startsWith('v4'))return await require('./v4-test.cjs')({p,browser,webkit,chromium,log,task,out,wait,url,data})
  if(task==='long'||task==='smoke'){
   await p.locator('input').first().evaluate(e=>e.value=3)
   await p.selectOption('#preset','ENDLESS')
@@ -47,6 +48,8 @@ server.listen(0,'127.0.0.1',async()=>{
   for(let i=step;i<=seconds;i+=step){
    await wait(Math.max(1,t+i*1000-Date.now()))
    const m=await data()
+   const report=await p.evaluate(()=>lab.report?.())
+   if(report)fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2))
    log({seconds:(Date.now()-t)/1000,...m})
    if(i===step&&(!m.journey||m.mode!==3||m.errors||m.depth<1&&step>1))throw Error('initial failure')
   }

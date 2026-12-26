@@ -1,0 +1,131 @@
+{
+  "info": {
+    "longTask": false,
+    "gpu": "Apple GPU"
+  },
+  "marks": {
+    "resource": [
+      10961,
+      20,
+      1
+    ],
+    "render": [
+      1145,
+      141,
+      2
+    ],
+    "metrics": [
+      1145,
+      9,
+      1
+    ],
+    "ui": [
+      1145,
+      77,
+      1
+    ],
+    "tickStats": [
+      573,
+      11,
+      1
+    ],
+    "fetch": [
+      44,
+      598,
+      25
+    ],
+    "decode": [
+      44,
+      756,
+      33
+    ],
+    "draw": [
+      3484,
+      20,
+      1
+    ],
+    "rect": [
+      5607,
+      1,
+      1
+    ],
+    "hybrid": [
+      1143,
+      31,
+      1
+    ],
+    "trim": [
+      1143,
+      5,
+      1
+    ],
+    "travel": [
+      1142,
+      24,
+      2
+    ],
+    "tint": [
+      1390,
+      6,
+      1
+    ],
+    "pushFrame": [
+      7,
+      0,
+      0
+    ],
+    "saveRecord": [
+      9,
+      0,
+      0
+    ],
+    "visit": [
+      7,
+      0,
+      0
+    ]
+  },
+  "long": [],
+  "stats": {
+    "id": "d172b58607fb41df867c9ef981d3e6d6",
+    "depth": 7,
+    "quality": "STANDARD",
+    "displayPx": 89,
+    "loaded": 53,
+    "pending": 0,
+    "drift": 4.547473508864641e-13,
+    "scaleDelta": 2.220446049250313e-16,
+    "avgFPS": 44.976452119309265,
+    "p95": 37,
+    "maxFrame": 72,
+    "stops": 0,
+    "history": 7,
+    "spilled": 0,
+    "lost": 0,
+    "found": 8,
+    "share": 0.125,
+    "tile": 55,
+    "next": "a4f2dee7ab894c6ba8b2f30a43c98e8d",
+    "zoom": 14.365445221329267,
+    "fps": 119,
+    "cost": 0,
+    "cache": 22,
+    "mb": 12.133415222167969,
+    "loadMs": 23,
+    "transitionMs": 580,
+    "phase": "重ね合わせ",
+    "fade": 0.07052241130968061,
+    "mode": 3,
+    "errors": 0,
+    "box": {
+      "x": -271.87696969320115,
+      "y": -667.3795959508027,
+      "w": 5602.523636318414,
+      "h": 4357.518383803211
+    },
+    "journey": true
+  },
+  "width": 390,
+  "height": 844,
+  "gc": null
+}

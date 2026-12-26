@@ -9,6 +9,58 @@ module.exports=async function(ctx,prepare){
    await q.click('#auto')
  }
  const lab=q=>q.evaluate(()=>window.lab.metrics())
+ if(task==='mobile'){
+   const alt=path.join(process.env.LOCALAPPDATA,'ms-playwright/webkit-2388/Playwright.exe')
+   const engine=await webkit.launch(!fs.existsSync(webkit.executablePath())&&fs.existsSync(alt)?{executablePath:alt}:{})
+   try{
+     const q=await engine.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true,deviceScaleFactor:2})
+     q.on('pageerror',e=>log({error:e.message}))
+     await prepare(q,url)
+     await start(q,'ENDLESS',2)
+     for(let i=1;i<=12;i++){
+       await wait(2500)
+       const m=await lab(q)
+       log({t:i*2.5,m})
+       if(i===4||i===8)await q.setViewportSize(i===4?{width:844,height:390}:{width:390,height:844})
+       if(i===11)await q.screenshot({path:path.join(out,'watch.png')})
+     }
+     const m=await lab(q)
+     assert.ok(m.depth>5&&m.journey&&m.errors===0)
+     await q.touchscreen.tap(170,360)
+     await wait(300)
+     assert.ok(await q.isVisible('#home'))
+     log('Playwright WebKit mobile profile PASS')
+   }finally{await engine.close()}
+   return
+ }
+ if(task==='adaptive'){
+   await p.evaluate(()=>{lab.settings.period=550;lab.settings.cool=1200})
+   await start(p,'ENDLESS',1.6)
+   await wait(5200)
+   const a=await data();log({a})
+   const client=await p.context().newCDPSession(p)
+   await client.send('Network.enable')
+   await client.send('Network.setCacheDisabled',{cacheDisabled:true})
+   await client.send('Network.emulateNetworkConditions',{offline:false,latency:950,downloadThroughput:1000000,uploadThroughput:1000000})
+   for(let i=1;i<=18;i++){await wait(1000);const m=await data();log({slow:i,quality:m.quality,ms:m.loadMs,depth:m.depth,mb:m.mb})}
+   const b=await data()
+   await client.send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1})
+   await wait(14500)
+   const c=await data();log({b,c})
+   assert.ok(a.quality==='HIGH'&&b.quality==='LOW'&&c.quality!=='LOW')
+   const inactive=await p.evaluate(async()=>{
+     Object.defineProperty(document,'hidden',{configurable:true,value:true});document.dispatchEvent(new Event('visibilitychange'))
+     const b=lab.metrics()
+     await new Promise(r=>setTimeout(r,1100))
+     const a=lab.metrics()
+     delete document.hidden;document.dispatchEvent(new Event('visibilitychange'))
+     return {from:b.depth,to:a.depth,zoomDiff:Math.abs(b.zoom-a.zoom)}
+   })
+   await wait(3500);const active=await data()
+   log({inactive,active})
+   assert.equal(inactive.zoomDiff,0);assert.ok(active.depth>inactive.to)
+   return
+ }
  if(task==='quality'){
    await p.setViewportSize({width:840,height:700})
    await prepare(p,url)
