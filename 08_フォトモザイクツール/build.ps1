@@ -2,8 +2,8 @@ param([switch]$CompileOnly,[switch]$Trial)
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 $compiler = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
-$folder = 'dist\PhotoMosaicLab-0.5.0-win-x64'
-if($Trial){$folder='lab\v5\bin'}
+$folder = 'dist\PhotoMosaicLab-0.6.0-win-x64'
+if($Trial){$folder='lab\v6\bin'}
 New-Item -ItemType Directory -Path $folder -Force | Out-Null
 Copy-Item viewer $folder -Force -Recurse
 Copy-Item vendor\QRCoder* $folder -Force

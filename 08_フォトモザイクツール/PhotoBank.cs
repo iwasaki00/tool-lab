@@ -46,6 +46,8 @@ sealed class BankDb:IDisposable {
     public void Dispose(){if(db!=IntPtr.Zero)sqlite3_close(db);db=IntPtr.Zero;}
 }
 class BankFlags {
+    public string GroupOverride,Source,License,Author;
+    public bool Credit;
     public string Tags="",Last="";
     public bool Allowed=false,Enabled=true,Preferred=false;
     public Dictionary<string,int> Works=new Dictionary<string,int>();
@@ -72,7 +74,7 @@ class PhotoBank:IDisposable {
     public PhotoBank(string dir){
         Root=Path.GetFullPath(dir);Directory.CreateDirectory(Root);
         Db=new BankDb(Path.Combine(Root,"bank.sqlite"));
-        Db.Load("root",Roots);Db.Load("file",Rows);Db.Load("info",Info);foreach(var r in Rows.Values)if(r.P!=null&&r.P.ThumbBytes==0&&File.Exists(r.P.Thumb))r.P.ThumbBytes=new FileInfo(r.P.Thumb).Length;Groups();
+        var options=new Dictionary<string,int>();Db.Load("options6",options);if(options.ContainsKey("threshold"))Threshold=options["threshold"];Db.Load("root",Roots);Db.Load("file",Rows);Db.Load("info",Info);foreach(var r in Rows.Values)if(r.P!=null&&r.P.ThumbBytes==0&&File.Exists(r.P.Thumb))r.P.ThumbBytes=new FileInfo(r.P.Thumb).Length;Groups();
     }
     public void Dispose(){Db.Dispose();}
     public BankFlags Flags(string id){
@@ -142,8 +144,9 @@ class PhotoBank:IDisposable {
         progress("新規 "+Added+"　更新 "+Updated+"　再利用 "+Skipped+"　失敗 "+Failed+"　参照不能 "+Rows.Values.Count(r=>r.Missing),100);
     }
     public static int Bits(ulong n){int count=0;while(n!=0){n&=n-1;count++;}return count;}
-    public static bool Close(Photo a,Photo b){
-        return a.PixelHash==b.PixelHash||(Bits(a.DHash^b.DHash)<=9||Bits(a.PHash^b.PHash)<=10)
+    public int Threshold=10;
+    public bool Close(Photo a,Photo b){
+        return a.PixelHash==b.PixelHash||(Bits(a.DHash^b.DHash)<Threshold||Bits(a.PHash^b.PHash)<=Threshold)
             &&Math.Abs(a.Contrast-b.Contrast)<35&&Math.Abs(a.Edge-b.Edge)<36&&Math.Abs(a.Brightness-b.Brightness)<65;
     }
     public void Groups(){
@@ -161,8 +164,9 @@ class PhotoBank:IDisposable {
                 if(match!=null)key=match.Group;
                 if(b.Count<48)b.Add(r);
             }
+            if(Flags(p.Id).GroupOverride!=null)key=Flags(p.Id).GroupOverride;
             if(!counts.ContainsKey(key))counts[key]=0;counts[key]++;
-            foreach(var row in group){row.Copies=group.Count();row.Group=key;row.P.Family=key;row.P.Priority=Flags(row.P.Id).Preferred;row.P.Past=Flags(row.P.Id).Uses;}
+            foreach(var row in group){row.Copies=group.Count();row.Group=key;row.P.IndexRoot=Root;row.P.Family=key;row.P.Priority=Flags(row.P.Id).Preferred;row.P.Past=Flags(row.P.Id).Uses;}
         }
         foreach(var r in Rows.Values)if(r.P!=null)r.Similar=counts[r.Group];
     }

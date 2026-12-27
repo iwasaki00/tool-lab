@@ -115,6 +115,7 @@ class BankWorld {
             var w=i<shelf.Works.Count?shelf.Works[i]:shelf.Add(new Project{Files=new string[0],Options=Options,Target=p.Path},"作品 "+(i+1),p.Id);
             w.Publish=true;w.Config.Target=p.Path;
             if(w.Revision!=null&&i!=redo)continue;
+            if(w.Revision!=null&&Disk.Read<LayoutData>(shelf.FileOf(w,".json")).Cells.Any(c=>c.Locked))throw new Exception("固定タイルを含むため、エディターで範囲再生成してください。");
             using(var result=Engine.Make(p,pool,Options,w.Id,ct,v=>{if(v%25==0)update("作品 "+(i+1)+" / "+Count,(100*i+v)*75/(100*Count));})){
                 shelf.Commit(w,result,ct);
             }
@@ -156,6 +157,7 @@ class BankWorld {
         var selected=Scope(bank);
         var shelf=Shelf.Open(Folder);shelf.BankPool=Available(bank);
         shelf.Export(dest,Path.Combine(Application.StartupPath,"viewer"),false,ct,update,new Publication{Allowed=selected});
+        bank.Db.Put("exports6",dest,new ExportLog{World=Name,Files=shelf.Works.ToDictionary(w=>w.Id,w=>Disk.Read<LayoutData>(shelf.FileOf(w,".json")).Cells.Select(c=>c.MaterialId).Concat(new[]{w.TargetId}).Distinct().ToArray())});
         Output=dest;WebBytes=shelf.ExportBytes;Save(bank);
     }
 }

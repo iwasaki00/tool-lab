@@ -12,6 +12,7 @@ public class Result:IDisposable {
     public Bitmap Canvas;
     public long Milliseconds;
     public double SearchMs;
+    public Dictionary<int,int> Distribution;
     public double Reuse,Error;
     public int Used, Relaxed;
     public void Dispose(){if(Canvas!=null)Canvas.Dispose();}
@@ -74,15 +75,16 @@ public static class Engine {
                         grid[k]=best;counts[best]++;
                         Photo photo=photos[best];int tint=index.Tint(photo,mean);
                         map.Cells.Add(new Cell{Column=x,Row=y,X=(double)x/cols,Y=(double)y/rows,Width=1.0/cols,Height=1.0/rows,
-                            MaterialId=photo.Id,Crop=photo.Crop,TintPercent=tint,TintRGB=mean});
+                            Effect=o.Correction,MaterialId=photo.Id,Crop=photo.Crop,TintPercent=tint,TintRGB=mean});
                         Bitmap tile;
                         if(!tiles.TryGetValue(best,out tile)){
                             if(tiles.Count>=capacity){int old=queue.Dequeue();tiles[old].Dispose();tiles.Remove(old);}
                             tile=Images.Load(photo,px,px,o,false,ct);
                             tiles.Add(best,tile);queue.Enqueue(best);
                         }
-                        g.DrawImageUnscaled(tile,x*px,y*px);
-                        if(tint>0)using(var brush=new SolidBrush(Color.FromArgb(tint*255/100,Color.FromArgb(mean))))
+                        if(o.Correction>0){using(var art=ArtColor.Tile(tile,map.Cells[k],o))g.DrawImageUnscaled(art,x*px,y*px);}
+                        else g.DrawImageUnscaled(tile,x*px,y*px);
+                        if(o.Correction==0&&tint>0)using(var brush=new SolidBrush(Color.FromArgb(tint*255/100,Color.FromArgb(mean))))
                             g.FillRectangle(brush,x*px,y*px,px,px);
                         if(k%Math.Max(1,n/100)==0)progress(k*100/n);
                     }
@@ -96,7 +98,7 @@ public static class Engine {
                 }
                 result.Error=Math.Sqrt(sumSquared/(48*n));result.Used=counts.Count(c=>c>0);
                 result.Reuse=1-result.Used/(double)n;
-                result.SearchMs=timer.Elapsed.TotalMilliseconds;result.Milliseconds=sw.ElapsedMilliseconds;progress(100);
+                result.Distribution=index.Distribution;result.SearchMs=timer.Elapsed.TotalMilliseconds;result.Milliseconds=sw.ElapsedMilliseconds;progress(100);
                 return result;
             }
         }catch{result.Dispose();throw;}

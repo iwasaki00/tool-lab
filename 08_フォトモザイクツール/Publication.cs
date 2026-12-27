@@ -53,18 +53,25 @@ public class Publication {
     }
     public void Finish(string dir,List<Work> scope,Hybrid data,CancellationToken ct){
         var ids=new HashSet<string>(scope.Select(w=>w.Id));
-        var used=new HashSet<string>();
+        var used=new HashSet<string>();var derivatives=new Dictionary<string,string>();
         foreach(var w in scope){
             ct.ThrowIfCancellationRequested();
             var json=Path.Combine(dir,w.Id+".json");
             var doc=Disk.Read<WebMap>(json);var m=doc.layout;
             if(m.WorkId!=w.Id||m.TargetId!=w.TargetId||m.Cells.Count!=m.Columns*m.Rows||m.Cells.Any(c=>c.NextWorkId!=null&&!ids.Contains(c.NextWorkId)))throw new Exception("配置と作品一覧が一致しません。");
-            foreach(var c in m.Cells)used.Add(c.MaterialId+"-"+m.BackgroundRGB.ToString("X6")+"-"+(m.CropMode=="contain"?1:0));
+            foreach(var c in m.Cells){
+                var suffix="-"+m.BackgroundRGB.ToString("X6")+"-"+(m.CropMode=="contain"?1:0);
+                used.Add(c.MaterialId+suffix);
+                if(c.DetailId!=null){
+                    used.Add(c.DetailId+suffix);derivatives.Add(c.DetailId,c.MaterialId);
+                }
+            }
             if(!File.Exists(Path.Combine(dir,w.Id+".jpg"))||!File.Exists(Path.Combine(dir,w.Id+".small.jpg")))throw new Exception("画像が不足しています。");
         }
         var sizes=new SortedDictionary<int,long>();
         foreach(var pair in data.levels){
-            if(!used.Contains(pair.Key)||!Allowed.Contains(pair.Key.Split('-')[0]))throw new Exception("未許可素材を検出しました。");
+            string id=pair.Key.Split('-')[0];
+            if(!used.Contains(pair.Key)||!Allowed.Contains(derivatives.ContainsKey(id)?derivatives[id]:id))throw new Exception("未許可素材を検出しました。");
             foreach(var l in pair.Value){
                 if(!sizes.ContainsKey(l.px))sizes[l.px]=0;
                 sizes[l.px]+=new FileInfo(Path.Combine(dir,l.src)).Length;

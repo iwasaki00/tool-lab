@@ -94,7 +94,9 @@ public class Placement {
                     if(!photos.ContainsKey(group.Key))throw new Exception("再描画に必要な素材がありません。元ファイルを確認してください。");
                     using(var tile=Images.Load(photos[group.Key],px,px,o,false,ct))
                         foreach(var c in group){
-                            int x=px*c.Column,y=px*c.Row;g.DrawImageUnscaled(tile,x,y);
+                            int x=px*c.Column,y=px*c.Row;if(c.Effect>0||!c.Crop.SequenceEqual(photos[group.Key].Crop)){
+                                using(var art=ArtColor.Get(photos[group.Key],tile,c,o,px,ct))g.DrawImageUnscaled(art,x,y);continue;}
+                            g.DrawImageUnscaled(tile,x,y);
                             using(var fill=new SolidBrush(Color.FromArgb(c.TintPercent*255/100,Color.FromArgb(c.TintRGB))))g.FillRectangle(fill,x,y,px,px);
                         }
                 }
@@ -126,7 +128,7 @@ public class Placement {
             var allowed=new List<int>();
             for(int i=0;i<m.Cells.Count;i++){
                 var c=m.Cells[i];
-                if(w.Overrides.ContainsKey(i.ToString())||Changes.Any(ch=>ch.Src==w&&ch.At==i))continue;
+                if(c.Locked||w.Overrides.ContainsKey(i.ToString())||Changes.Any(ch=>ch.Src==w&&ch.At==i))continue;
                 if(c.NextWorkId!=null&&c.NextWorkId!=w.Id&&outgoing[c.NextWorkId]<=1)continue;
                 allowed.Add(i);
             }
@@ -138,7 +140,7 @@ public class Placement {
                 foreach(var at in allowed){
                     var c=m.Cells[at];
                     if(c.MaterialId==p.Id||Near(m,at,p.Id,o.Distance))continue;
-                    var old=bank[c.MaterialId];
+                    var old=bank[c.MaterialId];if(o.FamilyLimit>0&&old.Family!=p.Family&&m.Cells.Count(q=>bank[q.MaterialId].Family==p.Family)>=o.FamilyLimit)continue;
                     double delta=Cost(w,at,p)-Cost(w,at,old);
                     double shape=Math.Abs(Math.Log((double)p.Oriented().Width/p.Oriented().Height));
                     double score=delta+shape*4+used*.25;

@@ -106,7 +106,7 @@ function draw(im,b,alpha=1,c=null,mix=0){
 }
 function cover(c,map,b,dt,distance=0){
  if(!visible(b))return
- const key=c.MaterialId+'-'+map.layout.BackgroundRGB.toString(16).toUpperCase().padStart(6,'0')+'-'+(map.layout.CropMode==='contain'?1:0)
+ const key=(c.DetailId||c.MaterialId)+'-'+map.layout.BackgroundRGB.toString(16).toUpperCase().padStart(6,'0')+'-'+(map.layout.CropMode==='contain'?1:0)
  const levels=detail[key]
  if(!levels?.length)return
  const size=Math.max(b.w,b.h)*dpr
@@ -134,10 +134,10 @@ function cover(c,map,b,dt,distance=0){
  h.f=clamp(h.f+dt/(distance?260:155))
  const k=smooth(h.f)
  if(h.f<1){
-    if(h.prior)draw(resource(h.prior.src),b,opacity*(1-k)/Math.max(.000001,1-opacity*k),c,c.TintPercent/100)
+    if(h.prior)draw(resource(h.prior.src),b,opacity*(1-k)/Math.max(.000001,1-opacity*k),c,c.DetailId?0:c.TintPercent/100)
     dirty=true
  }else h.prior=null
- draw(current,b,opacity*k,c,c.TintPercent/100)
+ draw(current,b,opacity*k,c,c.DetailId?0:c.TintPercent/100)
  if(!distance)displayPx=h.cur.px
 }
 function ring(m,map,dt){
@@ -440,7 +440,7 @@ function extras(w,m){
       const url=m.direct[c.MaterialId]
       if(!url||(!needed.has(url+'.png')&&needed.size>=settings.limit-5))continue
       const im=resource(url+'.png')
-      if(im){draw(im,b,1,c,c.TintPercent/100)}
+      if(im){draw(im,b,1,c,c.DetailId?0:c.TintPercent/100)}
     }
   }
 }

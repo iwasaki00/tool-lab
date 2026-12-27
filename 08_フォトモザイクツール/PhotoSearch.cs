@@ -6,21 +6,23 @@ using System.Drawing;
 
 // Balanced 3-D RGB tree. Only candidate generation is approximate relative to 4x4 matching.
 sealed class PhotoSearch {
-    public static readonly string[] Policies={"QUALITY","DIVERSITY","UNIQUE","BALANCED","ADAPTIVE"};
+    public static readonly string[] Policies={"QUALITY","DIVERSITY","UNIQUE","BALANCED","ADAPTIVE","STUDIO"};
     readonly IList<Photo> photos;
     readonly int[] ids,heap,dist;
     readonly int[][] features;
     readonly Settings opt;
-    readonly int capacity;
+    int capacity;
+    public readonly Dictionary<int,int> Distribution=new Dictionary<int,int>();
+    public bool Restored;
     int n;
     readonly Dictionary<string,int> families=new Dictionary<string,int>();
     static int Channel(int color,int shift){return color>>shift&255;}
     public PhotoSearch(IList<Photo> pool,Settings settings){
         photos=pool;opt=settings;features=pool.Select(p=>p.Features(opt.Mode)).ToArray();
         ids=Enumerable.Range(0,pool.Count).ToArray();
-        capacity=Math.Min(pool.Count,Math.Max(0,opt.Candidates));
+        capacity=Math.Min(pool.Count,opt.Dynamic?512:Math.Max(0,opt.Candidates));
         heap=new int[capacity];dist=new int[capacity];
-        if(capacity>0)Build(0,ids.Length,0);
+        if(capacity>0)Restored=ArtIndex.Prepare(pool,ids,()=>Build(0,ids.Length,0));
     }
     void Build(int l,int r,int d){
         if(r-l<=1)return;
@@ -61,11 +63,16 @@ sealed class PhotoSearch {
         int v=0;for(int j=1;j<a.Length;j++)v+=Engine.Difference(a[j-1],a[j]);return v/a.Length;
     }
     public int Pick(int[] goal,int mean,int[] counts,int[] grid,int x,int y,int start,bool relaxed){
-        n=0;if(capacity>0)Query(0,ids.Length,0,mean);
+        
         int best=-1;double min=double.MaxValue;
         bool adaptive=opt.Policy=="ADAPTIVE",diverse=opt.Policy=="DIVERSITY",balanced=opt.Policy=="BALANCED";
         int outline=adaptive?Outline(goal):0;
-        for(int pass=capacity==0?1:0;pass<2;pass++){
+        int visited=0;
+        foreach(int step in opt.Dynamic?new[]{16,64,128,256,512,0}:new[]{capacity,0}){
+            capacity=Math.Min(step,photos.Count);
+            int pass=capacity==0||capacity==photos.Count?1:0;
+            n=0;if(pass==0)Query(0,ids.Length,0,mean);
+            visited=pass==1?0:capacity;
             int len=pass==0?n:ids.Length;
             for(int z=0;z<len;z++){
                 int i=pass==0?heap[(start+z)%len]:(start+z)%len;
@@ -73,8 +80,15 @@ sealed class PhotoSearch {
                 var p=photos[i];var f=features[i];
                 int used=0;
                 if(p.Family!=null)families.TryGetValue(p.Family,out used);
+                if(opt.FamilyLimit>0&&used>=opt.FamilyLimit)continue;
                 double penalty=diverse?counts[i]*220000d+used*4000:
                     balanced?counts[i]*800d+used*160:adaptive?Math.Sqrt(counts[i])*1400+used*110+Math.Min(500,p.Past*2):0;
+                if(opt.Policy=="STUDIO"){
+                    double d=opt.Diversity/100d;
+                    penalty+=d*(Math.Sqrt(counts[i])*1100+used*70+(counts[i]>0?1350:0)+Math.Min(150,p.Past));
+                    penalty+=Math.Abs(Outline(goal)-Outline(f))*.045+Engine.Difference(p.Average,mean)*.05+
+                        (1-p.Crop[2]*p.Crop[3])*80+Math.Max(0,opt.Pixels-Math.Min(p.Width,p.Height));
+                }
                 if(p.Priority)penalty-=180;
                 if(opt.AutoTint&&opt.Reselect)penalty+=.13*Engine.Difference(p.Average,mean);
                 double sum=penalty*f.Length;
@@ -85,14 +99,17 @@ sealed class PhotoSearch {
                 if(!relaxed&&opt.Distance>0&&Engine.Near(grid,x,y,opt.Columns,opt.Distance,i))continue;
                 best=i;min=sum;
             }
-            if(best>=0&&(!diverse||counts[best]==0))break;
+            if(pass==1||best>=0&&(!diverse||counts[best]==0)&&(!opt.Dynamic||
+                min/goal.Length<(step==16?300:step==64?650:step==128?1200:step==256?3800:9500)))break;
         }
+        if(!Distribution.ContainsKey(visited))Distribution[visited]=0;Distribution[visited]++;
         if(best>=0&&photos[best].Family!=null){
             string id=photos[best].Family;int hits;families.TryGetValue(id,out hits);families[id]=hits+1;
         }
         return best;
     }
     public int Tint(Photo p,int mean){
+        if(opt.Correction>0)return Math.Min(opt.MaxTint,(int)Math.Round(opt.Fidelity*.01*Math.Min(85,18+Math.Sqrt(Engine.Difference(p.Average,mean)/3d)*1.5)));
         if(!opt.AutoTint)return opt.Tint;
         double error=Math.Sqrt(Engine.Difference(p.Average,mean)/3d);
         return Math.Max(0,Math.Min(opt.MaxTint,(int)Math.Round((error-3)*1.25/(1+p.Contrast/160+p.Edge/95))));

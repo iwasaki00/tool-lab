@@ -10,7 +10,7 @@ using System.Linq;
 using System.Diagnostics;
 using System.Reflection;
 
-[assembly:AssemblyVersion("0.5.0.0")]
+[assembly:AssemblyVersion("0.6.0.0")]
 [assembly:AssemblyProduct("PHOTO MOSAIC LAB")]
 partial class MainWindow:Form {
     static Color ink=Color.FromArgb(26,41,56),accent=Color.FromArgb(9,116,106),paper=Color.FromArgb(242,246,248);
@@ -69,11 +69,11 @@ partial class MainWindow:Form {
         var l=LabelOf(title);l.ForeColor=accent;l.Font=new Font(Font,FontStyle.Bold);l.Margin=new Padding(5,11,0,5);sidebar.Controls.Add(l);
     }
     public MainWindow(){
-        Text="PHOTO MOSAIC LAB   /   v0.5.0";Font=new Font("Yu Gothic UI",10);ForeColor=ink;
+        Text="PHOTO MOSAIC LAB   /   v0.6.0";Font=new Font("Yu Gothic UI",10);ForeColor=ink;
         AutoScaleMode=AutoScaleMode.Dpi;AutoScaleDimensions=new SizeF(96,96);
         ClientSize=new Size(1290,860);MinimumSize=new Size(1080,680);StartPosition=FormStartPosition.CenterScreen;
         header=Strip(ink,54);header.Padding=new Padding(12,8,0,0);
-        var logo=LabelOf("PHOTO  MOSAIC  LAB    /    0.5.0    ");logo.ForeColor=Color.White;logo.Font=new Font("Segoe UI",12,FontStyle.Bold);
+        var logo=LabelOf("PHOTO  MOSAIC  LAB    /    0.6.0    ");logo.ForeColor=Color.White;logo.Font=new Font("Segoe UI",12,FontStyle.Bold);
         header.Controls.AddRange(new Control[]{logo,Btn("目標画像",PickTarget,true),Btn("＋ 素材ファイル",PickFiles),Btn("＋ フォルダ",PickFolder),
             Btn("開く",OpenProject),Btn("設定保存",()=>Save("pml")),Btn("DEBUG LAB",DebugLab,true),Btn("エラー一覧",()=>ShowText("読み込みエラー",errors.Count==0?"なし":string.Join("\r\n",errors)))});
         header.Controls.Add(Btn("作品管理",Manage,true));
@@ -160,6 +160,7 @@ partial class MainWindow:Form {
         if(view.Shown>=view.Output.Map.Cells.Count)ResetAnimation();view.Invalidate();
     }
     [STAThread] static int Main(string[] args){
+        if(args.Length==2&&args[0]=="--studio")return StudioTrial.Run(args[1]);
         if(args.Length==2&&args[0]=="--compare5")return BankTrial.Run(args[1]);
         if(args.Length==2&&args[0]=="--bank-test")return BankTrial.Scale(args[1]);
         if(args.Length==3&&args[0]=="--flowers")return FlowerTrial.Run(args[1],args[2]);

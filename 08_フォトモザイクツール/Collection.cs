@@ -186,6 +186,7 @@ public class Shelf {
                     using(var part=im.Clone(new Rectangle(x,y,Math.Min(256,width-x),Math.Min(256,height-y)),PixelFormat.Format24bppRgb))
                         part.Save(path+"-"+x/256+"-"+y/256+".jpg",ImageFormat.Jpeg);
             }
+            if(BankPool!=null)foreach(var tile in m.Cells)ArtColor.Bake(details,BankPool[tile.MaterialId],tile,o,temp,ct);
             Disk.Save(path+".json",new{layout=m,shapes,direct},ct);
             progress("Web "+items.Count+" / "+scope.Count,items.Count*100/scope.Count);
         }

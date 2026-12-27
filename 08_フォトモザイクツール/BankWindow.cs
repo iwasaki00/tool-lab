@@ -54,7 +54,7 @@ partial class MainWindow {
         }
         static int Tone(Photo p){return p.Brightness<85?0:p.Brightness<170?1:2;}
         public BankWindow(PhotoBank b){
-            bank=b;Text="PHOTO MOSAIC LAB    /    MASSIVE PHOTO BANK    0.5.0";
+            bank=b;Text="PHOTO MOSAIC LAB    /    MOSAIC ART STUDIO    0.6.0";
             BackColor=paper;ForeColor=ink;Font=new Font("Yu Gothic UI",10);ClientSize=new Size(1260,818);
             MinimumSize=new Size(1080,710);StartPosition=FormStartPosition.CenterScreen;AllowDrop=true;
             var logo=LabelOf("PHOTO  /  BANK     05");logo.Font=new Font("Segoe UI",13,FontStyle.Bold);logo.ForeColor=Color.Turquoise;

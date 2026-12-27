@@ -1,0 +1,6 @@
+System.Exception: 未許可素材を検出しました。
+   場所 Publication.Finish(String dir, List`1 scope, Hybrid data, CancellationToken ct)
+   場所 Shelf.Export(String dir, String template, Boolean experiments, CancellationToken ct, Action`2 progress, Publication publication)
+   場所 BankWorld.Export(PhotoBank bank, String dest, CancellationToken ct, Action`2 update)
+   場所 StudioTrial.TestWorld(String mode)
+   場所 StudioTrial.Run(String mode)

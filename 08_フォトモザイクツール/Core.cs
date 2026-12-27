@@ -13,6 +13,8 @@ public class Settings {
     public int Columns=40, Rows=30, Pixels=48, Tint=25, Limit=0, Distance=1, Seed=42, Mode=4, Background=-1;
     public bool Fit=false,Strict=false,AutoTint=false,Reselect=true;
     public string Policy="QUALITY";
+    public bool Dynamic,Protect=true;
+    public int Correction,Diversity=50,Light=90,Sat=65,Hue=50,Texture=75,Edges=70,Fidelity=80,FamilyLimit;
     public int Candidates=0,MaxTint=50;
     public long Memory { get { return 12L*Columns*Rows*Pixels*Pixels + 4096L*Columns*Rows + 128L*1048576; } }
     public void Validate(){
@@ -32,6 +34,7 @@ public class Photo {
     public long Bytes,ThumbBytes;
     public double Brightness;
     public int[] Quad, Detail,Histogram;
+    [ScriptIgnore] public string IndexRoot;
     public string PixelHash,Family;
     public ulong DHash,PHash;
     public double Contrast,Edge;
@@ -42,6 +45,10 @@ public class Photo {
     public Size Oriented(){return Orientation>=5?new Size(Height,Width):new Size(Width,Height);}
 }
 public class Cell {
+    public bool Locked;
+    public int Weight=1,Effect;
+    public string DetailId;
+    public Cell Copy(){return (Cell)MemberwiseClone();}
     public int Row, Column, TintPercent, TintRGB;
     public string MaterialId, NextWorkId;
     public double X,Y,Width,Height;
