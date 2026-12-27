@@ -51,7 +51,27 @@ export class Camera{
   }
  }
  // The entry and exit speeds are in log scale per second, independent of image resolution.
- advance({route,dt,w,h,preset:p,speed,tune:t,base,aspect,ready,end,depth}){
+ advance(args){
+  const {route,dt,w,h,speed,tune}=args
+  const old=route.previous||route.from,start=route.t
+  let result=this.position(args)
+  // Limit apparent motion at the viewport centre by retiming the entire path.
+  // Store the accepted time so BOOMERANG can rewind the same positions.
+  if(dt>0&&tune.framing!==false){
+   const limit=(tune.lowMotion?.42:.83)*Math.sqrt(speed)*dt/1000
+   for(let i=0;i<5;i++){
+    const dx=(result.x+(w/2-old.x)*result.w/old.w-w/2)/w
+    const dy=(result.y+(h/2-old.y)*result.h/old.h-h/2)/h
+    const move=Math.hypot(dx,dy)
+    if(move<=limit*1.01)break
+    route.t=start+(route.t-start)*limit/move
+    result=this.position({...args,dt:0})
+   }
+   route.previous=result
+  }
+  return result
+ }
+ position({route,dt,w,h,preset:p,speed,tune:t,base,aspect,ready,end,depth}){
   const {from,c}=route
   this.target=c.NextWorkId
   const duration={RELAX:.54,SPEED:2,DISCOVERY:1.25,CINEMA:.83,ENDLESS:1.08,'INFINITE FLIGHT':1.18,DREAM:.52,SPIRAL:.78,'CINEMA PRO':.84}
@@ -88,8 +108,16 @@ export class Camera{
   const width=origin.w*Math.exp(log*z)
   const height=width*origin.h/origin.w*Math.pow(origin.w/origin.h/aspect,smoother(x))
   const drift=p==='DREAM'&&!t.lowMotion?Math.sin(f*Math.PI)**2:0
-  return {x:(w/2-(w/2-origin.x)*width/origin.w)*(1-pan)+(w/2-u*width)*pan+Math.sin(f*TAU)*drift*w*.035,
+  const frame={x:(w/2-(w/2-origin.x)*width/origin.w)*(1-pan)+(w/2-u*width)*pan+Math.sin(f*TAU)*drift*w*.035,
           y:(h/2-(h/2-origin.y)*height/origin.h)*(1-pan)+(h/2-v*height)*pan+Math.sin(f*TAU*1.35)*drift*h*.035,w:width,h:height}
+  if(t.framing!==false){
+   // Follow the chosen edge only as it becomes visible. Never stretch to fill.
+   const fit=(pos,size,screen)=>size>=screen?Math.min(0,Math.max(screen-size,pos)):(screen-size)/2
+   const safe=smoother(clamp(time/350))
+   frame.x+=(fit(frame.x,width,w)-frame.x)*safe
+   frame.y+=(fit(frame.y,height,h)-frame.y)*safe
+  }
+  return frame
  }
  retreat({dt,box,parent,w,h,speed,base}){
   if(!this.reverse)this.reverse={from:box,elapsed:0}

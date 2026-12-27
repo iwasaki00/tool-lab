@@ -38,7 +38,7 @@ partial class MainWindow {
         ImageList icons=new ImageList{ImageSize=new Size(86,64),ColorDepth=ColorDepth.Depth32Bit};
         List<Work> choices;
         public Manager(MainWindow owner,Shelf s){
-            host=owner;shelf=s;Text="PHOTO MOSAIC LAB    /    作品管理・関連付け    0.4.0";
+            host=owner;shelf=s;Text="PHOTO MOSAIC LAB    /    作品管理・関連付け    0.5.0";
             Font=owner.Font;ClientSize=new Size(1230,825);MinimumSize=new Size(1050,630);StartPosition=FormStartPosition.CenterScreen;BackColor=paper;
             list.View=View.LargeIcon;list.LargeImageList=icons;
             list.SelectedIndexChanged+=(a,b)=>{if(!refreshing&&list.SelectedItems.Count>0)SelectWork((Work)list.SelectedItems[0].Tag);};

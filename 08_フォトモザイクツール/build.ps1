@@ -1,12 +1,15 @@
-param([switch]$CompileOnly)
+param([switch]$CompileOnly,[switch]$Trial)
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 $compiler = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
-$folder = 'dist\PhotoMosaicLab-0.4.0-win-x64'
+$folder = 'dist\PhotoMosaicLab-0.5.0-win-x64'
+if($Trial){$folder='lab\v5\bin'}
 New-Item -ItemType Directory -Path $folder -Force | Out-Null
 Copy-Item viewer $folder -Force -Recurse
 Copy-Item vendor\QRCoder* $folder -Force
-& $compiler /r:vendor\QRCoder.dll /nologo /target:winexe /platform:x64 /optimize+ /debug- /codepage:65001 /out:"$folder\PhotoMosaicLab.exe" /r:System.Web.Extensions.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll *.cs
+Copy-Item vendor\codecs\* $folder -Force
+$fw=Split-Path $compiler
+& $compiler /r:System.Xaml.dll /r:"$fw\netstandard.dll" /r:"$fw\WPF\PresentationCore.dll" /r:"$fw\WPF\WindowsBase.dll" /r:vendor\codecs\Magick.NET.Core.dll /r:vendor\codecs\Magick.NET-Q8-x64.dll /r:vendor\QRCoder.dll /nologo /target:winexe /platform:x64 /optimize+ /debug- /codepage:65001 /out:"$folder\PhotoMosaicLab.exe" /r:System.Web.Extensions.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll *.cs
 if ($LASTEXITCODE -ne 0) { throw 'Release build failed' }
 if($CompileOnly){return}
 $launcher = [char]0x8d77 + [string][char]0x52d5 + '.cmd'
@@ -14,7 +17,7 @@ $launcher = [char]0x8d77 + [string][char]0x52d5 + '.cmd'
 if(Test-Path README.md){Copy-Item README.md $folder -Force}
 Copy-Item -LiteralPath 'serve.ps1' -Destination $folder -Force
 Get-ChildItem -Filter 'Web*.cmd' | Copy-Item -Destination $folder -Force
-foreach($set in @('world10','world30','world100','photo13')){
+foreach($set in @('bank100','world10','world30','world100','photo13')){
     if(Test-Path -LiteralPath $set){
         $dest=Join-Path $folder $set
         Copy-Item -LiteralPath $set -Destination $folder -Recurse -Force
@@ -30,4 +33,12 @@ foreach($set in @('world10','world30','world100','photo13')){
     }
 }
 if(Test-Path 'docs'){Copy-Item -LiteralPath docs -Destination $folder -Recurse -Force}
-Compress-Archive -LiteralPath $folder -DestinationPath "$folder.zip" -Force
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$src=(Resolve-Path -LiteralPath $folder).Path
+$temp="$src.$([guid]::NewGuid()).part"
+[System.IO.Compression.ZipFile]::CreateFromDirectory($src,$temp,[System.IO.Compression.CompressionLevel]::Optimal,$true)
+if([IO.File]::Exists("$src.zip")){
+    [IO.File]::Replace($temp,"$src.zip",[System.Management.Automation.Language.NullString]::Value)
+}else{
+    [IO.File]::Move($temp,"$src.zip")
+}

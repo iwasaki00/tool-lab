@@ -65,7 +65,8 @@ partial class MainWindow {
             message.Text=string.Format("目安　生成 約 {0:F1} 秒　メモリ 約 {1} MiB　保存 約 {2:F0} MiB\r\n実測 1,000 素材・40 × 30・約 0.5 秒/作を面積換算。\r\n初回分析・関連付け・高精細素材の追加容量を除く参考値です。",.5*total*factor,opt.Memory/1048576+64,2.5*total*factor);
         }
         void PreviewFile(string file){
-            using(var source=Image.FromFile(file)){
+            using(var stream=File.OpenRead(file))
+            using(var source=Images.Decode(stream,new Photo())){
                 if(preview.Image!=null)preview.Image.Dispose();
                 preview.Image=Images.Scale(source,360,216,new Settings{Fit=true},false);
             }

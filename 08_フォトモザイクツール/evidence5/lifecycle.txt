@@ -1,0 +1,22 @@
+checkpoint OK
+restart and unchanged scan OK
+single changed timestamp OK
+individual rebuild OK
+missing and SHA relink OK
+unregister leaves original OK
+strategy 0 OK
+strategy 1 OK
+strategy 2 OK
+strategy 3 OK
+strategy 4 OK
+strategy 5 OK
+strategy 6 OK
+unique shortfall OK
+unique and tint after link OK
+unique and tint after link OK
+unique and tint after link OK
+independent copy and append OK
+partial regeneration OK
+denied export OK
+explicit scope OK
+revoked target OK

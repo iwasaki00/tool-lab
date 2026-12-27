@@ -1,0 +1,1 @@
+N 10000  virtual scroll mean/max ms 1.59 / 4.40  filter ms 76.09  thumbnails 100  peak MiB 113.4

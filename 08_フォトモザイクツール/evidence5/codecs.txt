@@ -1,0 +1,16 @@
+broken.jpg skipped
+sample.avif AVIF 320x240 warm decode+128 mean ms 24.77 RGB mean difference 1.41
+sample.bmp BMP 320x240 warm decode+128 mean ms 2.20 RGB mean difference 0.00
+sample.gif GIF 320x240 warm decode+128 mean ms 2.15 RGB mean difference 0.00
+sample.heic HEIC 320x240 warm decode+128 mean ms 10.51 RGB mean difference 4.16
+sample.ico ICO 16x12 warm decode+128 mean ms 2.44 RGB mean difference 0.00
+sample.jpg JPEG 320x240 warm decode+128 mean ms 2.24 RGB mean difference 0.00
+sample.png PNG 320x240 warm decode+128 mean ms 1.64 RGB mean difference 0.00
+sample.tiff TIFF 320x240 warm decode+128 mean ms 1.88 RGB mean difference 0.00
+sample.webp WebP 320x240 warm decode+128 mean ms 13.74 RGB mean difference 0.00
+test.heif HEIC 320x240 warm decode+128 mean ms 10.98 RGB mean difference 4.16
+unknown skipped
+wrong.img WebP 320x240 warm decode+128 mean ms 13.23 RGB mean difference 0.00
+direct HEIC via Magick 320x240
+size guard OK
+Peak before exit (including synthetic length test) 94 MiB

@@ -1,0 +1,9 @@
+file,format,size,ms,exact,pixels,dHash,pHash,group,error
+same.bmp,BMP,320x240,47.45,False,True,0,0,True,
+resize.png,PNG,160x120,7.54,False,False,2,0,True,
+renamed.img,PNG,320x240,5.7,True,True,0,0,True,
+original.png,PNG,320x240,6.94,True,True,0,0,True,
+loss.jpg,JPEG,320x240,10.08,False,False,4,0,True,
+light.png,PNG,320x240,7.99,False,False,3,2,False,
+crop.png,PNG,288x216,7.2,False,False,10,10,True,
+burst.png,PNG,320x240,7.56,False,False,3,4,True,

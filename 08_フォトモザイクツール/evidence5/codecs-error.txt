@@ -1,0 +1,3 @@
+System.Exception: GIF first frame
+   場所 BankTrial.CodecCheck()
+   場所 BankTrial.Run(String mode)

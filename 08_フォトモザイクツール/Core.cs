@@ -11,7 +11,9 @@ using System.Web.Script.Serialization;
 
 public class Settings {
     public int Columns=40, Rows=30, Pixels=48, Tint=25, Limit=0, Distance=1, Seed=42, Mode=4, Background=-1;
-    public bool Fit=false,Strict=false;
+    public bool Fit=false,Strict=false,AutoTint=false,Reselect=true;
+    public string Policy="QUALITY";
+    public int Candidates=0,MaxTint=50;
     public long Memory { get { return 12L*Columns*Rows*Pixels*Pixels + 4096L*Columns*Rows + 128L*1048576; } }
     public void Validate(){
         if(Columns<1||Rows<1||Columns>400||Rows>400||Pixels<8||Pixels>512||
@@ -27,9 +29,14 @@ public class Project {
 public class Photo {
     public string Id, Path, Format, Hash, Modified, Thumb;
     public int Width, Height, Orientation, Average;
-    public long Bytes;
+    public long Bytes,ThumbBytes;
     public double Brightness;
-    public int[] Quad, Detail;
+    public int[] Quad, Detail,Histogram;
+    public string PixelHash,Family;
+    public ulong DHash,PHash;
+    public double Contrast,Edge;
+    public int Past;
+    public bool Priority;
     public double[] Crop;
     public int[] Features(int n){return n==4?Detail:n==2?Quad:new[]{Average};}
     public Size Oriented(){return Orientation>=5?new Size(Height,Width):new Size(Width,Height);}
@@ -72,8 +79,10 @@ public static class Images {
         }
     }
     public static Image Decode(Stream s,Photo p){
-        var header=new byte[12];int length=s.Read(header,0,header.Length);s.Position=0;
+        if(s.Length>512L*1024*1024)throw new InvalidDataException("512 MiB を超える画像");
+        var header=new byte[32];int length=s.Read(header,0,header.Length);s.Position=0;
         string magic=BitConverter.ToString(header);
+        var type=ExtraCodecs.Sniff(header);if(type!=null)return ExtraCodecs.Open(s,p,type);
         if(length<8||!new[]{"FF-D8-FF","89-50-4E-47","42-4D","47-49-46-38","49-49-2A-00","4D-4D-00-2A","00-00-01-00"}.Any(magic.StartsWith))
             throw new InvalidDataException("未対応の画像形式または画像以外のファイルです。");
         Image im=Image.FromStream(s,false,false);
@@ -82,6 +91,7 @@ public static class Images {
             p.Format=f==ImageFormat.Jpeg.Guid?"JPEG":f==ImageFormat.Png.Guid?"PNG":f==ImageFormat.Bmp.Guid?"BMP":
                 f==ImageFormat.Gif.Guid?"GIF":f==ImageFormat.Tiff.Guid?"TIFF":f==ImageFormat.Icon.Guid?"ICO":null;
             if(p.Format==null)throw new Exception("未対応形式");
+            if(p.Format=="TIFF")im.SelectActiveFrame(FrameDimension.Page,0);
             p.Width=im.Width;p.Height=im.Height;
             if((long)p.Width*p.Height>80000000)throw new Exception("8000万画素を超える画像");
             p.Orientation=1;
@@ -127,15 +137,18 @@ public static class Images {
         for(int j=0;j<size;j++)for(int i=0;i<size;i++)a[j*size+i]=b.GetPixel(x+i,y+j).ToArgb()&0xffffff;
         return a;
     }
-    public static Photo Analyze(string file,Settings opt,CancellationToken ct,out bool hit){
+    public static Photo Analyze(string file,Settings opt,CancellationToken ct,out bool hit,string bank=null,bool rebuild=false){
         hit=false;file=Path.GetFullPath(file);
         using(var s=File.OpenRead(file)){
+            if(s.Length>512L*1024*1024)throw new InvalidDataException("512 MiB を超える画像");
             string hash=Digest(s,ct);
-            Directory.CreateDirectory(Cache);
-            string key=Path.Combine(Cache,hash+"_"+opt.Background+"_"+opt.Fit);
+            Directory.CreateDirectory(bank??Cache);
+            int marker=s.ReadByte();s.Position=0;
+            string frameKey=(marker==71||marker==73||marker==77)?"_first51":"";
+            string key=Path.Combine(bank??Cache,hash+frameKey+"_"+opt.Background+"_"+opt.Fit+(rebuild?"_"+Guid.NewGuid().ToString("N"):""));
             string meta=key+".json",thumb=key+".png";
             Photo p=null;
-            if(File.Exists(meta)&&File.Exists(thumb)){
+            if(bank==null&&File.Exists(meta)&&File.Exists(thumb)){
                 try{
                     p=Disk.Read<Photo>(meta);
                     using(var check=new Bitmap(thumb))if(check.Width!=128||check.Height!=128||p.Id!=hash||p.Hash!=hash||p.Detail.Length!=16||p.Quad.Length!=4)throw new Exception();
@@ -156,14 +169,15 @@ public static class Images {
                         var rgb=Sample(sample,0,0,32);
                         p.Detail=Reduce(rgb,32,4);p.Quad=Reduce(rgb,32,2);p.Average=Reduce(rgb,32,1)[0];
                         p.Brightness=.2126*(p.Average>>16)+.7152*(p.Average>>8&255)+.0722*(p.Average&255);
+                        if(bank!=null)PhotoBank.Describe(p,im,rgb,ct);
                     }
                     try{
                         if(!File.Exists(thumb))Disk.Write(thumb,t=>small.Save(t,ImageFormat.Png),ct);
-                        if(!File.Exists(meta))Disk.Save(meta,p,ct);
+                        if(bank==null&&!File.Exists(meta))Disk.Save(meta,p,ct);
                     }catch(IOException){if(!File.Exists(thumb))throw;}
                 }
             }
-            p.Path=file;p.Thumb=thumb;p.Bytes=s.Length;p.Modified=File.GetLastWriteTimeUtc(file).ToString("o");
+            p.Path=file;p.Thumb=thumb;p.ThumbBytes=new FileInfo(thumb).Length;p.Bytes=s.Length;p.Modified=File.GetLastWriteTimeUtc(file).ToString("o");
             return p;
         }
     }

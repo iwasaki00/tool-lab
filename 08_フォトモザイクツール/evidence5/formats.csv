@@ -1,0 +1,14 @@
+file,format,size,ms,exact,pixels,dHash,pHash,group,error
+wrong.img,WebP,320x240,379.3,True,True,0,0,False,
+unknown,,,12.06,False,False,-1,-1,False,未対応の画像形式または画像以外のファイルです。
+test.heif,HEIC,320x240,312.24,True,True,0,0,False,
+sample.webp,WebP,320x240,15.81,True,True,0,0,False,
+sample.tiff,TIFF,320x240,26.52,True,True,0,0,False,
+sample.png,PNG,320x240,9.71,True,True,0,0,False,
+sample.jpg,JPEG,320x240,12.52,True,True,0,0,False,
+sample.ico,,,24.97,False,False,-1,-1,False,使用されたパラメーターが有効ではありません。
+sample.heic,HEIC,320x240,14.82,True,True,0,0,False,
+sample.gif,GIF,320x240,9.27,True,True,0,0,False,
+sample.bmp,BMP,320x240,27.53,True,True,0,0,False,
+sample.avif,AVIF,320x240,72.17,True,True,0,0,False,
+broken.jpg,,,16.38,False,False,-1,-1,False,使用されたパラメーターが有効ではありません。

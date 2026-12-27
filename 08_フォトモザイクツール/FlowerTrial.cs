@@ -11,7 +11,7 @@ using System.Globalization;
 static class FlowerTrial {
     static double Y(Color c){return .2126*c.R+.7152*c.G+.0722*c.B;}
     // Population moments in non-overlapping windows, L=255.
-    static double Similarity(Bitmap a,Bitmap b){
+    public static double Similarity(Bitmap a,Bitmap b){
         double sum=0;int n=0;
         for(int y=0;y<a.Height;y+=8)for(int x=0;x<a.Width;x+=8){
             double ma=0,mb=0,aa=0,bb=0,ab=0;
@@ -23,13 +23,13 @@ static class FlowerTrial {
         }
         return sum/n;
     }
-    static double Texture(Bitmap b){
+    public static double Texture(Bitmap b){
         double sum=0;
         for(int y=0;y<b.Height;y+=3)for(int x=0;x<b.Width;x+=3)
             sum+=Math.Abs(Y(b.GetPixel(x,y))-Y(b.GetPixel(x+2,y)));
         return sum*9/(b.Width*b.Height);
     }
-    static int Near(LayoutData m){
+    public static int Near(LayoutData m){
         int total=0;
         foreach(var c in m.Cells)for(int y=Math.Max(0,c.Row-1);y<=c.Row;y++)
             for(int x=Math.Max(0,c.Column-1);x<=Math.Min(m.Columns-1,c.Column+1);x++){

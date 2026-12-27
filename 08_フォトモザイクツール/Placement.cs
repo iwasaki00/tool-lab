@@ -38,6 +38,7 @@ public class Placement {
     }
     Dictionary<string,Photo> Bank(Work w,CancellationToken ct){
         var o=w.Config.Options;
+        if(Owner.BankPool!=null)return Owner.BankPool;
         string key=o.Fit+"|"+o.Background+"|"+string.Join("|",w.Config.Files);
         Dictionary<string,Photo> bank;
         if(banks.TryGetValue(key,out bank))return bank;
@@ -73,7 +74,7 @@ public class Placement {
     }
     int[] Reference(Work w,CancellationToken ct){
         bool hit;var o=w.Config.Options;
-        var goal=Images.Analyze(w.Config.Target,o,ct,out hit);
+        var goal=Owner.BankPool!=null?Owner.BankPool[w.TargetId]:Images.Analyze(w.Config.Target,o,ct,out hit);
         if(goal.Id!=w.TargetId)throw new Exception("目標画像の内容が変化しています。再登録してください。");
         using(var im=Images.Load(goal,o.Columns*4,o.Rows*4,o,true,ct)){
             var pixels=new int[im.Width*im.Height];
@@ -82,7 +83,7 @@ public class Placement {
         }
     }
     public Bitmap Render(Work w,LayoutData m,CancellationToken ct){
-        var o=w.Config.Options;string warning=Engine.Warning(o,w.Config.Files.Length);
+        var o=w.Config.Options;string warning=Engine.Warning(o,Owner.BankPool==null?w.Config.Files.Length:Owner.BankPool.Count);
         if(warning!=null)throw new Exception(warning);
         var photos=Bank(w,ct);int px=m.TilePixels;
         var b=new Bitmap(m.Columns*px,m.Rows*px,PixelFormat.Format24bppRgb);
@@ -133,7 +134,7 @@ public class Placement {
                 Photo p;
                 if(!bank.TryGetValue(dest.TargetId,out p))continue;
                 int used;counts.TryGetValue(p.Id,out used);
-                if(o.Limit>0&&used>=o.Limit)continue;
+                if(o.Policy=="UNIQUE"&&used>0||o.Limit>0&&used>=o.Limit)continue;
                 foreach(var at in allowed){
                     var c=m.Cells[at];
                     if(c.MaterialId==p.Id||Near(m,at,p.Id,o.Distance))continue;
@@ -176,7 +177,7 @@ public class Placement {
             var m=Maps[w.Id];var o=w.Config.Options;
             foreach(var ch in Changes.Where(ch=>ch.Src==w)){
                 var c=m.Cells[ch.At];
-                if(o.Limit>0&&m.Cells.Count(v=>v.MaterialId==c.MaterialId)>o.Limit)LimitErrors++;
+                if((o.Limit>0||o.Policy=="UNIQUE")&&m.Cells.Count(v=>v.MaterialId==c.MaterialId)>(o.Policy=="UNIQUE"?1:o.Limit))LimitErrors++;
                 if(Near(m,ch.At,c.MaterialId,o.Distance))NearErrors++;
                 if(w.Overrides.ContainsKey(ch.At.ToString()))LockErrors++;
                 if(c.MaterialId!=ch.Dest.TargetId||!c.Crop.SequenceEqual(ch.Material.Crop))SourceErrors++;

@@ -20,7 +20,7 @@ partial class MainWindow {
         catch(Exception ex){state.Text="処理できませんでした。";MessageBox.Show(this,ex.Message,title);}
         finally{source.Dispose();cancel=null;header.Enabled=sidebar.Enabled=true;stop.Enabled=false;}
     }
-    const string Filter="画像|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.tif;*.tiff;*.ico;*.img|すべて|*.*";
+    const string Filter="画像|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.tif;*.tiff;*.ico;*.heic;*.heif;*.webp;*.avif;*.img|すべて|*.*";
     void PickTarget(){using(var d=new OpenFileDialog{Filter=Filter})if(d.ShowDialog()==DialogResult.OK)Import(new string[0],d.FileName,false);}
     void PickFiles(){using(var d=new OpenFileDialog{Filter=Filter,Multiselect=true})if(d.ShowDialog()==DialogResult.OK)Import(d.FileNames,null,false);}
     void PickFolder(){using(var d=new FolderBrowserDialog{Description="素材フォルダ（サブフォルダを含む）"})if(d.ShowDialog()==DialogResult.OK)Import(new[]{d.SelectedPath},null,false);}

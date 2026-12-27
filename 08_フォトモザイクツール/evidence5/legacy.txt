@@ -1,0 +1,3 @@
+復元  素材成功 1000   失敗 0   重複 0   キャッシュ 0   分析 13,901 ms
+混在  素材成功 2   失敗 1   重複 1   キャッシュ 2   分析 98 ms
+GUI restore, regeneration sample pixels, zoom, animation, skip PASS

@@ -1,0 +1,3 @@
+System.Exception: permission gate
+   場所 BankTrial.AnalyseWorld(PhotoBank b, Int32 count, String mode, Boolean export, String file)
+   場所 BankTrial.Run(String mode)

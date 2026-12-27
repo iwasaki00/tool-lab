@@ -15,6 +15,7 @@ public class Work {
     public string Id {get{return Config.WorkId;}}
 }
 public class Shelf {
+    [System.Web.Script.Serialization.ScriptIgnore] public Dictionary<string,Photo> BankPool;
     public string Version="2",Start;
     public List<Work> Works=new List<Work>();
     public double Seconds;
@@ -153,6 +154,14 @@ public class Shelf {
             edges[w.Id]=m.Cells.Where(c=>c.NextWorkId!=null).Select(c=>c.NextWorkId).Distinct().ToArray();
             if(o.Fit||experiments||publication.Allowed.Count>0){
                 var needed=new HashSet<string>(m.Cells.Select(c=>c.MaterialId));
+                if(BankPool!=null){
+                    foreach(var id in needed.ToArray()){
+                        ct.ThrowIfCancellationRequested();
+                        Photo p;if(!BankPool.TryGetValue(id,out p)||!publication.Allowed.Contains(id))throw new Exception("未許可または参照不能の素材です");
+                        var size=p.Oriented();shapes[id]=size.Width/(double)size.Height;
+                        details.Add(p,o,temp,ct,publication);needed.Remove(id);
+                    }
+                }
                 foreach(string file in w.Config.Files){
                     ct.ThrowIfCancellationRequested();bool hit;Photo p;
                     string key=o.Fit+"|"+o.Background+"|"+file;
