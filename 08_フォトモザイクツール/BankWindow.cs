@@ -54,11 +54,11 @@ partial class MainWindow {
         }
         static int Tone(Photo p){return p.Brightness<85?0:p.Brightness<170?1:2;}
         public BankWindow(PhotoBank b){
-            bank=b;Text="PHOTO MOSAIC LAB    /    MOSAIC ART STUDIO    0.6.0";
+            bank=b;Text="PHOTO MOSAIC LAB    /    INFINITE CINEMA STUDIO    0.8.0";
             BackColor=paper;ForeColor=ink;Font=new Font("Yu Gothic UI",10);ClientSize=new Size(1260,818);
             MinimumSize=new Size(1080,710);StartPosition=FormStartPosition.CenterScreen;AllowDrop=true;
-            var logo=LabelOf("PHOTO  /  BANK     05");logo.Font=new Font("Segoe UI",13,FontStyle.Bold);logo.ForeColor=Color.Turquoise;
-            var top=Flow(logo,summary);top.BackColor=ink;summary.ForeColor=Color.White;
+            var logo=LabelOf("PHOTO  /  BANK     08");logo.Font=new Font("Segoe UI",13,FontStyle.Bold);logo.ForeColor=Color.Turquoise;
+            var top=Flow(logo,summary,Btn("類似・出典・容量管理",()=>{if(run==null)Admin6();}));top.BackColor=ink;summary.ForeColor=Color.White;
             stop=Btn("中断",()=>{if(run!=null)run.Cancel();});stop.Enabled=false;
             var footer=Flow(stop,meter,line);footer.Dock=DockStyle.Bottom;
             tabs.TabPages.AddRange(new[]{library,world,lab});
@@ -98,7 +98,7 @@ partial class MainWindow {
             DragDrop+=(s,e)=>{if(run!=null)return;AddSources((string[])e.Data.GetData(DataFormats.FileDrop));};
             FormClosing+=(s,e)=>{if(run!=null){run.Cancel();e.Cancel=true;}};
             FormClosed+=(s,e)=>{delay.Dispose();foreach(var t in thumbnails.Values)t.Dispose();};
-            WorldUI();LabUI();RefreshData();Shown+=(s,e)=>Warm();
+            WorldUI();LabUI();MegaUI();RefreshData();Shown+=(s,e)=>Warm();
         }
         void Warm(){
             if(grid.RowCount==0||run!=null)return;
@@ -176,7 +176,9 @@ partial class MainWindow {
             Action<string,int> update=(s,n)=>BeginInvoke(new Action(()=>{if(run!=null&&run.Token==token){line.Text=s;meter.Value=Math.Min(100,Math.Max(0,n));}}));
             try{
                 await Task.Run(()=>job(token,update));
+                if(line.Text=="処理中")line.Text="完了";
                 Record+=string.Format("{0:T}　{1}　{2:N0} ms　登録 {3} 件\r\n",DateTime.Now,line.Text,sw.ElapsedMilliseconds,bank.Rows.Count);
+                using(var proc=Process.GetCurrentProcess())Record+=string.Format("  プロセス最大 {0:F1} MiB\r\n",proc.PeakWorkingSet64/1048576d);
                 meter.Value=100;
             }catch(OperationCanceledException){line.Text="中断しました。差分更新・再開で続けられます。";}
             catch(Exception ex){line.Text=ex.Message;MessageBox.Show(this,ex.Message,"処理を完了できませんでした");}
@@ -246,6 +248,7 @@ partial class MainWindow {
                 }finally{bank.Db.Run("COMMIT");bank.Groups();}
                 progress(list.Length+" 種の設定を保存",100);
             });
+            if(action==4)Guard6(()=>{using(var f=new Form{Width=860,Height=500,Text="許可取消の影響　既存の出力は削除されません"}){var a=TextArea();a.Dock=DockStyle.Fill;a.Text=BankAdmin.History(bank,list);f.Controls.Add(a);f.ShowDialog(this);}});
         }
     }
 }

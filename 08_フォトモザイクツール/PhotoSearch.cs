@@ -6,7 +6,7 @@ using System.Drawing;
 
 // Balanced 3-D RGB tree. Only candidate generation is approximate relative to 4x4 matching.
 sealed class PhotoSearch {
-    public static readonly string[] Policies={"QUALITY","DIVERSITY","UNIQUE","BALANCED","ADAPTIVE","STUDIO"};
+    public static readonly string[] Policies={"QUALITY","DIVERSITY","UNIQUE","BALANCED","ADAPTIVE","STUDIO","STUDIO PRO"};
     readonly IList<Photo> photos;
     readonly int[] ids,heap,dist;
     readonly int[][] features;
@@ -14,6 +14,13 @@ sealed class PhotoSearch {
     int capacity;
     public readonly Dictionary<int,int> Distribution=new Dictionary<int,int>();
     public bool Restored;
+    public int Rebuilt,Reused;
+    public long IndexBytes;
+    readonly List<int[]> blocks=new List<int[]>();
+    static int Bucket(int rgb){return (rgb>>21&4)|(rgb>>14&2)|(rgb>>7&1);}
+    static int Bound(int rgb,int key){
+        int sum=0;for(int j=0;j<3;j++){int q=Channel(rgb,j*8);int dx=(key&(1<<j))==0?Math.Max(0,q-127):Math.Max(0,128-q);sum+=dx*dx;}return sum;
+    }
     int n;
     readonly Dictionary<string,int> families=new Dictionary<string,int>();
     static int Channel(int color,int shift){return color>>shift&255;}
@@ -22,7 +29,27 @@ sealed class PhotoSearch {
         ids=Enumerable.Range(0,pool.Count).ToArray();
         capacity=Math.Min(pool.Count,opt.Dynamic?512:Math.Max(0,opt.Candidates));
         heap=new int[capacity];dist=new int[capacity];
-        if(capacity>0)Restored=ArtIndex.Prepare(pool,ids,()=>Build(0,ids.Length,0));
+        if(capacity>0){
+            if(pool[0].IndexRoot==null){
+                Build(0,ids.Length,0);blocks.Add(new[]{0,ids.Length,-1});
+            }else{
+                int pos=0;
+                foreach(var g in Enumerable.Range(0,pool.Count).GroupBy(i=>Bucket(pool[i].Average)).OrderBy(g=>g.Key)){
+                    var source=g.ToArray();var local=Enumerable.Range(0,source.Length).ToArray();
+                    var subset=source.Select(i=>photos[i]).ToList();
+                    if(ArtIndex.Prepare(subset,local,()=>{
+                        Array.Copy(source,0,ids,pos,source.Length);
+                        Build(pos,pos+source.Length,0);
+                        var positions=source.Select((id,k)=>new{id,k}).ToDictionary(a=>a.id,a=>a.k);
+                        for(int j=0;j<source.Length;j++)local[j]=positions[ids[pos+j]];
+                    }))Reused++;else Rebuilt++;
+                    for(int j=0;j<source.Length;j++)ids[pos+j]=source[local[j]];
+                    blocks.Add(new[]{pos,pos+source.Length,g.Key});
+                    pos+=source.Length;IndexBytes+=source.Length*4+32;
+                }
+                Restored=Rebuilt==0;
+            }
+        }
     }
     void Build(int l,int r,int d){
         if(r-l<=1)return;
@@ -68,10 +95,14 @@ sealed class PhotoSearch {
         bool adaptive=opt.Policy=="ADAPTIVE",diverse=opt.Policy=="DIVERSITY",balanced=opt.Policy=="BALANCED";
         int outline=adaptive?Outline(goal):0;
         int visited=0;
-        foreach(int step in opt.Dynamic?new[]{16,64,128,256,512,0}:new[]{capacity,0}){
+        foreach(int step in opt.Dynamic?new[]{16,64,128,256,512,0}:new[]{heap.Length,0}){
             capacity=Math.Min(step,photos.Count);
             int pass=capacity==0||capacity==photos.Count?1:0;
-            n=0;if(pass==0)Query(0,ids.Length,0,mean);
+            n=0;if(pass==0){
+                int home=Bucket(mean);
+                foreach(var b in blocks)if(b[2]==home||b[2]<0)Query(b[0],b[1],0,mean);
+                foreach(var b in blocks)if(b[2]>=0&&b[2]!=home&&(n<capacity||Bound(mean,b[2])<=dist[0]))Query(b[0],b[1],0,mean);
+            }
             visited=pass==1?0:capacity;
             int len=pass==0?n:ids.Length;
             for(int z=0;z<len;z++){
@@ -83,6 +114,11 @@ sealed class PhotoSearch {
                 if(opt.FamilyLimit>0&&used>=opt.FamilyLimit)continue;
                 double penalty=diverse?counts[i]*220000d+used*4000:
                     balanced?counts[i]*800d+used*160:adaptive?Math.Sqrt(counts[i])*1400+used*110+Math.Min(500,p.Past*2):0;
+                if(opt.Policy=="STUDIO PRO"){
+                    double weight=opt.Diversity/100d;
+                    penalty+=weight*((counts[i]>0?2800:0)+Math.Sqrt(counts[i])*480+used*55+Math.Max(0,counts[i]-24)*240);
+                    penalty+=Math.Abs(Outline(goal)-Outline(f))*.04+Engine.Difference(p.Average,mean)*.045;
+                }
                 if(opt.Policy=="STUDIO"){
                     double d=opt.Diversity/100d;
                     penalty+=d*(Math.Sqrt(counts[i])*1100+used*70+(counts[i]>0?1350:0)+Math.Min(150,p.Past));
@@ -90,7 +126,7 @@ sealed class PhotoSearch {
                         (1-p.Crop[2]*p.Crop[3])*80+Math.Max(0,opt.Pixels-Math.Min(p.Width,p.Height));
                 }
                 if(p.Priority)penalty-=180;
-                if(opt.AutoTint&&opt.Reselect)penalty+=.13*Engine.Difference(p.Average,mean);
+                if((opt.Correction>=4||opt.Correction==0&&opt.AutoTint)&&opt.Reselect)penalty+=.13*Engine.Difference(p.Average,mean);
                 double sum=penalty*f.Length;
                 if(sum>=min)continue;
                 for(int j=0;j<f.Length&&sum<min;j++)sum+=Engine.Difference(f[j],goal[j]);

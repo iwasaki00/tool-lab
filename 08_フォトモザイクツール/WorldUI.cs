@@ -34,11 +34,11 @@ partial class MainWindow {
             var l=LabelOf(label);l.ForeColor=accent;l.Font=new Font("Yu Gothic UI",12,FontStyle.Bold);return l;
         }
         void WorldUI(){
-            var left=new FlowLayoutPanel{Width=456,Height=690,FlowDirection=FlowDirection.TopDown,WrapContents=false,BackColor=paper,Padding=new Padding(4)};
-            var right=new FlowLayoutPanel{Width=700,Height=690,FlowDirection=FlowDirection.TopDown,WrapContents=false,BackColor=Color.White,Padding=new Padding(12)};
+            var left=new FlowLayoutPanel{Width=456,Height=740,FlowDirection=FlowDirection.TopDown,WrapContents=false,BackColor=paper,Padding=new Padding(4)};
+            var right=new FlowLayoutPanel{Width=700,Height=740,FlowDirection=FlowDirection.TopDown,WrapContents=false,BackColor=Color.White,Padding=new Padding(12)};
             var frame=new FlowLayoutPanel{Dock=DockStyle.Fill,WrapContents=false,AutoScroll=true,Padding=new Padding(8)};
             frame.Controls.AddRange(new Control[]{left,right});world.Controls.Add(frame);
-            count.Items.AddRange(new[]{"10","30","100","300"});count.DropDownStyle=ComboBoxStyle.DropDown;count.Text="10";strategy.Width=178;theme.Width=155;connection.Width=158;policy.Width=143;policy.SelectedIndex=3;
+            count.Items.AddRange(new[]{"10","30","100","300","1000","3000","10000"});count.DropDownStyle=ComboBoxStyle.DropDown;count.Text="10";strategy.Width=178;theme.Width=155;connection.Width=158;policy.Width=143;policy.SelectedIndex=3;
             left.Controls.Add(Heading("01   新しい世界を設計"));
             AddField(left,"世界名",nameBox);AddField(left,"テーマ",theme);AddField(left,"CUSTOM 用タグ",tagBox);
             left.Controls.Add(LabelOf("自然・動物・街・思い出はタグで選別。COLOR は高彩度。"));
@@ -48,11 +48,12 @@ partial class MainWindow {
             AddField(left,"接続改善",connection);AddField(left,"乱数シード",seedBox);
             AddField(left,"分割数　48 px / 枚",resolution);
             var tintRow=Flow(auto,LabelOf("上限 / 固定値 (%)"),tintBox);tintRow.Dock=DockStyle.None;tintRow.Width=420;left.Controls.Add(tintRow);
-            left.Controls.Add(approved);left.Controls.Add(Btn("世界を作成して自動生成",CreateWorld,true));
+            var more=Flow(approved,Btn("詳細設定",Settings6));more.Dock=DockStyle.None;more.Width=435;left.Controls.Add(more);left.Controls.Add(Btn("世界を作成して自動生成",CreateWorld,true));
             right.Controls.Add(Heading("02   世界ライブラリ"));right.Controls.Add(worlds);
             worlds.SelectedIndexChanged+=(s,e)=>WorldDetail();
             var row=Flow(Btn("再開",()=>GenerateWorld(false),true),Btn("複製",Duplicate),Btn("追加",Append),append,Btn("作品番号を再生成",()=>GenerateWorld(true)),part);
             row.Width=660;row.Dock=DockStyle.None;right.Controls.Add(row);
+            var editing=Flow(Btn("指定番号の作品を編集",()=>OpenStudio(false),true),Btn("世界の品質レポート・改善",()=>OpenStudio(true)));editing.Dock=DockStyle.None;editing.Width=660;right.Controls.Add(editing);
             info.Size=new Size(425,170);var view=Flow(cover,info);view.Dock=DockStyle.None;view.Size=new Size(660,190);right.Controls.Add(view);
             right.Controls.Add(Heading("03   確認と鑑賞"));
             right.Controls.Add(LabelOf("未許可の素材や目標を含む世界は出力できません。\r\n更新は新しいフォルダに保存し、前回の出力を残します。"));
@@ -68,7 +69,7 @@ partial class MainWindow {
         }
         void WorldDetail(){
             var w=CurrentWorld;if(w==null)return;
-            info.Text=w.Name+"   "+w.Created+"\r\n"+w.Theme+" / "+BankWorld.Strategies[w.Strategy]+"  seed "+w.Options.Seed+"\r\n素材 "+w.Pool.Count+" 種　使用 "+w.Used+" 種　"+w.Options.Policy+"　候補 "+w.Options.Candidates+"\r\n"+w.Summary+"\r\n生成 "+w.Elapsed+" ms　作業 "+w.LocalBytes+" B　Web "+w.WebBytes+" B\r\n"+w.Output+"\r\nID "+w.Id;
+            info.Text=w.Name+"   "+w.Created+"\r\n"+w.Theme+" / "+BankWorld.Strategies[w.Strategy]+"  seed "+w.Options.Seed+"\r\n素材 "+w.Pool.Count+" 種　1作品の利用上限 "+Math.Min(1,w.Options.Columns*w.Options.Rows/(double)Math.Max(1,w.Pool.Count)).ToString("P1")+"　世界で使用 "+w.Used+" 種　"+w.Options.Policy+"　候補 "+(w.Options.Dynamic?"適応":w.Options.Candidates.ToString())+"\r\n"+w.Summary+"\r\n生成 "+w.Elapsed+" ms　作業 "+w.LocalBytes+" B　Web "+w.WebBytes+" B\r\n"+w.Output+"\r\nID "+w.Id;
             if(cover.Image!=null){cover.Image.Dispose();cover.Image=null;}
             var r=bank.Rows.Values.FirstOrDefault(a=>a.P!=null&&a.P.Id==w.Start);
             if(r!=null&&File.Exists(r.P.Thumb))using(var src=Image.FromFile(r.P.Thumb))cover.Image=new Bitmap(src);
@@ -77,8 +78,8 @@ partial class MainWindow {
             int n;
             if(!int.TryParse(count.Text,out n)||n<1||n>bank.Rows.Count){MessageBox.Show("作品数は登録数以内の正の整数で指定してください。");return;}
             int cols=new[]{16,24,32,40}[resolution.SelectedIndex];
-            var w=new BankWorld{Name=nameBox.Text,Theme=theme.Value,Tag=tagBox.Text,Count=n,Strategy=strategy.SelectedIndex,LinkMode=connection.Value,
-                Options=new Settings{Columns=cols,Rows=cols*3/4,Pixels=48,Policy=policy.Value,Candidates=(int)kBox.Value,AutoTint=auto.Checked,MaxTint=(int)tintBox.Value,Tint=(int)tintBox.Value,Seed=(int)seedBox.Value,Strict=true}};
+            var w=new BankWorld{Threads=new[]{1,2,4,0}[workers7.SelectedIndex],MemoryMiB=(int)mem7.Value,MegaMode=always7.Checked,Name=nameBox.Text,Theme=theme.Value,Tag=tagBox.Text,Count=n,Strategy=strategy.SelectedIndex,LinkMode=connection.Value,
+                Options=new Settings{Dynamic=dynamicBox.Checked,Correction=correction.SelectedIndex,Light=(int)bright6.Value,Sat=(int)sat6.Value,Hue=(int)hue6.Value,Texture=(int)texture6.Value,Edges=(int)edge6.Value,Fidelity=(int)quality6.Value,Diversity=mix6.Value,Reselect=reselect.Checked,Protect=protection.Checked,Limit=(int)cap6.Value,FamilyLimit=(int)family6.Value,Distance=(int)radius6.Value,Columns=cols,Rows=cols*3/4,Pixels=48,Policy=policy.Value,Candidates=(int)kBox.Value,AutoTint=auto.Checked,MaxTint=(int)tintBox.Value,Tint=(int)tintBox.Value,Seed=(int)seedBox.Value,Strict=true}};
             bool filter=approved.Checked;focus=w.Id;
             await Job5((ct,p)=>{w.Init(bank,chosen,filter);w.Generate(bank,ct,p);});
         }
@@ -86,13 +87,15 @@ partial class MainWindow {
             var w=CurrentWorld;if(w==null)return;
             int index=partial?(int)part.Value-1:-1;
             if(index>=w.Count){MessageBox.Show("作品番号が範囲を超えています。");return;}
-            await Job5((ct,p)=>w.Generate(bank,ct,p,index));
+            if(!partial&&w.Ready==w.Count&&w.Summary!=null){line.Text="生成済みです。";return;}
+            if(partial&&!Yes7("指定作品を再生成","この作品の編集内容を置き換えますか？"))return;
+            await Job5((ct,p)=>{if(w.Ready==w.Count&&w.Summary!=null)Version7.Capture(w,"再生成前");w.Generate(bank,ct,p,index);});
         }
-        async void Append(){
-            var w=CurrentWorld;if(w==null)return;int n=(int)append.Value;
-            await Job5((ct,p)=>{w.Append(bank,n);w.Generate(bank,ct,p);});
+        void Append(){Grow7((int)append.Value);}
+        async void Duplicate(){
+            var w=CurrentWorld;if(w==null)return;
+            await Job5((ct,p)=>focus=Version7.Clone(bank,w,ct,p).Id);
         }
-        void Duplicate(){if(CurrentWorld==null)return;focus=CurrentWorld.Copy(bank).Id;ReloadWorlds();line.Text="設定と目標を複製しました。再開で生成します。";}
         async void ExportWorld(){
             var w=CurrentWorld;if(w==null)return;
             string parent;
@@ -110,7 +113,7 @@ partial class MainWindow {
         }
         void LabUI(){
             log.Dock=DockStyle.Bottom;log.Height=195;
-            var bar=Flow(Btn("色の不足を調べる",()=>Inspect(false),true),Btn("配置・検索・補正を比較",()=>Inspect(true)),Btn("結果を保存",SaveReport),LabelOf("比較用の目標画像を選択します。"));
+            var bar=Flow(Btn("色の不足を調べる",()=>Inspect(false),true),Btn("配置・検索・補正を比較",()=>Inspect(true)),Btn("STUDIO 比較",Compare6),Btn("結果を保存",SaveReport),LabelOf("比較用の目標画像を選択します。"));
             lab.Controls.AddRange(new Control[]{chart,log,bar});
         }
         void Plot(){

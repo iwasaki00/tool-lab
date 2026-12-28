@@ -67,6 +67,7 @@ sealed class LocalViewer : IDisposable {
             foreach(var c in map.Cells){
                 if(!Regex.IsMatch(c.MaterialId,@"\A[a-f0-9]{64}\z"))throw new IOException("不正な素材ID");
                 string k=c.MaterialId+"-"+map.BackgroundRGB.ToString("X6")+"-"+(map.CropMode=="contain"?1:0);
+                if(c.DetailId!=null&&Regex.IsMatch(c.DetailId,@"\A[a-f0-9]{64}\z"))ids.Add(c.DetailId+k.Substring(64));
                 if(ids.Add(k)&&index.experiments)Allow(k+".jpg.png");
             }
             if(index.experiments)for(int x=0;x<w.width;x+=256)for(int y=0;y<w.height;y+=256)Allow(w.id+"-"+x/256+"-"+y/256+".jpg");

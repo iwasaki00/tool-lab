@@ -1,6 +1,7 @@
-System.Exception: 未許可素材を検出しました。
-   場所 Publication.Finish(String dir, List`1 scope, Hybrid data, CancellationToken ct)
-   場所 Shelf.Export(String dir, String template, Boolean experiments, CancellationToken ct, Action`2 progress, Publication publication)
-   場所 BankWorld.Export(PhotoBank bank, String dest, CancellationToken ct, Action`2 update)
+System.ArgumentOutOfRangeException: パラメーターは正の値で、幅より小さい値を指定しなければなりません。
+パラメーター名:x
+   場所 System.Drawing.Bitmap.GetPixel(Int32 x, Int32 y)
+   場所 FlowerTrial.Texture(Bitmap b)
+   場所 WorldReview..ctor(PhotoBank b, BankWorld w, CancellationToken ct)
    場所 StudioTrial.TestWorld(String mode)
    場所 StudioTrial.Run(String mode)

@@ -11,6 +11,10 @@ class BankWorld {
     public static readonly string[] Themes={"ALL PHOTO","NATURE","ANIMAL","CITY","MEMORY","COLOR","RANDOM","CUSTOM"};
     public static readonly string[] Strategies={"ランダム","色の多様性","特徴の多様性","タグ均等","未使用優先","高解像度","選択画像"};
     public string Id=Guid.NewGuid().ToString("N"),Name,Created=DateTime.UtcNow.ToString("o"),Theme="ALL PHOTO",Tag="",BankPath,Start,Output,Summary,LinkMode="CIRCULATION";
+    public string LastOutput7;
+    public int Reused7;
+    public int Threads=2,MemoryMiB=2048,Generation=1,Added7;
+    public bool OnlyApproved7=false,MegaMode=false;
     public int Strategy,Count=10,Reached,Used,Ready;
     public bool Connected;
     public long LocalBytes,WebBytes,Elapsed;
@@ -80,7 +84,7 @@ class BankWorld {
         return result;
     }
     public void Init(PhotoBank b,IList<string> chosen,bool onlyApproved=false){
-        BankPath=b.Root;
+        OnlyApproved7=onlyApproved;BankPath=b.Root;
         var list=b.Available().Select(r=>r.P).Where(p=>Match(b,p,Theme,Tag)&&(!onlyApproved||b.Flags(p.Id).Allowed)).ToList();
         if(Theme=="RANDOM")Strategy=0;
         if(Theme=="COLOR"&&Strategy==0)Strategy=1;
@@ -91,7 +95,7 @@ class BankWorld {
     public BankWorld Copy(PhotoBank b){
         var w=Disk.Json().Deserialize<BankWorld>(Disk.Json().Serialize(this));w.Id=Guid.NewGuid().ToString("N");
         w.Name+=" コピー";w.Created=DateTime.UtcNow.ToString("o");w.Ready=w.Reached=w.Used=0;w.WebBytes=w.LocalBytes=w.Elapsed=0;
-        w.Summary=w.Output=null;w.Connected=false;w.Save(b);return w;
+        w.LastOutput7=null;w.Summary=w.Output=null;w.Connected=false;w.Save(b);return w;
     }
     public Dictionary<string,Photo> Available(PhotoBank bank){
         var ids=new HashSet<string>(Pool);
@@ -108,25 +112,34 @@ class BankWorld {
         var pool=Pool.Where(all.ContainsKey).Select(k=>all[k]).ToList();
         if(Targets.Any(id=>!all.ContainsKey(id)))throw new Exception("使用不可・参照不能の目標があります。移動先の再スキャンや素材設定を確認してください。");
         string warning=Engine.Warning(Options,pool.Count);if(warning!=null)throw new Exception(warning);
+        if(redo>=0&&redo<shelf.Works.Count&&shelf.Works[redo].Revision!=null&&Disk.Read<LayoutData>(shelf.FileOf(shelf.Works[redo],".json")).Cells.Any(c=>c.Locked))
+            throw new Exception("固定タイルを含むため、エディターで範囲再生成してください。");
         Output=null;Summary=null;Connected=false;Save(bank);
-        for(int i=0;i<Targets.Count;i++){
+        var large=MegaMode||Count>=300||redo>=0||Generation>1;
+        if(large){
+            Mega.Build(this,bank,shelf,pool,redo,ct,update);
+            foreach(var work in shelf.Works.Where(x=>x.Error7<=0)){
+                ct.ThrowIfCancellationRequested();
+                using(var image=new Bitmap(shelf.FileOf(work,".jpg")))work.Error7=Mega.Error(all[work.TargetId],image,work.Config.Options,ct);
+            }
+        }
+        else for(int i=0;i<Targets.Count;i++){
             ct.ThrowIfCancellationRequested();
             var p=all[Targets[i]];
             var w=i<shelf.Works.Count?shelf.Works[i]:shelf.Add(new Project{Files=new string[0],Options=Options,Target=p.Path},"作品 "+(i+1),p.Id);
             w.Publish=true;w.Config.Target=p.Path;
             if(w.Revision!=null&&i!=redo)continue;
-            if(w.Revision!=null&&Disk.Read<LayoutData>(shelf.FileOf(w,".json")).Cells.Any(c=>c.Locked))throw new Exception("固定タイルを含むため、エディターで範囲再生成してください。");
             using(var result=Engine.Make(p,pool,Options,w.Id,ct,v=>{if(v%25==0)update("作品 "+(i+1)+" / "+Count,(100*i+v)*75/(100*Count));})){
                 shelf.Commit(w,result,ct);
             }
             shelf.Save();Ready=shelf.Works.Count(w0=>w0.Revision!=null);Save(bank);
         }
         shelf.Start=shelf.Works.First(w=>w.TargetId==Start).Id;shelf.Save();
-        var plan=new Placement(shelf,true);
-        plan.Plan(LinkMode,ct,(t,n)=>update(t,75+n/4));plan.Apply(ct);
+        Placement plan=null;
+        if(!large){plan=new Placement(shelf,true);plan.Plan(LinkMode,ct,(t,n)=>update(t,75+n/4));plan.Apply(ct);}
         var final=new Placement(shelf,true);var graph=final.Before;
-        Reached=graph.Seen.Count;Connected=graph.Components==1;Rmse=plan.NewRmse;
-        Summary=plan.Report();Used=graph.Frequency.Count;
+        Reached=graph.Seen.Count;Connected=graph.Components==1;Rmse=large?shelf.Works.Average(w=>w.Error7):plan.NewRmse;
+        Summary=large?graph.Summary()+"　平均 RMSE "+Rmse.ToString("F2"):plan.Report();Used=graph.Frequency.Count;
         var now=DateTime.UtcNow.ToString("o");
         var workIds=new HashSet<string>(shelf.Works.Select(w=>w.Id));var affected=new HashSet<string>();
         foreach(var pair in bank.Info)foreach(string id in pair.Value.Works.Keys.Where(workIds.Contains).ToArray()){
@@ -156,7 +169,11 @@ class BankWorld {
     public void Export(PhotoBank bank,string dest,CancellationToken ct,Action<string,int> update){
         var selected=Scope(bank);
         var shelf=Shelf.Open(Folder);shelf.BankPool=Available(bank);
-        shelf.Export(dest,Path.Combine(Application.StartupPath,"viewer"),false,ct,update,new Publication{Allowed=selected});
+        var previous=LastOutput7??Output;
+        var pub=new Publication{Allowed=selected,Previous=previous!=null&&Directory.Exists(previous)?previous:null};
+        shelf.Fresh7=Added7;
+        shelf.Export(dest,Path.Combine(Application.StartupPath,"viewer"),false,ct,update,pub);
+        Reused7=pub.Reused;LastOutput7=dest;
         bank.Db.Put("exports6",dest,new ExportLog{World=Name,Files=shelf.Works.ToDictionary(w=>w.Id,w=>Disk.Read<LayoutData>(shelf.FileOf(w,".json")).Cells.Select(c=>c.MaterialId).Concat(new[]{w.TargetId}).Distinct().ToArray())});
         Output=dest;WebBytes=shelf.ExportBytes;Save(bank);
     }

@@ -8,9 +8,11 @@ using System.Threading;
 using System.Diagnostics;
 
 public class Work {
+    public double Error7;
     public Project Config;
     public string Name,TargetId,Revision,Failure;
     public bool Publish;
+    public Dictionary<string,string> Suppressed7=new Dictionary<string,string>();
     public Dictionary<string,string> Overrides=new Dictionary<string,string>();
     public string Id {get{return Config.WorkId;}}
 }
@@ -18,6 +20,7 @@ public class Shelf {
     [System.Web.Script.Serialization.ScriptIgnore] public Dictionary<string,Photo> BankPool;
     public string Version="2",Start;
     public List<Work> Works=new List<Work>();
+    public int Fresh7;
     public double Seconds;
     public int Completed;
     public long ExportBytes;
@@ -98,7 +101,8 @@ public class Shelf {
             if(w.Overrides.TryGetValue(i.ToString(),out dest)){
                 if(dest!=""&&!ids.Contains(dest))broken++;
                 c.NextWorkId=ids.Contains(dest)?dest:null;
-            }else if(targets.TryGetValue(c.MaterialId,out dest)){c.NextWorkId=dest;auto++;}
+            }else if(w.Suppressed7.TryGetValue(i.ToString(),out dest)&&dest==c.MaterialId)c.NextWorkId=null;
+            else if(targets.TryGetValue(c.MaterialId,out dest)){c.NextWorkId=dest;auto++;}
             else c.NextWorkId=null;
         }
         return map;
@@ -149,7 +153,7 @@ public class Shelf {
             File.Copy(FileOf(w,".thumb.jpg"),path+".small.jpg");
             var o=w.Config.Options;
             if(w.Name.Contains("\\")||w.Name.Contains("/")||w.Name.Contains(":"))throw new Exception("公開用作品名からパス記号を除いてください。");
-            items.Add(new {id=w.Id,name=w.Name,target=w.TargetId,width,height,image=w.Id+".jpg",preview=w.Id+".small.jpg",map=w.Id+".json"});
+            items.Add(new {fresh=Fresh7>0&&items.Count>=scope.Count-Fresh7,id=w.Id,name=w.Name,target=w.TargetId,width,height,image=w.Id+".jpg",preview=w.Id+".small.jpg",map=w.Id+".json"});
             var shapes=new Dictionary<string,double>();var direct=new Dictionary<string,string>();
             edges[w.Id]=m.Cells.Where(c=>c.NextWorkId!=null).Select(c=>c.NextWorkId).Distinct().ToArray();
             if(o.Fit||experiments||publication.Allowed.Count>0){
@@ -187,12 +191,13 @@ public class Shelf {
                         part.Save(path+"-"+x/256+"-"+y/256+".jpg",ImageFormat.Jpeg);
             }
             if(BankPool!=null)foreach(var tile in m.Cells)ArtColor.Bake(details,BankPool[tile.MaterialId],tile,o,temp,ct);
-            Disk.Save(path+".json",new{layout=m,shapes,direct},ct);
+            var levels=BankPool==null?null:m.Cells.Select(c=>(c.DetailId??c.MaterialId)+"-"+m.BackgroundRGB.ToString("X6")+"-"+(o.Fit?1:0)).Distinct().Where(k=>details.levels.ContainsKey(k)).ToDictionary(k=>k,k=>details.levels[k]);
+            Disk.Save(path+".json",new{layout=m,shapes,direct,levels},ct);
             progress("Web "+items.Count+" / "+scope.Count,items.Count*100/scope.Count);
         }
         string detail=details.levels.Count>0?"detail.json":null;
         if(detail!=null)Disk.Save(Path.Combine(temp,detail),details.levels,ct);
-        Disk.Save(Path.Combine(temp,"manifest.json"),new{version="3.0",start=Start,works=items,experiments,edges,detail},ct);
+        Disk.Save(Path.Combine(temp,"manifest.json"),new{version="8.0",movieStamp=Guid.NewGuid().ToString("N"),lazy=BankPool!=null,start=Start,works=items,experiments,edges,detail},ct);
         publication.Finish(temp,scope,details,ct);
         ct.ThrowIfCancellationRequested();
         Directory.Move(temp,dir);

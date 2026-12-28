@@ -25,7 +25,7 @@ static class FlowerTrial {
     }
     public static double Texture(Bitmap b){
         double sum=0;
-        for(int y=0;y<b.Height;y+=3)for(int x=0;x<b.Width;x+=3)
+        for(int y=0;y<b.Height;y+=3)for(int x=0;x+2<b.Width;x+=3)
             sum+=Math.Abs(Y(b.GetPixel(x,y))-Y(b.GetPixel(x+2,y)));
         return sum*9/(b.Width*b.Height);
     }

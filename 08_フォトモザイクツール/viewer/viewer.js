@@ -3,7 +3,7 @@ import {Compositor} from './gpu.js'
 import {Monitor,profile} from './lab.js'
 const $=s=>document.querySelector(s),canvas=$('canvas'),g=canvas.getContext('2d'),note=$('output')
 const manifest=await fetch('manifest.json').then(r=>{if(!r.ok)throw Error();return r.json()}).catch(()=>{note.textContent='目録を読み込めません。接続と manifest.json を確認してください。';throw Error('manifest')})
-const detail=manifest.detail?await fetch(manifest.detail).then(r=>r.json()).catch(()=>{note.textContent='高精細素材を利用できません';return {}}):{}
+const detail=!manifest.lazy&&manifest.detail?await fetch(manifest.detail).then(r=>r.json()).catch(()=>{note.textContent='高精細素材を利用できません';return {}}):{}
 const works=new Map(manifest.works.map(w=>[w.id,w]))
 const settings={start:.26,end:.93,back:.72,limit:22,mb:70}
 const cache=new Map(),pending=new Map(),failed=new Map(),stack=[]
@@ -107,7 +107,7 @@ function draw(im,b,alpha=1,c=null,mix=0){
 function cover(c,map,b,dt,distance=0){
  if(!visible(b))return
  const key=(c.DetailId||c.MaterialId)+'-'+map.layout.BackgroundRGB.toString(16).toUpperCase().padStart(6,'0')+'-'+(map.layout.CropMode==='contain'?1:0)
- const levels=detail[key]
+ const levels=map.levels?.[key]||detail[key]
  if(!levels?.length)return
  const size=Math.max(b.w,b.h)*dpr
  const basePx=works.get(id).width/map.layout.Columns
@@ -189,7 +189,7 @@ function travel(dt,m){
  if(route&&!available(route.c.NextWorkId))route=null
  if(!route){
    const c=choose(m)
-   if(!c){stop();note.textContent='現在の作品から移動できる候補がありません';return}
+   if(!c){stop();note.textContent=routes.value==='COMPLETE TOUR'?$('#tour').textContent:'現在の作品から移動できる候補がありません';return}
    route={c,t:0,from:{...box}}
  }
  const w=works.get(route.c.NextWorkId)
@@ -205,9 +205,15 @@ function readRecord(){
   return {visits:{},total:0,peak:0,ms:0,recent:[]}
 }
 let record=readRecord()
+function journeyLog(){return {start:manifest.start,visits:record.autoVisits||{},paths:Object.keys(record.autoPaths||{}).length}}
+$('#journeyLog').onclick=()=>{
+ const url=URL.createObjectURL(new Blob([JSON.stringify(journeyLog())],{type:'application/json'}))
+ const a=document.createElement('a');a.href=url;a.download='journey-'+manifest.start+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+}
 function saveRecord(){const t=performance.now();try{localStorage.setItem(recordKey,JSON.stringify(record))}catch{note.textContent='記録はこのタブ内のみ保持されます'}monitor.add('history',performance.now()-t)}
 function visit(k,advance){
   record.visits[k]=(record.visits[k]||0)+1
+  ;(record.lastVisit??={})[k]=Date.now();tourStatus()
   if(advance)record.total++
   record.peak=Math.max(record.peak,depth())
   record.recent=[...record.recent.slice(-19),k]
@@ -296,10 +302,55 @@ function available(k){
   const w=works.get(k)
   return w&&!blocked.has(w.map)&&!blocked.has(w.image)
 }
+const routes=$('#routes'),selfRate=$('#selfRate')
+const incoming=new Map([...works.keys()].map(k=>[k,[]])),reachable=new Set([manifest.start])
+for(const [k,to] of Object.entries(manifest.edges||{}))for(const dst of to)incoming.get(dst)?.push(k)
+for(const key of reachable)for(const dest of manifest.edges?.[key]||[])if(works.has(dest))reachable.add(dest)
+function route7(items,style){
+ const visits=k=>record.visits[k]||0
+ const unseen=[...reachable].filter(k=>!visits(k)&&available(k))
+ const complete=style==='COMPLETE TOUR'
+ if(complete&&!unseen.length){
+   $('#tour').textContent='到達可能な '+reachable.size+' 作品を発見しました'
+   if(!$('#continue').checked)return null
+ }
+ const fresh=unseen.filter(k=>works.get(k).fresh)
+ const goals=style==='GROWING WORLD'&&fresh.length?fresh:unseen
+ if(goals.length&&['DISCOVERY','COMPLETE TOUR','GROWING WORLD'].includes(style)){
+   const dist=new Map(goals.map(k=>[k,0])),queue=goals.slice()
+   for(const k of queue)for(const prev of incoming.get(k)||[])if(!dist.has(prev)&&available(prev)){
+     queue.push(prev);dist.set(prev,dist.get(k)+1)
+   }
+   const shortest=Math.min(...items.map(c=>dist.get(c.NextWorkId)??Infinity))
+   if(Number.isFinite(shortest))items=items.filter(c=>dist.get(c.NextWorkId)===shortest)
+   else if(complete){$('#tour').textContent='現在地から未訪問作品への経路なし。開始位置に戻ってください';return null}
+ }
+ const different=items.filter(c=>c.NextWorkId!==id)
+ if(different.length&&Math.random()*100>=Number(selfRate.value))items=different
+ const recent=record.recent.slice(-8),loop=recent.length>=4&&new Set(recent).size<=2
+ let best=-Infinity,winner
+ for(const c of items){
+    const k=c.NextWorkId,n=visits(k)
+    const age=Math.min(60,(Date.now()-(record.lastVisit?.[k]||0))/1000)
+    const cost=Math.abs(c.X+c.Width/2-.5)+Math.abs(c.Y+c.Height/2-.5)
+    let score=Math.random()
+    if(style!=='RANDOM')score+=(!n?4:0)-Math.log1p(n)+age/120-cost*.5-(recent.includes(k)?style==='NO REPEAT'?12:2:0)
+    if(style==='DEEP EXPLORER')score+=Math.log1p(manifest.edges?.[k]?.length||0)
+    if(loop&&recent.includes(k))score-=6
+    if(score>best){best=score;winner=c}
+ }
+ return winner
+}
+function tourStatus(){
+ const seen=[...reachable].filter(k=>record.visits[k]).length
+ $('#tour').textContent=(seen===reachable.size?'達成　':'')+seen+'/'+reachable.size+' 作品　到達不能 '+(works.size-reachable.size)+' 件（開始点からのリンク経路なし）'
+}
+routes.onchange=()=>{route=null;playingBack=false;tourStatus()}
 function choose(m){
   const preset=$('#preset').value
   let items=m.Cells.filter(c=>available(c.NextWorkId))
   if(!items.length)return null
+  if(routes.value!=="演出に従う")return route7(items,routes.value)
   if(playingBack)return items[Math.floor(random()*items.length)]
   const recent=record.recent.slice(-Math.max(1,tune.recent)),loop=recent.length>=4&&new Set(recent).size<=2
   const all=[...works.keys()].every(k=>record.visits[k])
@@ -336,7 +387,7 @@ function resource(url){
     try{
       const r=await fetch(url,{signal:ctrl.signal})
       if(!r.ok)throw Error(url)
-      if(url.endsWith('.json'))data=await r.json()
+      if(url.endsWith('.json')){data=await r.json();size=Number(r.headers.get('content-length')||0)*2}
       else{
         const blob=await r.blob(),fetched=performance.now()
         monitor.add('fetch',fetched-t)
@@ -392,7 +443,7 @@ function resize(){
   W=w;H=h;canvas.width=w*d;canvas.height=h*d;g.setTransform(d,0,0,d,0,0)
   if(w!==oldW||h!==oldH)route=null;focus={x:W/2,y:H/2};dirty=true
 }
-function stop(){playingBack=camera.returning=false;camera.reverse=camera.rewind=null;camera.spin=0;journey=paused=false;route=null;$('#auto').textContent='▶ AUTO JOURNEY'}
+function stop(){play8=false;playingBack=camera.returning=false;camera.reverse=camera.rewind=null;camera.spin=0;journey=paused=false;route=null;$('#auto').textContent='▶ AUTO JOURNEY'}
 function reset(){
   stop();camera.reset();camera.angle=+$("#angle").value*Math.PI/180;dropArchive();lost=0;id=manifest.start;stack.length=0;box=base(id);focus={x:W/2,y:H/2}
   active=null;fade=direction=0;dirty=true
@@ -418,6 +469,7 @@ function zoom(f,x,y,nx=x,ny=y){
 }
 function pop(){
   const p=stack.pop();if(!p)return
+  capture8('return',true)
   camera.reverse=null;box=inverse(box,p.rel);id=p.id;visit(id,false);refill();active=p.cell;fade=1;direction=-1;route=null;dirty=true
 }
 function back(){
@@ -517,10 +569,15 @@ function render(dt){
           phase=manual?'手動リンク':'重ね合わせ'
           setClip(b);draw(ci,cb,fade,c,c.TintPercent/100*(1-(mode>=3?smooth(fade):fade)));endClip()
           if(fade>=1&&direction>0&&r>=settings.end&&(!journey||!paused)){
-            const crossing=performance.now();camera.cross();pushFrame({id,path:pref.value==='BOOMERANG'&&route?{from:route.from,t:route.t,cell:selection}:null,cell:selection,tile,rel,crop:c.Crop,before:{...box},focus:{...focus},scale:box.w/base(id).w,fade,entry:cb.w/Math.min(W,H),aspect:cb.w/cb.h})
+            capture8('link',true);const crossing=performance.now();camera.cross();pushFrame({id,path:pref.value==='BOOMERANG'&&route?{from:route.from,t:route.t,cell:selection}:null,cell:selection,tile,rel,crop:c.Crop,before:{...box},focus:{...focus},scale:box.w/base(id).w,fade,entry:cb.w/Math.min(W,H),aspect:cb.w/cb.h})
             const un=inverse(cb,rel)
             performanceLog.drift=Math.hypot(un.x-box.x,un.y-box.y)
             performanceLog.scaleDelta=Math.abs(un.w/box.w-1)
+            if(journey){
+              const counts=record.autoVisits??={},pairs=record.autoPaths??={}
+              counts[child.id]=(counts[child.id]||0)+1
+              pairs[id+'-'+child.id]=1
+            }
             box=cb;id=child.id;visit(id,true);transitionMs=now-enterTime;active=null;route=null;fade=0;dirty=true;phase='移行';monitor.add('transition',performance.now()-crossing);monitor.add('fade',transitionMs)
           }
         }
@@ -534,8 +591,68 @@ function metrics(){
   const a=performanceLog,visits=Object.values(record.visits)
   return {id,depth:depth(),quality:['LOW','STANDARD','HIGH'][quality],displayPx,loaded,pending:pending.size,drift:a.drift,scaleDelta:a.scaleDelta,avgFPS:1000*a.count/a.sum,p95:a.p95,maxFrame:a.max,stops:a.stops,history:stack.length,spilled,lost,found:visits.length,share:Math.max(0,...visits)/Math.max(1,visits.reduce((a,b)=>a+b,0)),tile:selection,next,zoom:box.w/base(id).w,fps,cost,cache:cache.size,mb:bytes/1048576,loadMs,transitionMs,phase,fade,mode,errors,box,journey}
 }
+
+let recording8=false,hold8=false,play8=false,zero8=0,pause8=0,last8=-1,track8=[],next8=0,settings8={}
+const status8=msg=>$('#status8').textContent=msg
+function capture8(action='',force=false){
+ if(!recording8||hold8||!box)return
+ const t=(performance.now()-zero8)/1000,prior=track8.at(-1)
+ if(!force&&t-last8<.10&&prior?.id===id)return
+ const k={id,t:+t.toFixed(4),x:(W/2-box.x)/box.w,y:(H/2-box.y)/box.h,z:box.w/base(id).w,r:camera.angle,tile:selection,depth:depth(),aspect:box.w/box.h,action}
+ if(!force&&prior&&prior.id===id&&Math.max(...['x','y','z','r'].map(p=>Math.abs(k[p]-prior[p])))<1e-6&&t-last8<1)return
+ if(prior&&!action)k.action=prior.id!==id?(prior.depth>k.depth?'back':'enter'):prior.r!==k.r?'rotate':prior.z!==k.z?'zoom':'pan'
+ track8.push(k);last8=t
+ status8('記録中 '+t.toFixed(1)+' 秒　'+track8.length+' 点')
+ if(track8.length>=36000)end8()
+}
+function end8(){
+ if(recording8&&!hold8&&track8.length<36000)capture8('end',true)
+ recording8=hold8=play8=false;$('#pause8').textContent='一時停止'
+ status8('停止　'+track8.length+' 点')
+}
+function log8(){return {version:8,start:manifest.start,stamp:manifest.movieStamp||'',...settings8,keys:track8}}
+$('#record8').onclick=()=>{
+ if(track8.length&&!confirm('現在の記録をクリアして新しく記録しますか？'))return
+ play8=hold8=false;recording8=true;track8=[];last8=-1;zero8=performance.now()
+ settings8={mode:pref.value,route:routes.value,speed:speed(),selfRate:+selfRate.value}
+ capture8('start',true)
+}
+$('#pause8').onclick=()=>{
+ if(!recording8&&!play8)return
+ if(!hold8){capture8('pause',true);pause8=performance.now()}
+ else zero8+=performance.now()-pause8
+ hold8=!hold8;$('#pause8').textContent=hold8?'再開':'一時停止'
+ if(hold8)status8('一時停止中')
+}
+$('#end8').onclick=end8
+$('#save8').onclick=()=>{
+ if(!track8.length)return
+ const url=URL.createObjectURL(new Blob([JSON.stringify(log8())],{type:'application/json'}))
+ const a=document.createElement('a');a.href=url;a.download='cinema-'+manifest.start+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+$('#play8').onclick=()=>{
+ if(track8.length<2)return
+ end8();reset();next8=0;play8=true;zero8=performance.now();dirty=true
+}
+function playback8(){
+ if(!play8||hold8)return
+ const time=(performance.now()-zero8)/1000
+ while(next8+1<track8.length&&track8[next8+1].t<=time)next8++
+ const k=track8[next8],b=track8[next8+1]||k
+ const w=works.get(k.id)
+ if(!available(k.id)){end8();status8('作品を読み込めません');return}
+ if(!resource(w.map)||!resource(w.image)){zero8+=Math.min(80,now-last);dirty=true;return}
+ const f=k.id===b.id?clamp((time-k.t)/Math.max(.00001,b.t-k.t)):0
+ const val=p=>k[p]+(b[p]-k[p])*f
+ id=k.id;const width=base(id).w*val('z'),height=width/val('aspect')
+ box={x:W/2-val('x')*width,y:H/2-val('y')*height,w:width,h:height}
+ direction=0;camera.angle=val('r');dirty=true;status8('再生 '+time.toFixed(1)+' 秒')
+ if(next8===track8.length-1)end8()
+}
+
 function frame(t){
   requestAnimationFrame(frame)
+  playback8()
   const raw=t-last,dt=Math.max(1,Math.min(80,raw));last=now=t
   if(!document.hidden){
     record.ms+=dt
@@ -550,6 +667,7 @@ function frame(t){
   selectPolicy()
   const start=performance.now()
   try{render(dt)}catch(e){if(mode!==4)throw e;fallback('GPU描画を停止しました '+e.message)}
+  capture8()
   cost=performance.now()-start;monitor.add('render',cost)
   if(++frames&&t-stamp>700){fps=Math.round(frames*1000/(t-stamp));frames=0;stamp=t}
   if(!uiDirty&&journey&&t-lastUI<policy.ui)return
@@ -654,6 +772,6 @@ function replay(seed=31){
 }
 $('#replay').onclick=()=>replay()
 window.onresize=resize;document.onvisibilitychange=()=>{dirty=true;last=performance.now();points.clear();down=null;saveRecord()}
-window.lab={metrics,settings,geometry,rect,inverse,report,replay,setMode,tune,camera,monitor}
+window.lab={log8,journeyLog,metrics,settings,geometry,rect,inverse,report,replay,setMode,tune,camera,monitor}
 resize();reset();visit(id,false);requestAnimationFrame(frame)
 setTimeout(()=>{if(note.textContent.startsWith('ホイール'))note.textContent=''},4000)

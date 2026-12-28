@@ -73,12 +73,13 @@ static class ArtColor {
                 using(var small=Images.Scale(src,4,4,o,true))a=Color.FromArgb(Images.Reduce(Images.Sample(small,0,0,4),4,1)[0]);
                 var target=Target(a,Color.FromArgb(c.TintRGB),o,c.Effect);
                 if(o.Protect&&a.R>a.G&&a.G>a.B&&a.R-a.B>25&&a.GetHue()<45)t*=.75;
-                double gain=1-t*(1-(o.Texture+o.Edges)/200d)*(c.Effect==3?.3:.85);
+                double gain=1-t*(1-(o.Texture+o.Edges)/200d)*(c.Effect==3?.3:c.Effect==5?.48:.85);
                 var mat=new ColorMatrix();var orig=new[]{a.R,a.G,a.B};
                 for(int j=0;j<3;j++){
                     mat[j,j]=(float)gain;
                     double offset=(target[j]-orig[j])*t;
                     if(o.Protect)offset=Math.Tanh(offset/52)*52;
+                    if(c.Effect==5)offset*=1-.35*Math.Abs(orig[j]-128)/128d;
                     mat[4,j]=(float)((orig[j]*(1-gain)+offset)/255);
                 }
                 using(var attr=new ImageAttributes()){

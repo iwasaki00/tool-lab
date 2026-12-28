@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PHOTO MOSAIC LAB • 07 検証記録</title>
+<style>
+*{box-sizing:border-box}body{background:#101b24;color:#f2f6fb;font:16px/1.75 "Yu Gothic UI",sans-serif;max-width:1250px;padding:4vw;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #39505d;padding-bottom:16px;font-weight:700;letter-spacing:.13em}
+a,small,header,section b{color:#79e3cc}a{font-weight:600;text-underline-offset:4px}
+h1{font-size:clamp(2rem,5.3vw,5rem);line-height:1;letter-spacing:-.045em;margin-bottom:18px}h2{margin-top:2.2em;border-top:1px solid #39505d;padding-top:22px}
+.grid,section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:18px}section{margin-top:26px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+section div{background:#1d2f3d;padding:16px 20px;border-radius:10px}b{font-size:1.55em;display:block}img,video{display:block;width:100%;height:auto;border-radius:8px;background:#091016}
+figcaption,p{color:#b8cbd6}figure{margin:0}figcaption{padding:8px 0}input{width:100%;accent-color:#57dec8}#pair{position:relative}#pair img+img{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}nav{display:flex;gap:20px;flex-wrap:wrap}
+</style>
+<header>PHOTO MOSAIC LAB <span>0.7.0 / 検証記録</span></header>
+<h1>INFINITE MEGA WORLD</h1>
+<p>小型人工画像と花の写真を使ったWindows x64での検証です。画像をクリックすると原寸で開きます。</p>
+<section><div><b>1,000 / 1,000</b>グラフ上で到達</div><div><b>138.0 秒</b>1,000作品の生成</div><div><b>32,000² px</b>7階層・5,334枚</div><div><b>13 / 13</b>実ブラウザで発見</div></section>
+<h2>01　生成から探索まで</h2>
+<div class="grid"><figure><video controls muted playsinline preload="metadata" src="build.mp4"></video><figcaption>300作品の生成を短縮再生</figcaption></figure><figure><video controls muted playsinline preload="metadata" src="pyramid.mp4"></video><figcaption>分割画像の段階表示・拡大</figcaption></figure><figure><video controls muted playsinline preload="metadata" src="tour.mp4"></video><figcaption>COMPLETE TOUR　13作品の探索</figcaption></figure></div>
+<p>検証画面の連続キャプチャです。生成中の左側は次回の作成設定です。実行中の試験は8×6枠、枠あたり24pxです。Windowsの画面記録では数値欄の一部が空白に写ります。</p>
+<h2>02　WindowsとWeb</h2><div class="grid"><figure><a href="windows.png"><img loading="lazy" src="windows.png" alt="MEGA 管理画面"></a><figcaption>MEGA 管理画面</figcaption></figure><figure><a href="report.png"><img loading="lazy" src="report.png" alt="300作品の品質と接続"></a><figcaption>300作品の品質と接続</figcaption></figure><figure><a href="web1000.png"><img loading="lazy" src="web1000.png" alt="1,000作品のWeb表示"></a><figcaption>1,000作品のWeb表示</figcaption></figure></div><h2>03　世界を拡張する</h2><div class="grid"><figure><a href="growth-before.png"><img loading="lazy" src="growth-before.png" alt="適用前の接続候補"></a><figcaption>適用前の接続候補</figcaption></figure><figure><a href="growth-after.png"><img loading="lazy" src="growth-after.png" alt="300 → 303 作品　到達率100%"></a><figcaption>300 → 303 作品　到達率100%</figcaption></figure></div><h2>04　完全バックアップと復元</h2><div class="grid"><figure><a href="backup.png"><img loading="lazy" src="backup.png" alt="バックアップ照合"></a><figcaption>バックアップ照合</figcaption></figure><figure><a href="restore.png"><img loading="lazy" src="restore.png" alt="別フォルダに復元した303作品"></a><figcaption>別フォルダに復元した303作品</figcaption></figure></div>
+<h2>05　花の写真で配置を比較</h2>
+<p>下のスライダーで左右の境界を動かせます。左はSTUDIO 80、右はSTUDIO PRO 70。固定補正35%。</p>
+<div id="pair"><img src="pro70.png" alt="PRO 70"><img id="old" src="baseline.png" alt="STUDIO 80"></div>
+<input type="range" aria-label="比較位置" min="0" max="100" value="50" oninput="document.getElementById('old').style.clipPath='inset(0 '+(100-this.value)+'% 0 0)'">
+<div class="grid"><a href="baseline.png">STUDIO 80　214種 / 最大50回 / RMSE 24.63</a><a href="pro70.png">PRO 70　215種 / 最大44回 / RMSE 24.55</a></div>
+<p>上位1%の占有率は43.2%から45.3%に上昇。最大回数の低下と集中の改善は一致しません。目標写真 Samantha Forsberg、素材はTensorFlow flower_photos。トリミング・縮小・配置・色補正を実施。<a href="CREDITS.txt">全撮影者・出典・CC BY 2.0</a></p>
+<h2>06　測定データ</h2><nav><a href="../docs/v7.md">条件・制約</a><a href="features.csv">人工特徴量</a><a href="parallel.csv">並列度</a><a href="world.csv">世界生成</a><a href="pyramid.csv">分割描画</a><a href="export.csv">Web出力</a><a href="pro.csv">画質と使用頻度</a><a href="optimizer.txt">改善案</a><a href="tests.txt">検証ログ</a><a href="web1000.json">ブラウザ計測</a></nav></html>

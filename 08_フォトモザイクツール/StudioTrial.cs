@@ -17,18 +17,19 @@ static class StudioTrial {
         Directory.CreateDirectory("evidence6");
         try{
             if(mode=="bench"){
+                File.WriteAllText("evidence6/blocks.csv","set,round,restored,ms,bytes,reused,built\r\n");
                 foreach(var name in new[]{"flowers","mass"}){
                     using(var b=new PhotoBank("lab/v5/"+name)){
                         var photos=b.Available().Select(r=>r.P).ToList();
-                        foreach(var p in photos)p.IndexRoot=Path.GetFullPath("lab/v6/"+name);
+                        string root=Path.GetFullPath("lab/v6/"+name+Guid.NewGuid().ToString("N"));foreach(var p in photos)p.IndexRoot=root;
                         var o=new Settings{Candidates=64};
-                        for(int i=0;i<4;i++){
-                            var sw=Stopwatch.StartNew();var index=new PhotoSearch(photos,o);
+                        for(int i=0;i<6;i++){
+                            var sw=Stopwatch.StartNew();var index=new PhotoSearch(i==4?photos.Skip(1).ToList():photos,o);
                             double ms=sw.Elapsed.TotalMilliseconds;
                             var f=Directory.GetFiles(photos[0].IndexRoot+"/index6","*.kd").First();
-                            File.AppendAllText("evidence6/index.csv",BankTrial.Csv(name,i,index.Restored,ms,new FileInfo(f).Length)+"\r\n");
+                            File.AppendAllText("evidence6/blocks.csv",BankTrial.Csv(name,i,index.Restored,ms,index.IndexBytes,index.Reused,index.Rebuilt)+"\r\n");
                             if(i==1)File.WriteAllBytes(f,new byte[7]);
-                            if(i>=1)Assert(index.Restored==(i!=2),name+" index "+i);
+                            if(i==4)Assert(index.Rebuilt==1&&index.Reused>0,"delta");else if(i>=1)Assert(index.Restored==(i!=2),name+" index "+i);
                         }
                         bool hit;var t=name=="mass"?photos.Last():Images.Analyze(Path.Combine("lab/v4-photos/flower_photos",File.ReadAllLines("evidence5/CREDITS.txt")[5].Split(' ')[0]),new Settings(),ct,out hit,"lab/v6/target");
                         Compare(photos,t,"evidence6/"+name,ct);
@@ -41,11 +42,11 @@ static class StudioTrial {
     public static void Compare(List<Photo> photos,Photo target,string prefix,CancellationToken token){
         var rows=new List<string>{"mode,searchMs,totalMs,rmse,ssim,texture,edge,used,max,meanTint,peakMiB,distribution"};
         double texture=1,edge=1;
-        foreach(string mode in "0 25 35 50 75 100 auto HSL Lab texture adaptive K256 dynamic full BALANCED ADAPTIVE STUDIO".Split(' ')){
+        foreach(string mode in "0 25 35 50 75 100 auto HSL Lab texture adaptive K256 dynamic full BALANCED ADAPTIVE STUDIO STUDIO80".Split(' ')){
             int tint;bool fixedTint=int.TryParse(mode,out tint);
             int effect=Array.IndexOf(new[]{"HSL","Lab","texture","adaptive"},mode)+1;
             var o=new Settings{Columns=32,Rows=24,Pixels=24,Strict=true,Tint=fixedTint?tint:35,Correction=effect,AutoTint=effect==4||mode=="auto",
-                Dynamic=mode=="dynamic",Candidates=mode=="full"?0:mode=="K256"?256:64,Policy=PhotoSearch.Policies.Contains(mode)?mode:"QUALITY"};
+                Dynamic=mode=="dynamic",Candidates=mode=="full"?0:mode=="K256"?256:64,Diversity=mode=="STUDIO80"?80:50,Policy=mode=="STUDIO80"?"STUDIO":PhotoSearch.Policies.Contains(mode)?mode:"QUALITY"};
             using(var r=Engine.Make(target,photos,o,"comparison",token,v=>{}))
             using(var a=Images.Scale(r.Canvas,128,96,o,true))
             using(var goal=Images.Load(target,128,96,o,true,token)){
@@ -60,9 +61,99 @@ static class StudioTrial {
         }
         File.WriteAllLines(prefix+".csv",rows);
     }
+    static void Checks(PhotoBank b){
+        var w=BankWorld.List(b).First(x=>x.Output!=null);
+        var doc=new Studio(b,w,0);
+        var ids=doc.Pool.Keys.Take(2).ToArray();
+        BankAdmin.Group(b,ids,1);Assert(doc.Pool[ids[0]].Family==doc.Pool[ids[1]].Family,"manual group");
+        BankAdmin.Group(b,ids,0);Assert(doc.Pool[ids[0]].Family!=doc.Pool[ids[1]].Family,"manual split");
+        BankAdmin.Group(b,ids,2);
+        Assert(BankAdmin.Storage(b,4096).Contains("MiB"),"capacity");
+        Assert(BankAdmin.History(b,new[]{w.Start}).Contains(w.Output),"export history");
+        var log=Disk.Read<WorldReview.Journey>("evidence6/visits.json");
+        Assert(log.start==doc.Shelf.Start&&log.visits.Count>0,"journey log");
+        var before=Disk.Json().Serialize(doc.M);
+        bool denied=false;
+        try{doc.Apply(new Dictionary<int,Cell>{{0,doc.Assign(0,doc.Pool.Values.Last())}});}catch{denied=true;}
+        Assert(denied&&before==Disk.Json().Serialize(doc.M),"fixed protected");
+        var pair=Enumerable.Range(1,doc.M.Cells.Count-1).Where(i=>!doc.Fixed(i)).ToList();
+        bool swap=false;
+        foreach(int j in pair.Skip(1)){
+            int i=pair.First();
+            if(doc.M.Cells[i].MaterialId==doc.M.Cells[j].MaterialId)continue;
+            try{doc.Apply(new Dictionary<int,Cell>{{i,doc.Assign(i,doc.Pool[doc.M.Cells[j].MaterialId])},{j,doc.Assign(j,doc.Pool[doc.M.Cells[i].MaterialId])}});swap=true;break;}catch{}
+        }
+        Assert(swap&&doc.Valid(),"swap");
+        doc.Back(false);Assert(before==Disk.Json().Serialize(doc.M),"swap undo");
+        var lines=new List<string>{"algorithm,tried,accepted,ms,initial,final,rmse,ssim,used,max,tint,important"};
+        foreach(int method in new[]{0,1}){
+            var opt=new Studio.Run{Method=method,Trials=300,Stale=300,Seconds=20};
+            doc.Improve(pair.ToArray(),opt,x=>{});doc.Apply(opt.Delta);
+            using(var im=doc.Render())lines.Add(BankTrial.Csv(method,opt.Tried,opt.Accepted,opt.Time,opt.Initial,opt.Best)+","+BankTrial.Csv(doc.Metrics(im).Cast<object>().ToArray()));
+            if(opt.Delta.Count>0)doc.Back(false);
+        }
+        File.WriteAllLines("evidence6/methods.csv",lines);
+        var part=pair.Take(10).ToArray();var r=new Studio.Run();doc.Improve(part,r,q=>{},true);
+        Assert(r.Delta.Keys.All(part.Contains)&&r.Delta.Count>0,"region regeneration");
+        Assert(before==Disk.Json().Serialize(doc.M),"unapplied edits isolated");
+        using(var previous=new PhotoBank("lab/v5/demoBank-final")){
+            var old=BankWorld.List(previous).First(x=>x.Count==10);
+            var legacy=new Studio(previous,old,0);
+            using(var im=legacy.Render())Assert(im.Width>0&&legacy.Valid(),"v5 bank world read");
+        }
+        foreach(string name in new[]{"mass","flowers"}){
+            using(var source=new PhotoBank("lab/v5/"+name)){
+                var pool=source.Available().Select(a=>a.P).ToList();var o=new Settings{Candidates=64};
+                string root=Directory.GetDirectories("lab/v6",name+"*").Where(dir=>Path.GetFileName(dir).Length==name.Length+32).OrderByDescending(Directory.GetCreationTimeUtc).First();
+                foreach(var p in pool)p.IndexRoot=root;
+                var clock=Stopwatch.StartNew();var search=new PhotoSearch(pool,o);
+                var elapsed=clock.Elapsed.TotalMilliseconds;
+                Assert(search.Restored,"restart "+name+" "+elapsed.ToString("F2")+" ms");
+            }
+        }
+        Chart("color",new[]{"35","auto","adaptive","texture"},new[]{"固定 35%","従来自動","適応補正","模様保持"});
+        Chart("placement",new[]{"35","BALANCED","ADAPTIVE","STUDIO80"},new[]{"QUALITY","BALANCED","ADAPTIVE","STUDIO 80"});
+        MainWindow.ShowTrial(b,w);
+    }
+    static void Chart(string file,string[] names,string[] titles){
+        using(var image=new Bitmap(1600,1320))
+        using(var g=Graphics.FromImage(image))
+        using(var font=new Font("Yu Gothic UI",16,FontStyle.Bold)){
+            g.Clear(Color.FromArgb(26,41,56));
+            for(int i=0;i<names.Length;i++){
+                int x=i%2*792+20,y=i/2*644+10;
+                using(var im=new Bitmap("evidence6/flowers-"+names[i]+".png"))g.DrawImageUnscaled(im,x,y+46);
+                g.DrawString(titles[i],font,Brushes.White,x,y+5);
+            }
+            using(var small=new Font("Segoe UI",10))g.DrawString("TensorFlow Flowers   /   CC BY 2.0   /   Target by Samantha Forsberg   /   Photographers and modifications in CREDITS.txt",small,Brushes.White,20,1290);
+            image.Save("evidence6/"+file+".png",ImageFormat.Png);
+        }
+    }
     static void TestWorld(string mode){
         using(var b=new PhotoBank("lab/v6/demo")){
+            if(mode=="checks"){Checks(b);return;}
             if(mode=="screens"){ScreenTest(b);return;}
+            if(mode=="review"){
+                var w=BankWorld.List(b).First(x=>x.Output!=null);
+                using(var f=new MainWindow.Quality6(b,w)){
+                    f.Shown+=async(s,e)=>{await Task.Delay(400);while(!f.Done)await Task.Delay(200);MainWindow.Shot6(f,"report");f.Close();};
+                    Application.Run(f);
+                }
+                var r=new WorldReview(b,w,ct);r.Propose(3,ct);
+                File.WriteAllText("evidence6/review.json",Disk.Json().Serialize(r));
+                Assert(r.Drafts.Count>0,"world suggestions");
+                var trial=w.Copy(b);trial.Name="WORLD TEST";
+                trial.Ready=trial.Count;trial.Summary="test";Directory.CreateDirectory(trial.Folder);
+                foreach(string file in Directory.GetFiles(w.Folder))File.Copy(file,Path.Combine(trial.Folder,Path.GetFileName(file)));
+                var shelf=Shelf.Open(trial.Folder);
+                var freshIds=shelf.Works.ToDictionary(k=>k.Id,k=>Guid.NewGuid().ToString("N"));
+                shelf.Start=freshIds[shelf.Start];foreach(var work in shelf.Works)work.Config.WorkId=freshIds[work.Id];shelf.Save();
+                var rr=new WorldReview(b,trial,ct);rr.Propose(3,ct);rr.Commit();
+                var result=new WorldReview(b,trial,ct);
+                File.WriteAllText("evidence6/review-after.json",Disk.Json().Serialize(result));
+                Assert(result.Items.Average(k=>k.Error)<r.Items.Average(k=>k.Error)&&trial.Connected,"world improvement");
+                return;
+            }
             b.Register(Path.GetFullPath("lab/v5/scale/1"),false);b.Scan(ct,(s,n)=>{});
             var world=new BankWorld{Name="STUDIO • 10",Count=10,Strategy=1};
             world.Options.Pixels=32;world.Options.Correction=4;world.Options.Dynamic=true;world.Options.Policy="STUDIO";
