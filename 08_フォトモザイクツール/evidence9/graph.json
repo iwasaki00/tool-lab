@@ -1,0 +1,136 @@
+[
+  {
+    "d": "world10",
+    "works": 10,
+    "reachable": 10,
+    "photos": 10,
+    "indexMs": 50.3196,
+    "generated": 2500,
+    "rejected": 1848,
+    "invalid": 0,
+    "duplicates": 1761,
+    "groups": {
+      "EASY": 660,
+      "ALL": 395,
+      "EXPERT": 132,
+      "ENDLESS": 660,
+      "CUSTOM": 653
+    },
+    "modes": {
+      "0": 198,
+      "1": 198,
+      "2": 198,
+      "3": 197,
+      "4": 263,
+      "5": 197,
+      "6": 197,
+      "7": 263,
+      "8": 197,
+      "9": 395,
+      "10": 197
+    },
+    "generateMs": 66.83150000000066
+  },
+  {
+    "d": "bank100",
+    "works": 100,
+    "reachable": 100,
+    "photos": 926,
+    "indexMs": 343.2246,
+    "generated": 2500,
+    "rejected": 344,
+    "invalid": 0,
+    "duplicates": 789,
+    "groups": {
+      "EASY": 436,
+      "ALL": 258,
+      "NORMAL": 430,
+      "HARD": 86,
+      "EXPERT": 430,
+      "ENDLESS": 430,
+      "CUSTOM": 430
+    },
+    "modes": {
+      "0": 259,
+      "1": 216,
+      "2": 216,
+      "3": 216,
+      "4": 216,
+      "5": 216,
+      "6": 258,
+      "7": 215,
+      "8": 215,
+      "9": 258,
+      "10": 215
+    },
+    "generateMs": 106.56439999999895
+  },
+  {
+    "d": "lab/v7/web300",
+    "works": 300,
+    "reachable": 300,
+    "photos": 920,
+    "indexMs": 689.8645000000001,
+    "generated": 2500,
+    "rejected": 0,
+    "invalid": 0,
+    "duplicates": 816,
+    "groups": {
+      "EASY": 380,
+      "ALL": 227,
+      "NORMAL": 380,
+      "HARD": 380,
+      "EXPERT": 380,
+      "ENDLESS": 380,
+      "CUSTOM": 373
+    },
+    "modes": {
+      "0": 228,
+      "1": 228,
+      "2": 228,
+      "3": 227,
+      "4": 227,
+      "5": 227,
+      "6": 227,
+      "7": 227,
+      "8": 227,
+      "9": 227,
+      "10": 227
+    },
+    "generateMs": 262.0566000000126
+  },
+  {
+    "d": "lab/v7/web1000",
+    "works": 1000,
+    "reachable": 1000,
+    "photos": 1000,
+    "indexMs": 2193.4092,
+    "generated": 2500,
+    "rejected": 78,
+    "invalid": 0,
+    "duplicates": 722,
+    "groups": {
+      "EASY": 394,
+      "ALL": 234,
+      "NORMAL": 390,
+      "HARD": 312,
+      "EXPERT": 390,
+      "ENDLESS": 390,
+      "CUSTOM": 390
+    },
+    "modes": {
+      "0": 235,
+      "1": 235,
+      "2": 196,
+      "3": 196,
+      "4": 234,
+      "5": 234,
+      "6": 234,
+      "7": 234,
+      "8": 234,
+      "9": 234,
+      "10": 234
+    },
+    "generateMs": 2253.862099999934
+  }
+]

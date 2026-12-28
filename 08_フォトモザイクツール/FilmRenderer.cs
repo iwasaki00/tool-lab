@@ -16,7 +16,7 @@ using System.ComponentModel;
 
 
 class FilmRenderer:IDisposable {
-    public class View {public string Id;public double X,Y,W,H,R,Alpha=1;}
+    public class View {public string Id;public double X,Y,W,H,R,ClipW,ClipH;}
     public class Frame {public View A,B;public double Mix;}
     public FilmWorld World;public Movie Film;
     public int Width,Height,Hits,Decodes,High,Reads;
@@ -36,6 +36,11 @@ class FilmRenderer:IDisposable {
         double sum=0;Stops=p.Shots.Select(s=>sum+=s.Span()).ToArray();
         if(p.Pyramid!=""){
             root=Path.GetDirectoryName(Path.GetFullPath(p.Pyramid));pyramid=Disk.Read<Pyramid7>(p.Pyramid);
+            if(pyramid.size!=128&&pyramid.size!=256&&pyramid.size!=512||pyramid.levels.Count==0)throw new IOException("ピラミッド形式エラー");
+            foreach(var level in pyramid.levels){
+                int nx=(level.width+pyramid.size-1)/pyramid.size,ny=(level.height+pyramid.size-1)/pyramid.size;
+                if(level.width<1||level.height<1||level.width>32000||level.height>32000||level.blocks.Count!=nx*ny||level.blocks.Any(b=>b.x<0||b.y<0||b.x>=nx||b.y>=ny||b.sha==null||b.sha.Length!=64||b.file!="z"+level.level+"-"+b.x+"-"+b.y+".jpg")||level.blocks.Select(b=>b.file).Distinct().Count()!=nx*ny)throw new IOException("分割画像の目録に欠落があります。");
+            }
             if(!w.Works.ContainsKey(pyramid.work)||w.Local==null||w.Local[pyramid.work].Revision!=pyramid.revision)throw new IOException("分割画像の作品・版が一致しません。");
         }
     }
@@ -50,6 +55,26 @@ class FilmRenderer:IDisposable {
     static View Fit(View v,double x,double y,double z){
         v.W*=z;v.H*=z;v.X=(.5-x)*v.W;v.Y=(.5-y)*v.H;return v;
     }
+    Frame Replay(View view,int index){
+        var result=new Frame{A=view};
+        var keys=Film.Track;
+        // The Web recording stores a link sample immediately before the id changes.
+        int stop=index;
+        while(stop+1<keys.Count&&keys[stop+1].id==view.Id&&keys[stop].action!="link"&&keys[stop].t-keys[index].t<4)stop++;
+        var link=keys[stop];
+        if(link.action!="link"||stop+1>=keys.Count||link.tile<0)return result;
+        var cells=World.Map(view.Id).Cells;
+        if(link.tile>=cells.Count)return result;
+        var tile=cells[link.tile];var next=keys[stop+1];
+        if(next.id!=tile.NextWorkId)return result;
+        double z=view.W/Base(view.Id,view.R).W/link.z;
+        result.Mix=Smooth((z-.19)/.77);
+        var childView=Fit(Base(next.id,view.R),next.x,next.y,next.z*z);
+        childView.X+=view.X+(link.x-.5)*view.W;
+        childView.Y+=view.Y+(link.y-.5)*view.H;
+        childView.ClipW=tile.Width*view.W;childView.ClipH=tile.Height*view.H;
+        result.B=childView;return result;
+    }
     public Frame At(double progress){
         var f=Film;double u=Clamp(progress);
         if(f.Loop=="往復"||f.Mode=="BOOMERANG")u=1-Math.Abs(2*u-1);
@@ -57,8 +82,9 @@ class FilmRenderer:IDisposable {
             double time=f.Track.Last().t*u;int lo=0,hi=f.Track.Count-1;
             while(lo<hi){int mid=(lo+hi+1)/2;if(f.Track[mid].t<=time)lo=mid;else hi=mid-1;}
             var a=f.Track[lo];var b=f.Track[Math.Min(lo+1,f.Track.Count-1)];double m=Clamp((time-a.t)/Math.Max(.00001,b.t-a.t));
+            if(a.id!=b.id&&a.action=="link")return Replay(Fit(Base(a.id,a.r),a.x,a.y,a.z),lo);
             if(a.id!=b.id)return new Frame{A=Fit(Base(a.id,a.r),a.x,a.y,a.z),B=Fit(Base(b.id,b.r),b.x,b.y,b.z),Mix=m};
-            return new Frame{A=Fit(Base(a.id,a.r+(b.r-a.r)*m),a.x+(b.x-a.x)*m,a.y+(b.y-a.y)*m,a.z*Math.Pow(b.z/a.z,m))};
+            return Replay(Fit(Base(a.id,a.r+(b.r-a.r)*m),a.x+(b.x-a.x)*m,a.y+(b.y-a.y)*m,a.z*Math.Pow(b.z/a.z,m)),lo);
         }
         double t=u*Stops.Last();int i=Array.BinarySearch(Stops,t);if(i<0)i=~i;i=Math.Min(Stops.Length-1,i);
         var shot=f.Shots[i];double x=Clamp((t-(i==0?0:Stops[i-1])-shot.Hold)*shot.Speed/shot.Length);
@@ -79,6 +105,11 @@ class FilmRenderer:IDisposable {
         Fit(parent,Math.Min(1-iw,Math.Max(iw,cx)),Math.Min(1-ih,Math.Max(ih,cy)),zoom);
         child.X=parent.X+(c.X+c.Width*.5-.5)*parent.W;child.Y=parent.Y+(c.Y+c.Height*.5-.5)*parent.H;
         child.W*=zoom/factor;child.H*=zoom/factor;
+        child.ClipW=c.Width*parent.W;child.ClipH=c.Height*parent.H;
+        double cover=Math.Max(child.ClipW/child.W,child.ClipH/child.H);
+        // Maintain the child's aspect ratio as the portal exceeds the viewport.
+        double stretch=1+(cover-1)*(1-Smooth((q-.63)/.37));
+        child.W*=stretch;child.H*=stretch;
         double fade=Math.Min(.94,Math.Max(.02,shot.Fade));
         return new Frame{A=parent,B=child,Mix=Smooth((q-1+fade)/fade)};
     }
@@ -140,9 +171,11 @@ class FilmRenderer:IDisposable {
     }
     // A rotated image is sampled directly in output coordinates. The source never grows with zoom.
     unsafe void Layer(Bitmap src,View v,double mix,bool clear){
+        if(src.Width<2||src.Height<2||v.W<=0||v.H<=0)throw new IOException("入力サイズが不正です。");
         var data=src.LockBits(new Rectangle(0,0,src.Width,src.Height),ImageLockMode.ReadOnly,PixelFormat.Format32bppRgb);
         int w=src.Width,h=src.Height,stride=data.Stride/4,alpha=(int)(mix*256+.5);
         double c=Math.Cos(v.R),s=Math.Sin(v.R),sx=w/v.W,sy=h/v.H;
+        int marginX=v.ClipW<=0?0:Math.Max(0,(int)((w-v.ClipW*sx)*.5)),marginY=v.ClipH<=0?0:Math.Max(0,(int)((h-v.ClipH*sy)*.5));
         try{
             fixed(byte* ptr=Buffer){
                 IntPtr dst=(IntPtr)ptr;
@@ -154,6 +187,7 @@ class FilmRenderer:IDisposable {
                     const uint mask=0x00ff00ff;
                     for(int x=0;x<Width;x++,ax+=stepx,ay+=stepy){
                         int a=(int)(ax>>20),b=(int)(ay>>20);
+                        if(!clear&&(a<marginX||b<marginY||a>=w-marginX||b>=h-marginY))continue;
                         if((uint)a>=(uint)(w-1)||(uint)b>=(uint)(h-1)){
                             if(!clear&&(a< -1||b< -1||a>=w||b>=h))continue;
                             a=Math.Min(w-2,Math.Max(0,a));b=Math.Min(h-2,Math.Max(0,b));
@@ -193,7 +227,7 @@ class FilmRenderer:IDisposable {
                         if(x>=x1||y>=y1||x+pyramid.size<=x0||y+pyramid.size<=y0)continue;
                         if(Path.GetFileName(block.file)!=block.file)throw new IOException();
                         var tile=Cached(block.file,()=>Read(Path.Combine(root,block.file),block.sha));
-                        g.DrawImageUnscaled(tile,x-x0,y-y0);
+                        g.DrawImage(tile,new Rectangle(x-x0,y-y0,tile.Width,tile.Height));
                     }
                 }
                 Layer(roi,new View{X=v.X+((x0+x1)*.5/l.width-.5)*v.W,Y=v.Y+((y0+y1)*.5/l.height-.5)*v.H,W=v.W*(x1-x0)/l.width,H=v.H*(y1-y0)/l.height,R=v.R},blend,first);
@@ -205,14 +239,15 @@ class FilmRenderer:IDisposable {
         var f=At(u);
         Paint(f.A,1,true);Paint(f.B,f.Mix,false);
         if(p.Loop=="クロスフェード"&&u>.90)Paint(At(0).A,Smooth((u-.9)*10),false);
-        string text=time<p.TextSeconds&&p.Title!=""?p.Title:time>p.Seconds-p.TextSeconds&&p.End!=""?p.End:p.Names?World.Works[f.Mix>.5?f.B.Id:f.A.Id].name:"";
+        bool intro=time<p.TextSeconds&&p.Title!="",outro=!intro&&time>p.Seconds-p.TextSeconds&&p.End!="";
+        string text=intro?p.Title:outro?p.End:p.Names?World.Works[f.Mix>.5?f.B.Id:f.A.Id].name:"";
         if(text!=""){
             var data=canvas.LockBits(new Rectangle(0,0,Width,Height),ImageLockMode.WriteOnly,PixelFormat.Format32bppRgb);
             Marshal.Copy(Buffer,0,data.Scan0,Buffer.Length);canvas.UnlockBits(data);
             using(var g=Graphics.FromImage(canvas))using(var font=new Font("Yu Gothic UI",(float)(Height*p.FontSize*.01),FontStyle.Bold,GraphicsUnit.Pixel)){
                 var size=g.MeasureString(text,font);float x=(Width-size.Width)/2,y=(float)((Height-size.Height)*p.Position/100);
                 double tt=time<p.TextSeconds&&p.Title!=""?time:p.Seconds-time;
-                int a=(int)(255*(p.Names&&p.Title==""&&p.End==""?1:Smooth(Math.Min(tt,p.TextSeconds-tt)*3)));
+                int a=(int)(255*(!intro&&!outro?1:Smooth(Math.Min(tt,p.TextSeconds-tt)*3)));
                 using(var shadow=new SolidBrush(Color.FromArgb(a,0,0,0)))g.DrawString(text,font,shadow,x+2,y+2);
                 using(var white=new SolidBrush(Color.FromArgb(a,255,255,255)))g.DrawString(text,font,white,x,y);
             }

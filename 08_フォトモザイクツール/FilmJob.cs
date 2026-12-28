@@ -20,6 +20,10 @@ class FilmStats {
     public long Peak,ChildPeak,Temp,Bytes,RenderTicks,PipeTicks,AudioTicks;
     public double RenderMs,EncoderMs,AudioMs,Elapsed,RenderFPS,ReadMs,DecodeMs;
     public string Probe,Codec,State;
+    public int LastFrame{get{return Completed-1;}}
+    public int Remaining{get{return Expected-Completed;}}
+    public int Segments;
+    public long WorkMs;
 }
 class FilmJob {
     public string Folder,FF,Probe,Final;
@@ -75,7 +79,9 @@ class FilmJob {
         return meta;
     }
     public void Run(FilmWorld world,Movie p,CancellationToken ct,Action<string,int> update){
-        p.Validate();string credits=world.Rights(p);Directory.CreateDirectory(Folder);
+        p.Validate();string credits=world.Rights(p);
+        if(p.Audio!=""&&(!File.Exists(p.Audio)||!new[]{".wav",".mp3",".aac",".m4a"}.Contains(Path.GetExtension(p.Audio).ToLowerInvariant())))throw new IOException("音声ファイルを確認してください。");
+        Directory.CreateDirectory(Folder);
         if(File.Exists(Final))throw new IOException("完成済みです。再出力は新規ジョブで行ってください。");
         foreach(var parent in Parents(Folder))if(File.Exists(Path.Combine(parent,"manifest.json")))throw new IOException("Web 公開フォルダへの出力はできません。");
         using(var l=new FileStream(Path.Combine(Folder,"job.lock"),FileMode.OpenOrCreate,FileAccess.Write,FileShare.None)){
@@ -84,7 +90,7 @@ class FilmJob {
                 try{Exec(FF,"-f lavfi -i color=s="+p.Width+"x"+p.Height+" -frames:v 1 -c:v h264_nvenc -f null -",ct);enc="h264_nvenc";}
                 catch(IOException){update("NVENCを使用できないためCPUで続行",0);}
             }
-            string signature=FilmWorld.Digest("8.0.1"+Disk.Json().Serialize(p)+enc+Pyramid7.Hash(FF)+(p.Audio==""?"":Pyramid7.Hash(p.Audio))+(p.Pyramid==""?"":Pyramid7.Hash(p.Pyramid)));
+            string signature=FilmWorld.Digest("8.0.3"+Disk.Json().Serialize(p)+enc+Pyramid7.Hash(FF)+(p.Audio==""?"":Pyramid7.Hash(p.Audio))+(p.Pyramid==""?"":Pyramid7.Hash(p.Pyramid)));
             string id=Path.Combine(Folder,"signature.json");
             if(File.Exists(id)&&Disk.Read<string>(id)!=signature)throw new IOException("世界・映像・音源・エンコーダーが変更されています。新規ジョブを作成してください。");
             if(!File.Exists(id)){Atomic(Path.Combine(Folder,"project.json"),p);Atomic(id,signature);}
@@ -123,10 +129,10 @@ class FilmJob {
                         if(File.Exists(dest))File.Move(dest,dest+"."+suffix+".invalid");
                         File.Move(temp,dest);Atomic(hash,Pyramid7.Hash(dest));
                     }
-                    Stats.Completed=end;Stats.Cache=render.PeakCache;Stats.High=render.High;Stats.Reads=render.Reads;Stats.Decodes=render.Decodes;
+                    Stats.Completed=end;Stats.Segments++;Stats.Cache=render.PeakCache;Stats.High=render.High;Stats.Reads=render.Reads;Stats.Decodes=render.Decodes;
                     Stats.RenderMs=Ms(Stats.RenderTicks);Stats.EncoderMs=Ms(Stats.PipeTicks);Stats.ReadMs=Ms(render.ReadTicks);Stats.DecodeMs=Ms(render.DecodeTicks);
                     Stats.RenderFPS=1000*rendered/Math.Max(.001,Stats.RenderMs);Stats.Elapsed=timer.Elapsed.TotalSeconds;
-                    Stats.Temp+=new FileInfo(dest).Length;Atomic(list,Stats);Mega.Space(Folder,Stats.Temp);
+                    Stats.Temp+=new FileInfo(dest).Length;Atomic(list,Stats);Mega.Space(Folder,Stats.Temp+(p.Audio==""?0:p.Seconds*192000L));
                 }
             }
             ct.ThrowIfCancellationRequested();update("区間を結合・時刻を検証",99);
@@ -135,13 +141,13 @@ class FilmJob {
             string audio="-an";long audioStart=Now();
             if(p.Audio!=""){
                 string wav=Path.Combine(Folder,"audio-"+suffix+".wav");
-                Exec(FF,ff+"-ss "+N(p.In)+" -i "+Q(p.Audio)+" -t "+N(p.Out>0?Math.Min(p.Out-p.In,p.Seconds):p.Seconds)+" -map 0:a:0 -vn -ac 2 -ar 48000 -c:a pcm_s16le -map_metadata -1 "+Q(wav),ct);
+                Exec(FF,ff+"-protocol_whitelist file,pipe -ss "+N(p.In)+" -i "+Q(p.Audio)+" -t "+N(p.Out>0?Math.Min(p.Out-p.In,p.Seconds):p.Seconds)+" -map 0:a:0 -vn -ac 2 -ar 48000 -c:a pcm_s16le -map_metadata -1 "+Q(wav),ct);
                 long size=new FileInfo(wav).Length;if(size<200)throw new IOException("指定区間に音声がありません。");Stats.Temp+=size;
                 audio=(p.Repeat?"-stream_loop -1 ":"")+"-i "+Q(wav)+" -map 0:v -map 1:a -af \"apad,atrim=duration="+p.Seconds+",volume="+N(p.Volume/100)+",afade=t=in:d="+N(Math.Min(p.FadeIn,p.Seconds))+",afade=t=out:st="+N(Math.Max(0,p.Seconds-p.FadeOut))+":d="+N(Math.Min(p.Seconds,p.FadeOut))+"\" -c:a aac -b:a 192k";
             }
             Exec(FF,ff+"-f concat -safe 1 -i "+Q(file)+" "+audio+" -c:v copy -map_metadata -1 -movflags +faststart -video_track_timescale "+p.Fps*1000+" "+Q(result),ct);
             Stats.AudioMs=Ms(Now()-audioStart);Stats.Probe=Verify(result,p,total,ct,p.Audio!="");
-            Stats.Bytes=new FileInfo(result).Length;Stats.Elapsed=timer.Elapsed.TotalSeconds;
+            Stats.WorkMs=timer.ElapsedMilliseconds;Stats.Bytes=new FileInfo(result).Length;Stats.Elapsed=timer.Elapsed.TotalSeconds;
             ct.ThrowIfCancellationRequested();world.Rights(p);
             if(credits!="")using(var stream=new FileStream(Path.Combine(Folder,"credits-"+suffix+".txt"),FileMode.CreateNew))using(var sw=new StreamWriter(stream,Encoding.UTF8))sw.Write(credits);
             File.Move(result,Final);Stats.State="完了";Atomic(list,Stats);update("完成 "+Final,100);

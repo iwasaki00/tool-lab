@@ -1,0 +1,43 @@
+{
+  "info": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "30/1",
+        "start_time": "0.000000",
+        "duration": "60.000000",
+        "nb_frames": "1800"
+      },
+      {
+        "codec_name": "aac",
+        "r_frame_rate": "0/0",
+        "start_time": "0.000000",
+        "duration": "60.000000",
+        "nb_frames": "2814"
+      }
+    ],
+    "format": {
+      "duration": "60.000000",
+      "tags": {
+        "major_brand": "isom",
+        "minor_version": "512",
+        "compatible_brands": "isomiso2avc1mp41",
+        "encoder": "Lavf60.17.100"
+      }
+    }
+  },
+  "frames": 1800,
+  "black": 0,
+  "white": 0,
+  "blackEdges": 0,
+  "equalAdjacent": 15,
+  "lastFirst": 39.03703703703704,
+  "p95": 17.299961419753085,
+  "max": 22.617862654320987,
+  "cut": 1560,
+  "audioGap": 0
+}

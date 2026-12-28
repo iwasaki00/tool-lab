@@ -1,3 +1,27 @@
 dist/
 lab/
 *.zip
+
+# Local verification recordings, including Playwright captures
+/evidence*/**/*.mp4
+/evidence*/**/*.webm
+
+# Large generated images, pyramids and disposable test data
+/artifacts/
+/pyramids/
+/evidence*/**/pyramid/
+/evidence*/**/pyramids/
+/evidence*/**/frames/
+/evidence*/**/large/
+
+# Local build products, scratch files and caches. Keep vendor/ and sample worlds.
+/bin/
+/obj/
+/tmp/
+/cache/
+.cache/
+__pycache__/
+*.tmp
+*.part
+*.partial
+*.partial/

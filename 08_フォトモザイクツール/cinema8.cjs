@@ -7,7 +7,7 @@ async function test(){
   q.on('pageerror',e=>{errors.push(e.message);console.error(e.message)})
   await q.route('http://localhost/**',r=>{
    let f=new URL(r.request().url()).pathname.slice(1)||'index.html'
-   return r.fulfill({path:path.join(['index.html','viewer.js'].includes(f)?'viewer':'photo13',f)})
+   return r.fulfill({path:path.join(['index.html','viewer.js','camera.js','gpu.js','lab.js','style.css'].includes(f)?'viewer':'photo13',f)})
   })
   await q.goto('http://localhost/')
   await q.waitForFunction(()=>window.lab&&lab.metrics().loaded>=2)

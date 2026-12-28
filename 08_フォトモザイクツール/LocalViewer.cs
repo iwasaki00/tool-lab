@@ -41,6 +41,8 @@ sealed class LocalViewer : IDisposable {
         if(!hashes.ContainsKey(name))throw new IOException("出力目録にありません "+name);
         files[name]=hashes[name];
     }
+    internal IEnumerable<string> Assets9(){return files.Keys.Where(n=>n!="game.json"&&(n.EndsWith(".json")||n.EndsWith(".jpg")||n.EndsWith(".png")));}
+    internal byte[] Read9(string n){return Read(n);}
     byte[] Read(string name){
         string expected;
         if(!files.TryGetValue(name,out expected))throw new IOException("対象外");
@@ -57,7 +59,7 @@ sealed class LocalViewer : IDisposable {
         root=Path.GetFullPath(dir);
         hashes=Disk.Read<Dictionary<string,string>>(SafePath(root,"checksums.json"));
         var index=Document<Index>("manifest.json");
-        foreach(string name in new[]{"index.html","style.css","viewer.js","camera.js","gpu.js","lab.js"})if(hashes.ContainsKey(name))Allow(name);
+        foreach(string name in new[]{"index.html","style.css","viewer.js","camera.js","gpu.js","lab.js","discovery.js","hunt.js","game.json"})if(hashes.ContainsKey(name))Allow(name);
         var ids=new HashSet<string>();
         foreach(var w in index.works){
             if(!Regex.IsMatch(w.id,@"\A[a-f0-9]{32}\z")||w.width<1||w.height<1||w.width>2048||w.height>2048)throw new IOException("作品の形式が異なります");
@@ -101,7 +103,7 @@ sealed class LocalViewer : IDisposable {
     public void Start(UnicastIPAddressInformation lan){
         address=lan==null?IPAddress.Loopback:lan.Address;
         if(lan!=null){if(!Private(address))throw new IOException("LANアドレスを選択してください");mask=lan.IPv4Mask;}
-        listener=new TcpListener(address,0);listener.Start(8);
+        try{listener=new TcpListener(address,18434);listener.Start(8);}catch(SocketException){listener=new TcpListener(address,0);listener.Start(8);}
         host=listener.LocalEndpoint.ToString();Url="http://"+host+"/"+key+"/";
         var thread=new Thread(Listen){IsBackground=true};thread.Start();
     }
@@ -118,7 +120,7 @@ sealed class LocalViewer : IDisposable {
                             if(n>=4&&buf[n-4]==13&&buf[n-3]==10&&buf[n-2]==13&&b==10)break;
                         }
                         var lines=Encoding.ASCII.GetString(buf,0,n).Split(new[]{"\r\n"},StringSplitOptions.None);
-                        var match=Regex.Match(lines[0],@"\AGET /"+key+@"/([a-zA-Z0-9._-]*) HTTP/1\.[01]\z");
+                        var match=Regex.Match(lines[0],@"\A(?:GET|HEAD) /"+key+@"/([a-zA-Z0-9._-]*) HTTP/1\.[01]\z");
                         string name=match.Groups[1].Value;
                         if(name=="")name="index.html";
                         byte[] body=null;string mime="text/plain";
@@ -128,7 +130,7 @@ sealed class LocalViewer : IDisposable {
                         if(closing)return;
                         var head=Encoding.ASCII.GetBytes("HTTP/1.1 "+(body==null?"404 Not Found":"200 OK")+"\r\nConnection: close\r\nReferrer-Policy: no-referrer\r\nX-Content-Type-Options: nosniff\r\nCache-Control: no-store\r\nContent-Security-Policy: default-src 'self'; img-src 'self' blob:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'\r\nContent-Type: "+mime+"\r\nContent-Length: "+(body==null?0:body.Length)+"\r\n\r\n");
                         stream.Write(head,0,head.Length);
-                        if(body!=null){
+                        if(body!=null&&!lines[0].StartsWith("HEAD ")){
                             stream.Write(body,0,body.Length);Interlocked.Increment(ref Requests);
                             Last="最終接続  "+DateTime.Now.ToString("HH:mm:ss")+"   "+((IPEndPoint)client.Client.RemoteEndPoint).Address;
                         }

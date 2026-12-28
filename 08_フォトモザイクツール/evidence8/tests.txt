@@ -1,0 +1,32 @@
+six frames equal after reopen OK
+invalid tile OK
+world changed OK
+odd resolution OK
+memory OK
+disk space OK
+encoder error OK
+unmanaged source OK
+audio not authorized OK
+seed RELAX OK
+seed STANDARD OK
+seed SPEED OK
+seed DISCOVERY OK
+seed RANDOM OK
+seed CINEMA OK
+seed ENDLESS OK
+seed INFINITE FLIGHT OK
+seed DREAM OK
+seed SPIRAL OK
+seed FREE CAMERA OK
+seed BOOMERANG OK
+boomerang symmetry OK
+seed CINEMA PRO OK
+cycle endpoint OK
+missing world OK
+missing work image OK
+revoked target OK
+revoked material OK
+4K pyramid ROI 99 OK
+pyramid zoom OK
+24fps 3 segments OK
+overwrite OK

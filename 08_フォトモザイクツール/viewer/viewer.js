@@ -212,6 +212,7 @@ $('#journeyLog').onclick=()=>{
 }
 function saveRecord(){const t=performance.now();try{localStorage.setItem(recordKey,JSON.stringify(record))}catch{note.textContent='記録はこのタブ内のみ保持されます'}monitor.add('history',performance.now()-t)}
 function visit(k,advance){
+  discovery9.visit(k,advance)
   record.visits[k]=(record.visits[k]||0)+1
   ;(record.lastVisit??={})[k]=Date.now();tourStatus()
   if(advance)record.total++
@@ -473,7 +474,7 @@ function pop(){
   camera.reverse=null;box=inverse(box,p.rel);id=p.id;visit(id,false);refill();active=p.cell;fade=1;direction=-1;route=null;dirty=true
 }
 function back(){
-  stop();if(!stack.length)return reset()
+  stop();if(!stack.length){reset();discovery9.visit(id,false);return}
   let p=stack.at(-1);pop();box=p.before;focus=p.focus;fade=0;active=null;direction=0
 }
 function extras(w,m){
@@ -644,7 +645,7 @@ function playback8(){
  if(!resource(w.map)||!resource(w.image)){zero8+=Math.min(80,now-last);dirty=true;return}
  const f=k.id===b.id?clamp((time-k.t)/Math.max(.00001,b.t-k.t)):0
  const val=p=>k[p]+(b[p]-k[p])*f
- id=k.id;const width=base(id).w*val('z'),height=width/val('aspect')
+ id=k.id;const width=base(id).w*k.z*Math.pow(b.z/k.z,f),height=width/val('aspect')
  box={x:W/2-val('x')*width,y:H/2-val('y')*height,w:width,h:height}
  direction=0;camera.angle=val('r');dirty=true;status8('再生 '+time.toFixed(1)+' 秒')
  if(next8===track8.length-1)end8()
@@ -709,6 +710,7 @@ function freeStep(dt){
  zoom(Math.exp(axis('w','s')*step*.001),W/2,H/2,W/2+axis('ArrowRight','ArrowLeft')*step*.4,H/2+axis('ArrowDown','ArrowUp')*step*.4)
 }
 window.addEventListener('keydown',e=>{
+ if(document.body.classList.contains('hunt9')||!$('#panel9')?.hidden)return
  if(pref.value!=='FREE CAMERA'||!section.hidden||!['q','e','w','s','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return
  e.preventDefault();keys.add(e.key);if(!journey||paused)$('#auto').click()
 })
@@ -721,27 +723,30 @@ function gesture(){
 }
 let tap=0,down
 canvas.onpointerdown=e=>{
+  if(discovery9.blocked())return
   stop();note.textContent='';canvas.setPointerCapture(e.pointerId)
   points.set(e.pointerId,{x:e.clientX,y:e.clientY});down=points.size===1?gesture():null
 }
 canvas.onpointermove=e=>{
   if(!points.has(e.pointerId))return
+  if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>8)down=null
   let a=gesture();points.set(e.pointerId,{x:e.clientX,y:e.clientY});let b=gesture()
-  if(e.shiftKey){camera.angle+=(b.x-a.x)*.008;dirty=true;return}
+  if(e.shiftKey&&!document.body.classList.contains('hunt9')){camera.angle+=(b.x-a.x)*.008;dirty=true;return}
   zoom(Math.max(.4,Math.min(2.5,b.d/Math.max(1,a.d))),a.x,a.y,b.x,b.y)
 }
 canvas.onpointerup=e=>{
   points.delete(e.pointerId)
+  if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<7)discovery9.pick(e.clientX,e.clientY)
   if(e.pointerType==='touch'&&down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<9){
     if(e.timeStamp-tap<310&&tap)zoom(2,e.clientX,e.clientY)
     tap=e.timeStamp
   }
 }
 canvas.onpointercancel=e=>{points.delete(e.pointerId);down=null}
-canvas.ondblclick=e=>{if(tap&&e.timeStamp-tap<450)return;stop();zoom(2,e.clientX,e.clientY)}
+canvas.ondblclick=e=>{if(discovery9.blocked())return;if(tap&&e.timeStamp-tap<450)return;stop();zoom(2,e.clientX,e.clientY)}
 canvas.oncontextmenu=e=>e.preventDefault()
 canvas.addEventListener('wheel',e=>{
-  e.preventDefault();wake();stop();note.textContent=''
+  e.preventDefault();if(discovery9.blocked())return;wake();stop();note.textContent=''
   zoom(Math.exp(Math.max(-.6,Math.min(.6,-e.deltaY*(e.deltaMode? .045:.002)))),e.clientX,e.clientY)
 },{passive:false})
 $('#auto').onclick=()=>{
@@ -749,7 +754,7 @@ $('#auto').onclick=()=>{
   if(journey)paused=!paused
   journey=true;$('#auto').textContent=paused?'▶ 再開':'Ⅱ 一時停止';dirty=true
 }
-$('#stop').onclick=stop;$('#home').onclick=reset;$('#back').onclick=back
+$('#stop').onclick=stop;$('#home').onclick=()=>{reset();discovery9.visit(id,false)};$('#back').onclick=back
 $('#full').hidden=!document.fullscreenEnabled
 $('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
 $('#debug').onclick=()=>{section.hidden=true;uiDirty=true;$('pre').hidden=!$('pre').hidden;dirty=true}
@@ -773,5 +778,38 @@ function replay(seed=31){
 $('#replay').onclick=()=>replay()
 window.onresize=resize;document.onvisibilitychange=()=>{dirty=true;last=performance.now();points.clear();down=null;saveRecord()}
 window.lab={log8,journeyLog,metrics,settings,geometry,rect,inverse,report,replay,setMode,tune,camera,monitor}
+
+import {discovery} from './discovery.js'
+const discovery9=discovery({
+ manifest,canvas,works,detail,stop,reset,back,depth,
+ auto:()=>$('#auto').click(),autoOn:()=>journey,
+ state:()=>({id,x:(W/2-box.x)/box.w,y:(H/2-box.y)/box.h,z:box.w/base(id).w,r:camera.angle,aspect:box.w/box.h,depth:depth(),tile:selection,trail:stack.slice(-32)}),
+ go(k){
+  reset();id=k.id
+  const w=base(id).w*(k.z||1),h=w/(k.aspect||works.get(id).width*1.0/works.get(id).height)
+  box={x:W/2-(k.x??.5)*w,y:H/2-(k.y??.5)*h,w,h}
+  camera.angle=k.r||0
+  stack.push(...(k.trail||[]));lost=Math.max(0,(k.depth||0)-stack.length)
+  visit(id,false);dirty=true
+ },
+ point(x,y){
+  const p=camera.point(x,y,W,H)
+  return {x:(p.x-box.x)/box.w,y:(p.y-box.y)/box.h}
+ },
+ area(x,y,w,h){
+  const a=box.x+x*box.w,b=box.y+y*box.h
+  return {left:a,top:b,width:w*box.w,height:h*box.h}
+ },
+ play(keys){end8();track8=keys;$('#play8').click()},
+ log:()=>log8(),
+ start(keys){
+  recording8=true;hold8=play8=false;track8=keys;last8=keys.at(-1)?.t??-1
+  zero8=performance.now()-Math.max(0,last8)*1000
+  settings8={mode:pref.value,route:routes.value,speed:speed(),selfRate:+selfRate.value}
+  capture8('start',true)
+ },end:end8,
+ pause(v){if(recording8&&hold8!==v)$('#pause8').click()}
+})
+
 resize();reset();visit(id,false);requestAnimationFrame(frame)
 setTimeout(()=>{if(note.textContent.startsWith('ホイール'))note.textContent=''},4000)

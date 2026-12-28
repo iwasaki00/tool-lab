@@ -1,0 +1,52 @@
+{
+  "index": {
+    "works": 1000,
+    "materials": 1000,
+    "reachable": 1000,
+    "loadMs": 4.1,
+    "saveMs": 0.8,
+    "indexMs": 2831,
+    "missing": 0,
+    "imageGets": 8
+  },
+  "images": 25,
+  "results": {
+    "loadMs": 4.1,
+    "saveMs": 0.8,
+    "indexMs": 2831,
+    "missing": 0,
+    "mapMs": 19,
+    "bytes": 428,
+    "sample": {
+      "shortest": 2,
+      "paths": 1
+    },
+    "batch": {
+      "ms": 21.799999952316284,
+      "valid": 1000,
+      "invalid": 0,
+      "rejected": 0,
+      "duplicates": 360,
+      "groups": {
+        "EASY": 200,
+        "NORMAL": 200,
+        "HARD": 200,
+        "EXPERT": 200,
+        "ENDLESS": 200
+      }
+    }
+  },
+  "solve": {
+    "title": "WORLD HUNT",
+    "ok": true,
+    "ms": 919.2999999523163,
+    "steps": 1,
+    "min": 1,
+    "hints": 3,
+    "wrong": 0,
+    "newPhotos": 0,
+    "found": 1,
+    "level": "CUSTOM",
+    "day": ""
+  }
+}

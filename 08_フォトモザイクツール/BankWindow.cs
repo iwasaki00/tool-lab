@@ -54,11 +54,11 @@ partial class MainWindow {
         }
         static int Tone(Photo p){return p.Brightness<85?0:p.Brightness<170?1:2;}
         public BankWindow(PhotoBank b){
-            bank=b;Text="PHOTO MOSAIC LAB    /    INFINITE CINEMA STUDIO    0.8.0";
+            bank=b;Text="PHOTO MOSAIC LAB    /    INFINITE DISCOVERY WORLD    0.9.0";
             BackColor=paper;ForeColor=ink;Font=new Font("Yu Gothic UI",10);ClientSize=new Size(1260,818);
             MinimumSize=new Size(1080,710);StartPosition=FormStartPosition.CenterScreen;AllowDrop=true;
             var logo=LabelOf("PHOTO  /  BANK     08");logo.Font=new Font("Segoe UI",13,FontStyle.Bold);logo.ForeColor=Color.Turquoise;
-            var top=Flow(logo,summary,Btn("類似・出典・容量管理",()=>{if(run==null)Admin6();}));top.BackColor=ink;summary.ForeColor=Color.White;
+            var top=Flow(logo,summary,Btn("CINEMA STUDIO",()=>{if(run==null)OpenCinema(this,bank,CurrentWorld);},true),Btn("類似・出典・容量管理",()=>{if(run==null)Admin6();}));top.BackColor=ink;summary.ForeColor=Color.White;
             stop=Btn("中断",()=>{if(run!=null)run.Cancel();});stop.Enabled=false;
             var footer=Flow(stop,meter,line);footer.Dock=DockStyle.Bottom;
             tabs.TabPages.AddRange(new[]{library,world,lab});

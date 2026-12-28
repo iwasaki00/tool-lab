@@ -1,0 +1,6 @@
+Revoked material rejected / Web export OK Discovery-75f106948526409b94358a266d8a5429
+ffmpeg version N-112634-gf2687a3b69-20231101 Copyright (c) 2000-2023 the FFmpeg developers
+ffprobe version N-112634-gf2687a3b69-20231101 Copyright (c) 2007-2023 the FFmpeg developers
+一覧に存在（GPU 動作は別確認）　libx264 / aac / h264_nvenc / h264_qsv / h264_amf
+CPU H.264 + AAC　動作確認済み
+Route / restore / BGM / 150 frames OK

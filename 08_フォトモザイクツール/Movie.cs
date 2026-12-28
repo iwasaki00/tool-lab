@@ -21,7 +21,7 @@ class FilmWorld {
         public bool fresh;
         public override string ToString(){return name+"   "+id.Substring(0,6);}
     }
-    public class Catalog {public string start,detail,movieStamp;public List<Item> works;}
+    public class Catalog {public bool lazy;public string start,detail,movieStamp;public List<Item> works;}
     public Catalog Data;
     public PhotoBank Bank;
     public BankWorld World;
@@ -53,14 +53,16 @@ class FilmWorld {
         Works=Data.works.ToDictionary(w=>w.id);
         if(!Works.ContainsKey(Data.start))throw new IOException("開始作品がありません。");
         var key=new StringBuilder(Id).Append(Data.movieStamp);
+        if(Data.detail!=null)key.Append(Pyramid7.Hash(FileIn(Data.detail)));
         foreach(var item in Data.works){
             Guid test;if(!Guid.TryParseExact(item.id,"N",out test))throw new IOException("作品IDが不正です");
-            key.Append(item.id).Append(item.target).Append(Pyramid7.Hash(FileIn(item.map))).Append(Pyramid7.Hash(FileIn(item.image)));
-            if(Local!=null)key.Append(Disk.Json().Serialize(Local[item.id].Overrides)).Append(Disk.Json().Serialize(Local[item.id].Suppressed7));
+            key.Append(item.id).Append(item.name).Append(item.target).Append(Pyramid7.Hash(FileIn(item.map))).Append(Pyramid7.Hash(FileIn(item.image)));
+            if(Local!=null)key.Append(Local[item.id].Revision).Append(Disk.Json().Serialize(Local[item.id].Config.Options)).Append(Disk.Json().Serialize(Local[item.id].Overrides)).Append(Disk.Json().Serialize(Local[item.id].Suppressed7));
             Edges[item.id]=Map(item.id).Cells.Select(c=>c.NextWorkId).Where(k=>k!=null&&Works.ContainsKey(k)).Distinct().ToArray();
         }
         Stamp=Digest(key.ToString());
     }
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.Synchronized)]
     public LayoutData Map(string id){
         LayoutData m;
         if(!maps.TryGetValue(id,out m)){
@@ -97,13 +99,14 @@ class FilmWorld {
             }else if(shot.From!=shot.To)throw new Exception("不連続な作品です。");
             prev=shot.To;
         }
+        if(film.Track.Count>0&&film.Shots.Count>0)throw new IOException("記録と演出区間を混在できません。");
         foreach(var k in film.Track)if(!Works.ContainsKey(k.id)||k.z<=0||k.z>10000||double.IsNaN(k.z))throw new IOException("記録内のカメラ情報が不正です。");
         if(film.Shots.Count+film.Track.Count==0)throw new IOException("経路を作成してください。");
     }
     public string Rights(Movie p){
         Check(p);
         if(p.Audio!=""&&!p.AudioOK)throw new IOException("音源の利用権を確認してください。");
-        if(!p.Public)return "";
+        if(!p.Public)return p.Credits;
         if(World==null||p.Pyramid!="")throw new IOException("公開用には素材バンクから世界を選び、外部ピラミッドを解除してください。");
         var ids=new HashSet<string>();var lines=new HashSet<string>();
         foreach(var k in p.Shots.SelectMany(s=>new[]{s.From,s.To}).Concat(p.Track.Select(t=>t.id)).Distinct()){
@@ -120,7 +123,7 @@ class FilmWorld {
         lines.Add(p.Credits);
         string credits=string.Join("\r\n",lines);
         foreach(var t in new[]{credits,p.Title,p.End,p.Names?string.Join(" ",Works.Values.Select(v=>v.name)):""})
-            if(t.Contains("\\")||t.Contains(":/")&&!t.Contains("http")||t.Contains("file:"))throw new IOException("公開テキスト内のローカルパスを確認してください。");
+            if(t.Contains("\\")||System.Text.RegularExpressions.Regex.IsMatch(t,@"(?i)(?:\b[a-z]:/|file:|/Users/|/home/|/mnt/|/storage/)"))throw new IOException("公開テキスト内のローカルパスを確認してください。");
         return credits;
     }
 }
@@ -188,7 +191,7 @@ class Movie {
         if(Memory<EstimateMemory())throw new Exception("メモリ予算不足。解像度を下げてください。");
         if(In<0||Out<0||Out>0&&Out<=In||Volume<0||Volume>200||FadeIn<0||FadeOut<0)throw new Exception("BGM設定を確認してください。");
     }
-    public long EstimateMemory(){return 640+Width*(long)Height*48/1048576;}
+    public long EstimateMemory(){return 720+Width*(long)Height*80/1048576;}
     public long EstimateBytes(){return (long)(Seconds*125d*(Kbps>0?Kbps:Math.Max(3000,Width*Height*Fps*.00024))+Seconds*24000L);}
     public override string ToString(){return Name+"  "+Width+"×"+Height+"  "+Seconds+" 秒";}
 }

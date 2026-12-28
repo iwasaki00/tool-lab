@@ -1,0 +1,84 @@
+{
+  "results": [
+    {
+      "title": "MULTI HUNT",
+      "ok": true,
+      "ms": 177.79999995231628,
+      "steps": 0,
+      "min": 0,
+      "hints": 0,
+      "wrong": 0,
+      "newPhotos": 3,
+      "found": 3,
+      "level": "CUSTOM",
+      "day": ""
+    },
+    {
+      "title": "SECRET HUNT",
+      "ok": true,
+      "ms": 0,
+      "steps": 0,
+      "min": 0,
+      "hints": 0,
+      "wrong": 0,
+      "newPhotos": 1,
+      "found": 1,
+      "level": "CUSTOM",
+      "day": ""
+    },
+    {
+      "title": "DAILY HUNT",
+      "ok": true,
+      "ms": 0,
+      "steps": 0,
+      "min": 0,
+      "hints": 0,
+      "wrong": 0,
+      "newPhotos": 0,
+      "found": 1,
+      "level": "CUSTOM",
+      "day": "2026-12-29"
+    },
+    {
+      "title": "PHOTO BINGO",
+      "ok": true,
+      "ms": 165.40000009536743,
+      "steps": 0,
+      "min": 0,
+      "hints": 0,
+      "wrong": 0,
+      "newPhotos": 1,
+      "found": 3,
+      "level": "CUSTOM",
+      "day": ""
+    },
+    {
+      "title": "MEMORY HUNT",
+      "ok": true,
+      "ms": 5248.599999904633,
+      "steps": 0,
+      "min": 0,
+      "hints": 0,
+      "wrong": 0,
+      "newPhotos": 0,
+      "found": 1,
+      "level": "CUSTOM",
+      "day": ""
+    },
+    {
+      "title": "TIME ATTACK",
+      "ok": true,
+      "ms": 30.799999952316284,
+      "steps": 0,
+      "min": 0,
+      "hints": 0,
+      "wrong": 0,
+      "newPhotos": 0,
+      "found": 1,
+      "level": "CUSTOM",
+      "day": ""
+    }
+  ],
+  "timeout": true,
+  "errors": []
+}

@@ -132,6 +132,7 @@ partial class MainWindow {
             }else{
                 message.Text="Web 出力が完了しました。ブラウザで AUTO JOURNEY を選ぶと\r\n最初の作品から自動探索できます。";
                 Place(content,Btn("出力先を開く",()=>Process.Start(output)),0,0);
+                Place(content,Btn("動画を作る",()=>OpenCinema(this,null,null,output),true),240,0);
                 Place(content,Btn("LAN 閲覧の設定",()=>OpenViewer(this,output,true)),0,55);
                 Place(content,Btn("詳細設定で編集",()=>{using(var m=new Manager(host,shelf)){m.ShowDialog(this);if(m.Edit!=null){host.Job("作品復元",async(ct,p)=>await host.ReadBatch(m.Edit,true,ct,p));Close();}}}),0,110);
                 status.Text=output;

@@ -4,7 +4,7 @@ $root=(Resolve-Path -LiteralPath $Folder).Path
 if (!(Test-Path -LiteralPath (Join-Path $root 'manifest.json'))) {throw 'Missing manifest.json'}
 $types=@{'.js'='text/javascript';'.json'='application/json';'.html'='text/html';'.css'='text/css';'.jpg'='image/jpeg';'.png'='image/png'}
 $allowed=@{}
-foreach($name in @('index.html','style.css','viewer.js','gpu.js','camera.js','lab.js','manifest.json')){$allowed[$name]=$true}
+foreach($name in @('index.html','style.css','viewer.js','gpu.js','camera.js','lab.js','discovery.js','hunt.js','manifest.json','game.json')){$allowed[$name]=$true}
 $index=Get-Content -LiteralPath (Join-Path $root 'manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 foreach($w in $index.works){
   if($w.id -notmatch '^[0-9a-f]{32}$'){throw 'Invalid work ID'}
@@ -55,11 +55,12 @@ try {
       $valid=$false
       while($line=$reader.ReadLine()){if($line -eq "Host: 127.0.0.1:$port"){$valid=$true}}
       $status='404 Not Found';$bytes=@();$mime='text/plain'
-      if($valid -and $request -match '^GET /([A-Za-z0-9._-]*) HTTP/1\.[01]$'){
+      if($valid -and $request -match '^(?:GET|HEAD) /([A-Za-z0-9._-]*) HTTP/1\.[01]$'){
         $name=$Matches[1]
         if(!$name){$name='index.html'}
         $file=Join-Path $root $name
-        if($name -in @('index.html','style.css','viewer.js','gpu.js','camera.js','lab.js')){$file=Join-Path "$PSScriptRoot\viewer" $name}
+        if($name -eq 'game.json' -and !(Test-Path -LiteralPath $file)){$file=Join-Path "$PSScriptRoot\viewer" $name}
+        if($name -in @('index.html','style.css','viewer.js','gpu.js','camera.js','lab.js','discovery.js','hunt.js')){$file=Join-Path "$PSScriptRoot\viewer" $name}
         $ext=[IO.Path]::GetExtension($name)
         if($allowed.ContainsKey($name) -and $types.ContainsKey($ext) -and (Test-Path -LiteralPath $file -PathType Leaf) -and !((Get-Item -LiteralPath $file).Attributes -band [IO.FileAttributes]::ReparsePoint)){
           $status='200 OK';$mime=$types[$ext];$bytes=[IO.File]::ReadAllBytes($file)
@@ -67,7 +68,7 @@ try {
       }
       $head=[Text.Encoding]::ASCII.GetBytes("HTTP/1.1 $status`r`nContent-Type: $mime`r`nContent-Length: $($bytes.Length)`r`nConnection: close`r`n`r`n")
       $stream.Write($head,0,$head.Length)
-      if($bytes.Length){$stream.Write($bytes,0,$bytes.Length)}
+      if($bytes.Length -and $request -notlike 'HEAD *'){$stream.Write($bytes,0,$bytes.Length)}
     }catch [IO.IOException]{}finally{$client.Dispose()}
     if($Check){break}
   }

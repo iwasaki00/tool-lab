@@ -134,7 +134,7 @@ public class Shelf {
         if(Directory.Exists(dir))throw new Exception("新規フォルダを指定してください。");
         var temp=dir+".partial-"+Guid.NewGuid().ToString("N");
         Directory.CreateDirectory(temp);
-        foreach(string f in new[]{"index.html","viewer.js","style.css","gpu.js","camera.js","lab.js"})File.Copy(Path.Combine(template,f),Path.Combine(temp,f));
+        foreach(string f in new[]{"index.html","viewer.js","style.css","gpu.js","camera.js","lab.js","discovery.js","hunt.js","game.json"})File.Copy(Path.Combine(template,f),Path.Combine(temp,f));
         var items=new List<object>();var textures=new HashSet<string>();
         var edges=new Dictionary<string,string[]>();var details=new Hybrid();
         var photos=new Dictionary<string,Photo>();
@@ -197,7 +197,7 @@ public class Shelf {
         }
         string detail=details.levels.Count>0?"detail.json":null;
         if(detail!=null)Disk.Save(Path.Combine(temp,detail),details.levels,ct);
-        Disk.Save(Path.Combine(temp,"manifest.json"),new{version="8.0",movieStamp=Guid.NewGuid().ToString("N"),lazy=BankPool!=null,start=Start,works=items,experiments,edges,detail},ct);
+        Disk.Save(Path.Combine(temp,"manifest.json"),new{version="9.0",movieStamp=Guid.NewGuid().ToString("N"),lazy=BankPool!=null,start=Start,works=items,experiments,edges,detail},ct);
         publication.Finish(temp,scope,details,ct);
         ct.ThrowIfCancellationRequested();
         Directory.Move(temp,dir);

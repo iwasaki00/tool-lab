@@ -1,0 +1,44 @@
+{
+  "results": [
+    {
+      "title": "ORDER HUNT",
+      "ok": true,
+      "ms": 4398.100000023842,
+      "steps": 3,
+      "min": 4,
+      "hints": 0,
+      "wrong": 0,
+      "newPhotos": 0,
+      "found": 3,
+      "level": "CUSTOM",
+      "day": ""
+    },
+    {
+      "title": "COMPLETE WORLD",
+      "ok": true,
+      "ms": 4286.5,
+      "steps": 3,
+      "min": 1,
+      "hints": 0,
+      "wrong": 0,
+      "newPhotos": 0,
+      "found": 3,
+      "level": "ALL",
+      "day": ""
+    },
+    {
+      "title": "SECRET WORLD",
+      "ok": true,
+      "ms": 1234,
+      "steps": 1,
+      "min": 1,
+      "hints": 0,
+      "wrong": 0,
+      "newPhotos": 0,
+      "found": 1,
+      "level": "CUSTOM",
+      "day": ""
+    }
+  ],
+  "errors": []
+}

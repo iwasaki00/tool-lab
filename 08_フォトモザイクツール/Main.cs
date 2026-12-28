@@ -10,7 +10,7 @@ using System.Linq;
 using System.Diagnostics;
 using System.Reflection;
 
-[assembly:AssemblyVersion("0.8.0.0")]
+[assembly:AssemblyVersion("0.9.0.0")]
 [assembly:AssemblyProduct("PHOTO MOSAIC LAB")]
 partial class MainWindow:Form {
     static Color ink=Color.FromArgb(26,41,56),accent=Color.FromArgb(9,116,106),paper=Color.FromArgb(242,246,248);
@@ -69,11 +69,11 @@ partial class MainWindow:Form {
         var l=LabelOf(title);l.ForeColor=accent;l.Font=new Font(Font,FontStyle.Bold);l.Margin=new Padding(5,11,0,5);sidebar.Controls.Add(l);
     }
     public MainWindow(){
-        Text="PHOTO MOSAIC LAB   /   v0.8.0";Font=new Font("Yu Gothic UI",10);ForeColor=ink;
+        Text="PHOTO MOSAIC LAB   /   v0.9.0";Font=new Font("Yu Gothic UI",10);ForeColor=ink;
         AutoScaleMode=AutoScaleMode.Dpi;AutoScaleDimensions=new SizeF(96,96);
         ClientSize=new Size(1290,860);MinimumSize=new Size(1080,680);StartPosition=FormStartPosition.CenterScreen;
         header=Strip(ink,54);header.Padding=new Padding(12,8,0,0);
-        var logo=LabelOf("PHOTO  MOSAIC  LAB    /    0.8.0    ");logo.ForeColor=Color.White;logo.Font=new Font("Segoe UI",12,FontStyle.Bold);
+        var logo=LabelOf("PHOTO  MOSAIC  LAB    /    0.9.0    ");logo.ForeColor=Color.White;logo.Font=new Font("Segoe UI",12,FontStyle.Bold);
         header.Controls.AddRange(new Control[]{logo,Btn("目標画像",PickTarget,true),Btn("＋ 素材ファイル",PickFiles),Btn("＋ フォルダ",PickFolder),
             Btn("開く",OpenProject),Btn("設定保存",()=>Save("pml")),Btn("DEBUG LAB",DebugLab,true),Btn("エラー一覧",()=>ShowText("読み込みエラー",errors.Count==0?"なし":string.Join("\r\n",errors)))});
         header.Controls.Add(Btn("作品管理",Manage,true));
@@ -81,6 +81,9 @@ partial class MainWindow:Form {
         header.Controls.Add(Btn("素材バンク",ShowBank,true));
         header.AutoScroll=true;
         sidebar=Strip(paper,0);sidebar.Dock=DockStyle.Left;sidebar.FlowDirection=FlowDirection.TopDown;sidebar.AutoScroll=true;sidebar.Width=321;sidebar.Padding=new Padding(12,6,0,10);
+        sidebar.Controls.Add(Btn("メインメニュー  /  HOME",Home9,true));
+        sidebar.Controls.Add(Btn("ゲームを作る  /  DISCOVERY",Games9,true));
+        sidebar.Controls.Add(Btn("動画制作  /  CINEMA STUDIO",()=>OpenCinema(this),true));
         sidebar.Controls.Add(Btn("素材バンク  /  AUTO WORLD",ShowBank,true));
         Section("01    素材ライブラリ");
         count.AutoSize=false;count.Width=124;count.Height=25;count.TextAlign=ContentAlignment.MiddleLeft;
@@ -161,7 +164,8 @@ partial class MainWindow:Form {
     }
     [STAThread] static int Main(string[] args){
 #if LAB8
-        if(args.Length==2&&args[0]=="--cinema-test")return CinemaTest.Run(args[1]);
+        if(args.Length==1&&args[0]=="--trial9"){Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);return Trial9.Run();}
+        if(args.Length==2&&args[0]=="--cinema-test"){Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);return CinemaTest.Run(args[1]);}
 #endif
 #if LAB7
         if(args.Length==2&&args[0]=="--mega")return Trial7.Run(args[1]);
