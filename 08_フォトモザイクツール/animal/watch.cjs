@@ -55,10 +55,7 @@ async function main(){
     await p.mouse.move(b.x+(cell.X+cell.Width/2)*b.w,b.y+(cell.Y+cell.Height/2)*b.h)
     for(let j=0;j<24;j++){
      await p.mouse.wheel(0,-105);await p.waitForTimeout(110)
-     const route=await p.evaluate(()=>{document.querySelector('#end8').click();return lab.log8()})
-   fs.writeFileSync(out+'/reports/route-'+i+'.json',JSON.stringify(route))
-   assert(route.keys.length>1)
-   const v=await p.evaluate(()=>lab.metrics())
+     const v=await p.evaluate(()=>lab.metrics())
      detail=Math.max(detail,v.displayPx)
      if(v.depth)break
     }
@@ -83,6 +80,9 @@ async function main(){
     await p.waitForTimeout(capture?6800:1500)
     await p.waitForFunction(()=>lab.metrics().depth>0,null,{timeout:16000})
    }
+   const route=await p.evaluate(()=>{document.querySelector('#end8').click();return lab.log8()})
+   fs.writeFileSync(out+'/reports/route-'+i+'.json',JSON.stringify(route))
+   assert(route.keys.length>1)
    const v=await p.evaluate(()=>[lab.metrics(),lab.journeyLog()])
    traces.push({label,keys:route.keys.length,detail,depth:v[0].depth,errors:v[0].errors,mode:v[0].mode,journey:v[1]})
    console.log(label,v[0].depth,v[0].mode,v[0].errors,errs)

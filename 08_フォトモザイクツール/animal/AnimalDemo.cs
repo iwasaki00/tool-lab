@@ -30,7 +30,10 @@ class AnimalDemo {
             b.Scan(ct,Progress);
             var photos=b.Available().Select(r=>r.P).Where(p=>ok.ContainsKey(p.Id)).ToList();
             if(photos.Count!=n)throw new Exception("Bank mismatch "+photos.Count+"/"+n);
-            Disk.Save(output+"/reports/colors"+n+".json",photos.Select(p=>new {id=ok[p.Id].id,rgb=p.Average}).ToArray(),ct);
+            string paletteFile=output+"/reports/colors"+n+".json";
+            var palette=photos.Select(p=>new {id=ok[p.Id].id,rgb=p.Average}).ToArray();
+            if(!File.Exists(paletteFile))Disk.Save(paletteFile,palette,ct);
+            else if(File.ReadAllText(paletteFile)!=Disk.Json().Serialize(palette))throw new Exception("Palette differs; use a fresh output folder.");
             Console.WriteLine("Bank OK "+n);
             if(args[0]=="scan")return;
             var chosen=File.ReadAllLines(home+"/targets.txt").Where(x=>x.Length>0).Select(x=>entries.Single(e=>e.id==x).sha256).ToList();

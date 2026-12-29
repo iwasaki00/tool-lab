@@ -5,7 +5,9 @@ import requests,numpy as np
 from PIL import Image,ImageOps,ImageDraw
 cfg=json.loads(Path(sys.argv[2] if len(sys.argv)>2 else 'animal/settings.json').read_text('utf8'))
 base=Path(cfg['destination'])
-assert base.resolve().is_relative_to(Path('lab').resolve()) and cfg['licenses']==['cc0']
+if not base.resolve().is_relative_to(Path('lab').resolve()) or cfg['licenses']!=['cc0']:
+ raise SystemExit('Use a destination under lab/ and CC0 only')
+if sum(v[0] for v in cfg['categories'].values())!=cfg['count']:raise SystemExit('Category counts must sum to count')
 photos,meta,logs,prev=[base/n for n in ['photos','metadata','logs','previews']]
 for d in (photos,meta,logs,prev,meta/'queries'):d.mkdir(parents=True,exist_ok=True)
 def save(f,x):
@@ -131,10 +133,13 @@ def run():
   rows=[a for a in rows if a['id'] not in banned]
   save(db,rows)
  target=min(int(sys.argv[1]),cfg['count'])
+
  seen={a['id'] for a in rows}
  if exclude.exists():seen.update(banned)
  for a in rows:
   if hashlib.sha256((photos/(a['id']+'.jpg')).read_bytes()).hexdigest()!=a['sha256']:raise SystemExit('Missing or changed '+a['id'])
+ if target<=len(rows):
+  log('finish',len(rows));print('already acquired',len(rows));return
  reject=logs/'reject.txt'
  if reject.exists():seen.update(reject.read_text().split())
  def skip(reason,id):
@@ -145,7 +150,7 @@ def run():
  for k in groups:
   diff=target-sum(limits.values())
   if diff:limits[k]+=1 if diff>0 else -1
- pool=ThreadPoolExecutor(max_workers=4)
+ pool=ThreadPoolExecutor(max_workers=1 if cfg.get('provider')=='commons' else 4)
  pending=[]
  def drain():
   p,job=pending.pop(0)
@@ -191,7 +196,7 @@ def run():
      if p['title'].startswith(('Asteroideae ', 'Camelina ')):skip('taxon',id);continue
      if min(p['original'])<360:skip('small',id);continue
      pending.append((dict(p,category=cat),pool.submit(fetch,p['url'])))
-     if len(pending)>=6:drain()
+     if len(pending)>=(1 if cfg.get('provider')=='commons' else 6):drain()
    while pending:drain()
  pool.shutdown()
  log('finish',len(rows))
