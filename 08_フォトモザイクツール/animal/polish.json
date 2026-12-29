@@ -1,0 +1,64 @@
+{
+  "theme": "animal-world",
+  "destination": "lab/animal-world",
+  "count": 1000,
+  "maxSize": 1024,
+  "licenses": [
+    "cc0"
+  ],
+  "apiInterval": 1.4,
+  "imageInterval": 0.18,
+  "retries": 3,
+  "keywords": "",
+  "categories": {
+    "wild": [
+      200,
+      "Panthera leo|Macaca|Loxodonta africana|Giraffa"
+    ],
+    "birds": [
+      150,
+      "Sialia|Phoenicopterus|Pavo cristatus|Aix sponsa"
+    ],
+    "sea": [
+      150,
+      "Amphiprion|Chelonia mydas|Otariidae|Pygoscelis"
+    ],
+    "cats": [
+      100,
+      "Felis catus"
+    ],
+    "dogs": [
+      100,
+      "Canis familiaris|Canis lupus familiaris"
+    ],
+    "insects": [
+      100,
+      "Vanessa atalanta|Danaus plexippus"
+    ],
+    "small": [
+      100,
+      "Sciurus|Lepus|Marmota"
+    ],
+    "herps": [
+      50,
+      "Anolis|Iguana iguana"
+    ],
+    "other": [
+      50,
+      "Bos taurus|Ovis aries"
+    ]
+  },
+  "iconic": [
+    "Mammalia",
+    "Aves",
+    "Reptilia",
+    "Amphibia",
+    "Actinopterygii",
+    "Elasmobranchii",
+    "Insecta",
+    "Animalia",
+    "Mollusca"
+  ],
+  "alive": false,
+  "pets": true
+}

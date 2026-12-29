@@ -33,7 +33,7 @@ def fetch(url,api=False):
   if api:time.sleep(max(1.1,cfg['apiInterval']))
   with pace:
    time.sleep(max(0,next_fetch-time.time()))
-   next_fetch=time.time()+max(.15,cfg['imageInterval'])
+   next_fetch=time.time()+max(1.2 if cfg.get('provider')=='commons' else .15,cfg['imageInterval'])
   try:
    r=local.client.get(url,timeout=(10,25),allow_redirects=False)
    if r.status_code==200 and (not api or r.json().get('error',{}).get('code')!='maxlag'):return r
@@ -46,8 +46,47 @@ def fetch(url,api=False):
    time.sleep(max(wait,5*2**i))
   except requests.RequestException as e:log('network',str(e));time.sleep(5*2**i)
  raise SystemExit('Retries exhausted. Resume later.')
+def commons(term,page):
+ """Only CC0 photos. The caller supplies a real, public contact."""
+ import html
+ contact=os.environ.get('COMMONS_CONTACT','')
+ if not re.fullmatch(r'(?:https://[^\s()]+|[^@\s()]+@[^@\s()]+\.[^@\s()]+)',contact):raise SystemExit('Set COMMONS_CONTACT first')
+ session.headers['User-Agent']='PhotoMosaicLab/1.0 ('+contact+')'
+ args=dict(action='query',format='json',formatversion=2,maxlag=5,prop='imageinfo',iiprop='url|size|extmetadata',iiurlwidth=cfg['maxSize'])
+ if term.startswith('Category:'):
+  args.update(generator='categorymembers',gcmtitle=term,gcmtype='file',gcmlimit=24)
+ else:
+  args.update(generator='search',gsrnamespace=6,gsrsearch=term+' '+cfg['keywords']+' filetype:bitmap',gsrlimit=24)
+ for step in range(page):
+  url=requests.Request('GET','https://commons.wikimedia.org/w/api.php',params=args).prepare().url
+  f=meta/'queries'/(hashlib.sha256(url.encode()).hexdigest()+'.json')
+  if not f.exists():
+   r=fetch(url,True)
+   if not r:return []
+   result=r.json()
+   if result.get('error'):raise SystemExit(result['error']['code'])
+   save(f,result)
+  result=json.loads(f.read_text('utf8'))
+  if step<page-1 and 'continue' not in result:return []
+  args.update(result.get('continue',{}))
+ out=[]
+ for record in result.get('query',{}).get('pages',[]):
+  if not record.get('imageinfo'):continue
+  p=record['imageinfo'][0];fields=p.get('extmetadata',{})
+  get=lambda key:html.unescape(re.sub('<[^>]*>','',fields.get(key,{}).get('value',''))).strip()
+  artist=get('Artist')
+  title=record['title']
+  if not artist or re.search('unknown|anonymous',artist,re.I) or not title.lower().endswith(('.jpeg','.jpg')):continue
+  if get('LicenseShortName')!='CC0' or not re.match(r'https?://creativecommons.org/publicdomain/zero/1.0/?$',get('LicenseUrl')) or get('Restrictions'):continue
+  link=p.get('thumburl',p['url'])
+  if not link.startswith('https://upload.wikimedia.org/'):continue
+  out.append(dict(id=str(record['pageid']),title=title,author=artist,login=artist,source=p['descriptionurl'],observation=p['descriptionurl'],url=link,license='CC0 1.0',licenseUrl='https://creativecommons.org/publicdomain/zero/1.0/',original=[p['width'],p['height']],term=term))
+ return out
 def search(term,page):
+ if cfg.get('provider')=='commons':return commons(term,page)
  args=dict(taxon_name=term,photo_license='cc0',photos='true',per_page=100,page=page,order_by='votes',order='desc')
+ if cfg.get('pets') and term in ('Felis catus','Canis familiaris','Canis lupus familiaris'):args.update(captive='true')
+ if cfg.get('alive'):args.update(term_id=17,term_value_id=18)
  if cfg['keywords']:args['q']=cfg['keywords']
  url=requests.Request('GET','https://api.inaturalist.org/v1/observations',params=args).prepare().url
  f=meta/'queries'/(hashlib.sha256(url.encode()).hexdigest()+'.json')
@@ -57,7 +96,7 @@ def search(term,page):
  out=[]
  for o in r.json()['results']:
   if not o.get('taxon') or (cfg.get('iconic') and o['taxon'].get('iconic_taxon_name') not in cfg['iconic']):log('taxon',o['id']);continue
-  if o.get('flags') or re.search(r'tracks|footprint|scat\b|droppings|feces|skeleton|carcas|deceased|dead|roadkill|carcass|killed|blood|injured|taxiderm|skull|died|corpse|死骸',str(o.get('description') or '')+' '+str(o.get('tags')),re.I) or any(a.get('controlled_value_id')==19 for a in o.get('annotations',[])):log('content',o['id']);continue
+  if o.get('flags') or re.search(r'tracks|footprint|scat\b|droppings|feces|skeleton|carcas|deceased|dead|roadkill|carcass|killed|blood|injured|taxiderm|skull|died|corpse|死骸',str(o.get('description') or '')+' '+str(o.get('tags')),re.I) or any(a.get('controlled_value_id')in (19,23,25,26,27,28,30,31,32,35) for a in o.get('annotations',[])):log('content',o['id']);continue
   for p in o['photos']:
    if p.get('license_code')!='cc0' or p.get('hidden') or p.get('flags') or not p.get('original_dimensions') or not re.fullmatch(r'https://inaturalist-open-data\.s3\.amazonaws\.com/photos/\d+/square\.jpg',p['url']):continue
    name=o['user'].get('name') or o['user']['login']
@@ -71,7 +110,9 @@ def publish():
   w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader()
   for a in rows:w.writerow({k:"'"+v if isinstance(v,str) and v.startswith(('=','+','-','@')) else v for k,v in a.items()})
  (meta/'CREDITS.txt').write_text('\n'.join(' | '.join(str(a[k]) for k in ('id','title','author','login','source','license','licenseUrl','sha256','processing')) for a in rows),'utf8')
- (meta/'licenses.md').write_text('# '+cfg['theme']+'\n\n[iNaturalist Open Data](https://registry.opendata.aws/inaturalist-open-data/) / [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)。写真単位の license_code を確認。author は投稿者名で、撮影者本人かは未確認。title は学名と写真番号による識別名。縮小・JPEG再保存・メタデータ除去、作品で切り抜き・色補正。個別出典は CREDITS.txt。第三者の権利は別途要確認。','utf8')
+ if cfg.get('provider')=='commons':
+  (meta/'licenses.md').write_text('# Wikimedia Commons\n\n[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) / CREDITS.txt の各ページを確認してください。縮小・JPEG再保存・メタデータ除去。','utf8')
+ else:(meta/'licenses.md').write_text('# '+cfg['theme']+'\n\n[iNaturalist Open Data](https://registry.opendata.aws/inaturalist-open-data/) / [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)。写真単位の license_code を確認。author は投稿者名で、撮影者本人かは未確認。title は学名と写真番号による識別名。縮小・JPEG再保存・メタデータ除去、作品で切り抜き・色補正。個別出典は CREDITS.txt。第三者の権利は別途要確認。','utf8')
  n=len(rows);thumb=Image.new('RGB',(900,120*((min(n,100)+5)//6)),'#17202b')
  for i,a in enumerate(rows[-100:]):
   x=i%6*150;y=i//6*120
@@ -136,7 +177,7 @@ def run():
   terms=groups[cat][1].split('|')
   if target<=100:terms=terms[:6 if cat=='wild' else 4]
   count=lambda:total('category',cat)
-  for cycle in range(6):
+  for cycle in range(18 if cat in ('cats','dogs') else 6):
    if count()>=limit:break
    for term in sorted(terms,key=lambda k:total('term',k)):
     if count()>=limit:break
@@ -157,6 +198,7 @@ def run():
  print('accepted',len(rows),'target',target,'rejections and errors:',logs/'events.jsonl')
  if len(rows)<target:raise SystemExit('Insufficient eligible photos. Review search terms.')
 if __name__=='__main__':
+ if cfg.get('provider')=='commons' and (base.name=='animal-world' or any('inaturalist.org' in a['source'] for a in rows)):raise SystemExit('Use a separate destination')
  log('start',sys.argv[1])
  try:run()
  finally:publish()

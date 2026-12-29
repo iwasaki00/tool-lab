@@ -44,7 +44,8 @@ def render(file,title,subtitle,filters,items):
  (reports/file).write_text(template,'utf8')
 def buttons(opts):return ''.join(f'<button data-filter="{k}">{v}</button>' for k,v in opts.items())
 bars=''.join(f'<button data-filter="{k}"><i style="background:#{v}"></i>{k} {dist[k]}</button>' for k,v in palette.items())
-filters=buttons({k:f'{v} {counts[k]}' for k,v in cats.items()})+'<p>素材バンクの平均色で絞り込む</p>'+bars
+strip='<div class="palette">'+''.join(f'<i title="{k} {dist[k]}" style="background:#{v};flex:{dist[k]}"></i>' for k,v in palette.items())+'</div>'
+filters=buttons({k:f'{v} {counts[k]}' for k,v in cats.items()})+'<p>素材バンクの平均色で絞り込む</p>'+strip+bars
 items=''
 for i,a in enumerate(rows):
  id=a['id']

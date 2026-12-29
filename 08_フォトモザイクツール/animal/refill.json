@@ -1,0 +1,63 @@
+{
+  "theme": "animal-world",
+  "destination": "lab/animal-world",
+  "count": 1000,
+  "maxSize": 1024,
+  "licenses": [
+    "cc0"
+  ],
+  "apiInterval": 1.4,
+  "imageInterval": 0.18,
+  "retries": 3,
+  "keywords": "",
+  "categories": {
+    "wild": [
+      200,
+      "Panthera leo|Loxodonta africana|Giraffa camelopardalis|Panthera tigris|Equus quagga|Vulpes vulpes|Ursus arctos|Phascolarctos cinereus|Lemur catta|Bison bison"
+    ],
+    "birds": [
+      150,
+      "Cardinalis cardinalis|Phoenicopterus roseus|Anas platyrhynchos|Aix sponsa|Cyanocitta cristata|Ara ararauna|Bubo virginianus"
+    ],
+    "sea": [
+      150,
+      "Amphiprion ocellaris|Zanclus cornutus|Amphiprion|Pygoscelis|Aptenodytes|Eudyptula minor|Zalophus californianus|Pterois volitans|Acanthurus leucosternon|Chelonia mydas"
+    ],
+    "cats": [
+      100,
+      "Felis catus"
+    ],
+    "dogs": [
+      100,
+      "Canis familiaris|Canis lupus familiaris"
+    ],
+    "insects": [
+      100,
+      "Danaus plexippus|Vanessa atalanta|Papilio machaon|Morpho peleides|Aglais io|Papilio glaucus|Junonia coenia"
+    ],
+    "small": [
+      100,
+      "Sciurus carolinensis|Sylvilagus floridanus|Tamias striatus|Marmota monax|Cynomys ludovicianus"
+    ],
+    "herps": [
+      50,
+      "Anolis carolinensis|Iguana iguana|Agalychnis callidryas|Phelsuma grandis|Rana temporaria"
+    ],
+    "other": [
+      50,
+      "Equus caballus|Ovis aries|Bos taurus|Vicugna pacos|Lama glama|Capra hircus"
+    ]
+  },
+  "iconic": [
+    "Mammalia",
+    "Aves",
+    "Reptilia",
+    "Amphibia",
+    "Actinopterygii",
+    "Elasmobranchii",
+    "Insecta",
+    "Animalia",
+    "Mollusca"
+  ],
+  "alive": true
+}

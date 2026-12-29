@@ -48,13 +48,17 @@ async function main(){
    await p.evaluate(()=>document.querySelector('#view').click())
    let detail=0
    if(i===1){
+    await p.evaluate(()=>document.querySelector("#record8").click())
     const map=json(web+'/'+work.map)
     const cell=map.layout.Cells.filter(c=>c.NextWorkId&&c.NextWorkId!==work.id).sort((a,b)=>Math.hypot(a.X-.49,a.Y-.49)-Math.hypot(b.X-.49,b.Y-.49))[0]
     const b=await p.evaluate(()=>lab.metrics().box)
     await p.mouse.move(b.x+(cell.X+cell.Width/2)*b.w,b.y+(cell.Y+cell.Height/2)*b.h)
     for(let j=0;j<24;j++){
      await p.mouse.wheel(0,-105);await p.waitForTimeout(110)
-     const v=await p.evaluate(()=>lab.metrics())
+     const route=await p.evaluate(()=>{document.querySelector('#end8').click();return lab.log8()})
+   fs.writeFileSync(out+'/reports/route-'+i+'.json',JSON.stringify(route))
+   assert(route.keys.length>1)
+   const v=await p.evaluate(()=>lab.metrics())
      detail=Math.max(detail,v.displayPx)
      if(v.depth)break
     }
@@ -73,13 +77,14 @@ async function main(){
      document.querySelector('#routes').value=i===6?'COMPLETE TOUR':'NO REPEAT'
      document.querySelector('#selfRate').value=0
      document.querySelector('footer input').value=speed
+     document.querySelector('#record8').click()
      document.querySelector('#auto').click()
     },{label,i,speed})
     await p.waitForTimeout(capture?6800:1500)
     await p.waitForFunction(()=>lab.metrics().depth>0,null,{timeout:16000})
    }
    const v=await p.evaluate(()=>[lab.metrics(),lab.journeyLog()])
-   traces.push({label,detail,depth:v[0].depth,errors:v[0].errors,mode:v[0].mode,journey:v[1]})
+   traces.push({label,keys:route.keys.length,detail,depth:v[0].depth,errors:v[0].errors,mode:v[0].mode,journey:v[1]})
    console.log(label,v[0].depth,v[0].mode,v[0].errors,errs)
    assert(!errs.length&&!v[0].errors)
   }

@@ -3,6 +3,8 @@
 *{box-sizing:border-box}body{background:#0c191b;color:#f6f0df;margin:4vw;font:15px/1.65 system-ui}header{border-bottom:1px solid #395150;padding-bottom:20px;margin-bottom:22px}
 nav{display:flex;gap:22px;align-items:center;font-size:13px}strong{letter-spacing:.23em;color:#ebbb74;margin-right:auto}h1{font-size:clamp(28px,4vw,56px);letter-spacing:.04em;margin:.5em 0 0}p,small{color:#abc0b9}button{border-radius:20px;border:1px solid #405653;background:transparent;color:inherit;padding:7px 14px;margin:3px;cursor:pointer}button.on,button:hover{color:#132421;background:#e8c089}
 i{width:11px;height:11px;display:inline-block;border-radius:100%;margin-right:6px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,212px),1fr));gap:18px}main:has(.wide){grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr))}article{border-radius:12px;overflow:hidden;background:#17292a}a{color:#e1c797;text-decoration:none}a:hover{text-decoration:underline}article img{width:100%;display:block;cursor:zoom-in;aspect-ratio:1.4;object-fit:cover}b,small{display:block;padding:10px 15px}small{padding-top:0}.triplet{display:grid;grid-template-columns:1fr 2fr 1fr;gap:6px;text-align:center;font-size:12px;margin:0 12px 12px}.triplet img{aspect-ratio:4/3}.triplet a:first-child img{object-fit:contain}dialog{background:#071314;color:white;border:0;max-width:98vw;max-height:98vh;padding:0}dialog img{max-width:96vw;max-height:94vh;display:block;cursor:zoom-out}dialog img.full{max-width:none;max-height:none}dialog::backdrop{background:#000e}
+.palette{display:flex;overflow:hidden;border-radius:8px;margin:0 0 12px}.palette i{height:16px;border-radius:0;margin:0;width:0}
+article b{overflow-wrap:anywhere}article:hover{background:#1e3738}article small{overflow-wrap:anywhere}a:focus-visible,button:focus-visible{outline:3px solid #91d4b0}
 </style>
 <header><nav><strong>ANIMAL WORLD</strong><a href="photos.html">写真図鑑</a><a href="compare.html">比較室</a></nav>
 <h1>@TITLE@</h1><p>@SUB@</p><button class="on" data-filter="">すべて</button>@FILTERS@</header>
@@ -17,7 +19,7 @@ document.addEventListener('click',e=>{
  }else if(e.target===pic)pic.classList.toggle('full')
  else if(e.target===d)d.close()
  else if(e.target.closest('article a:not([target])')){
-  e.preventDefault();pic.className='';pic.src=e.target.closest('a').href;d.showModal()
+  e.preventDefault();pic.className='';pic.src=e.target.closest('a').href;pic.alt=e.target.closest('article').querySelector('b').innerText;d.showModal()
  }
 })
 </script></html>

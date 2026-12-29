@@ -15,6 +15,9 @@ for a in m:
  with Image.open(f) as im:assert not im.getexif() and list(im.size)==a['saved'] and max(im.size)<=1024
 cfg=read(Path('animal/settings.json'))
 assert collections.Counter(a['category'] for a in m)=={k:v[0] for k,v in cfg['categories'].items()}
+sums=read(web/'checksums.json')
+for name,expected in sums.items():
+ assert Path(name).name==name and hashlib.sha256((web/name).read_bytes()).hexdigest()==expected.lower()
 index=read(web/'manifest.json')
 keys={w['id']:w['target'] for w in index['works']}
 assert len(keys)==len(set(keys.values()))==100 and set(keys.values())<=byhash.keys()
@@ -45,8 +48,12 @@ for t,k,v in events:
  t=datetime.datetime.fromisoformat(t)
  if k=='start':start=t
  if k=='finish':seconds+=(t-start).total_seconds()
-stat=dict(works=len(keys),reached=reachable(index['start']),minReached=min(reach),minDestinations=min(map(len,edges.values())),tiles=total,links=links,linkRate=links/total,selfs=selfs,used=len(used),webBytes=sum(p.stat().st_size for p in web.rglob('*') if p.is_file()),acquisitionSeconds=round(seconds),events=collections.Counter(k for t,k,v in events),taxa=len({a['title'].split(' /')[0] for a in m}))
+stat=dict(checksums=len(sums),works=len(keys),reached=reachable(index['start']),minReached=min(reach),minDestinations=min(map(len,edges.values())),tiles=total,links=links,linkRate=links/total,selfs=selfs,used=len(used),webBytes=sum(p.stat().st_size for p in web.rglob('*') if p.is_file()),acquisitionSeconds=round(seconds),events=collections.Counter(k for t,k,v in events),taxa=len({a['title'].split(' /')[0] for a in m}))
 (reports/'verification.json').write_text(json.dumps(stat,indent=2),'utf8')
+# The editor keeps automatic links separately until export. Report the actual Web links.
+world=read(reports/'world.json')
+world.update(tiles=total,links=links,self=selfs)
+(reports/'world.json').write_text(json.dumps(world,ensure_ascii=False,indent=2),'utf8')
 print(stat)
 assert min(reach)==100
 
