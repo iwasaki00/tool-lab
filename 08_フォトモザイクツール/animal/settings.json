@@ -1,0 +1,51 @@
+{
+  "theme": "animal-world",
+  "destination": "lab/animal-world",
+  "count": 1000,
+  "maxSize": 1024,
+  "licenses": [
+    "cc0"
+  ],
+  "apiInterval": 1.4,
+  "imageInterval": 0.24,
+  "retries": 3,
+  "keywords": "",
+  "categories": {
+    "wild": [
+      200,
+      "Panthera leo|Loxodonta africana|Ailuropoda melanoleuca|Giraffa|Panthera tigris|Equus quagga|Vulpes vulpes|Ursus arctos|Canis lupus|Phascolarctos cinereus|Macaca|Acinonyx jubatus|Bison bison|Alces alces|Puma concolor|Hippopotamus amphibius|Panthera pardus|Lemur catta|Cervus elaphus|Nanger|Antilocapra americana"
+    ],
+    "birds": [
+      150,
+      "Ara macao|Alcedo atthis|Bubo|Ramphastos|Phoenicopterus|Psittaciformes|Cardinalis cardinalis|Spheniscidae|Cyanocitta|Trochilidae|Pavo cristatus|Buteo|Aix sponsa|Corvus|Egretta|Sialia|Anas platyrhynchos"
+    ],
+    "sea": [
+      150,
+      "Amphiprion|Chelonia mydas|Chaetodontidae|Tursiops|Zebrasoma|Acanthuridae|Otariidae|Megaptera novaeangliae|Octopoda|Scyphozoa|Nudibranchia|Asteroidea|Mobula|Serranidae|Phocidae|Eretmochelys imbricata|Labridae|Pomacanthidae"
+    ],
+    "cats": [
+      100,
+      "Felis catus"
+    ],
+    "dogs": [
+      100,
+      "Canis familiaris|Canis lupus familiaris"
+    ],
+    "insects": [
+      100,
+      "Danaus plexippus|Papilio|Aglais|Calopteryx|Bombus|Coccinellidae|Libellulidae|Morpho|Actias|Hymenoptera|Pieridae|Junonia|Vanessa atalanta"
+    ],
+    "small": [
+      100,
+      "Sciurus|Sylvilagus|Tamias|Ochotona|Marmota|Erinaceus|Mustela|Glaucomys|Lepus|Oryctolagus cuniculus|Cynomys"
+    ],
+    "herps": [
+      50,
+      "Hyla|Chamaeleonidae|Iguana iguana|Anolis|Dendrobatidae|Salamandra|Testudines|Gekkonidae|Thamnophis"
+    ],
+    "other": [
+      50,
+      "Equus caballus|Capra hircus|Ovis aries|Bos taurus|Vicugna pacos|Lama glama|Camelus|Sus scrofa|Bubalus bubalis"
+    ]
+  }
+}

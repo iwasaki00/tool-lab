@@ -10,14 +10,14 @@ using System.Collections.Generic;
 partial class MainWindow {
     void Games9(){using(var d=new DiscoveryManager())d.ShowDialog(this);}
     void Home9(){
-        using(var f=new Form{Text="PHOTO MOSAIC LAB   /   0.9.0",Font=Font,StartPosition=FormStartPosition.CenterParent,ClientSize=new Size(590,360),BackColor=paper}){
+        using(var f=new Form{Text="PHOTO MOSAIC LAB   /   1.0.0",Font=Font,StartPosition=FormStartPosition.CenterParent,ClientSize=new Size(590,360),BackColor=paper}){
             var grid=new TableLayoutPanel{Dock=DockStyle.Fill,Padding=new Padding(14),ColumnCount=3,RowCount=3};
             f.Controls.Add(grid);
-            string[] names={"写真を登録する","世界を作る","作品を編集する","世界を育てる","鑑賞する","ゲームを作る","動画を作る","バックアップ","詳細・DEBUG LAB"};
+            string[] names={"写真を登録する","世界を作る\r\nかんたん作成","作品を編集する","世界を育てる\r\n素材バンク → MEGA","世界を鑑賞する\r\n探索して遊ぶ","ゲームを作る","動画を作る","バックアップ\r\n素材バンク → MEGA","詳細・DEBUG LAB"};
             Action[] actions={ShowBank,SimpleMode,Manage,ShowBank,()=>OpenViewer(this,null,true),Games9,()=>OpenCinema(this),ShowBank,DebugLab};
             for(int i=0;i<3;i++){grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,33));grid.RowStyles.Add(new RowStyle(SizeType.Percent,33));}
             for(int i=0;i<9;i++){
-                var a=actions[i];var b=Btn(names[i],()=>{f.Close();a();},i==5);b.Dock=DockStyle.Fill;grid.Controls.Add(b);
+                var a=actions[i];var b=Btn(names[i],()=>{f.Close();a();},i==5);b.AutoSize=false;b.Dock=DockStyle.Fill;grid.Controls.Add(b);
             }
             f.ShowDialog(this);
         }

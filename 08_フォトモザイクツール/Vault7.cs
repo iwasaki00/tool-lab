@@ -101,6 +101,8 @@ class Vault7 {
         if(data.Mode=="軽量"){
             using(var bank=new PhotoBank(final)){
                 bank.Scan(ct,(s,n)=>{},true);
+                if(bank.Available().Count()==0&&bank.Issues.Count>0)
+                    throw new IOException("軽量復元で素材を再分析できません。元の場所と復元先のパス長を確認してください。 "+bank.Issues[0]);
                 foreach(var w in BankWorld.List(bank).Where(w=>w.Ready==w.Count)){
                     Version7.MissingRenders(bank,w,Shelf.Open(w.Folder),ct);
                 }

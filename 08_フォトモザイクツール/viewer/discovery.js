@@ -11,7 +11,7 @@ function download(data,name){
 }
 export function discovery(v){
  const {manifest:m,works}=v,key=m.start
- let db,cfg,g,s=empty(),q,active=false,paused=false,ready=false,prev=key,origin='gallery',timer=now(),warn='',guide,flashTimer,audio
+ let restoring=false,db,cfg,g,s=empty(),q,active=false,paused=false,ready=false,prev=key,origin='gallery',timer=now(),warn='',guide,flashTimer,audio
  let stats={},lastSave=0,select,filter='',kind='発見順',color='全色',page=0,totals=[],rev=0
  document.body.insertAdjacentHTML('beforeend','<button hidden id="portal9">◇ 探索・図鑑</button><div hidden id="tray9"></div><div hidden id="panel9"></div><div hidden id="flash9"></div><div hidden id="guide9"></div>')
  const portal=$('#portal9'),panel=$('#panel9'),tray=$('#tray9'),flash=$('#flash9'),ring=$('#guide9')
@@ -21,7 +21,7 @@ export function discovery(v){
  const source=()=>active?'game':v.autoOn()?'auto':'gallery'
  const blank=()=>{panel.hidden=true;panel.innerHTML='';rev++}
  function show(label,html){
-  panel.hidden=false;panel.innerHTML=btn('close','× 閉じる').replace('<button','<button style="float:right"')+`<small>PHOTO MOSAIC LAB　/　09</small><h2>${label}</h2>`+html+(warn?'<p>'+esc(warn)+'</p>':'')
+  panel.hidden=false;panel.innerHTML=btn('close','× 閉じる').replace('<button','<button style="float:right"')+`<small>PHOTO MOSAIC LAB　/　1.0.0</small><h2>${label}</h2>`+html+(warn?'<p>'+esc(warn)+'</p>':'')
   panel.scrollTop=0;rev++;pictures(panel)
  }
  function alert9(msg,t){
@@ -32,8 +32,19 @@ export function discovery(v){
  function failure(){warn='端末に保存できません。空き容量を確認し、探索記録をJSON保存してください。';alert9(warn)}
  function io(op,val){
   return new Promise((resolve,reject)=>{
-   const tx=db.transaction('worlds',op==='put'?'readwrite':'readonly'),store=tx.objectStore('worlds')
-   const r=op==='put'?store.put(val,key):op==='all'?store.getAll():store.get(key)
+   const tx=db.transaction('worlds',op==='put'||op==='replace'?'readwrite':'readonly'),store=tx.objectStore('worlds')
+   if(op==='replace'){
+    tx.oncomplete=()=>resolve()
+    tx.onabort=tx.onerror=()=>reject(tx.error)
+    try{store.put(snapshot(),'backup:'+key);store.put(val,key)}catch(e){tx.abort();reject(e)}
+    return
+   }
+   if(op==='all'){
+    const rows=[],cursor=store.openCursor()
+    cursor.onsuccess=()=>{const c=cursor.result;if(!c)return;if(!String(c.key).startsWith('backup:'))rows.push(c.value);c.continue()}
+    tx.oncomplete=()=>resolve(rows);tx.onabort=tx.onerror=()=>reject(tx.error);return
+   }
+   const r=op==='put'?store.put(val,key):store.get(op==='backup'?'backup:'+key:key)
    tx.oncomplete=()=>resolve(r.result);tx.onabort=tx.onerror=()=>reject(tx.error)
   })
  }
@@ -42,7 +53,7 @@ export function discovery(v){
   s.id=key;s.updated=Date.now();return s
  }
  async function save(){
-  if(!ready)return
+  if(!ready||restoring)return
   const t=lastSave=now()
   snapshot()
   try{if(db){await io('put',s);stats.saveMs=+(now()-t).toFixed(2)}}catch{failure()}
@@ -58,7 +69,7 @@ export function discovery(v){
     r.onsuccess=()=>ok(r.result);r.onerror=()=>bad(r.error)
    })
    s=await io('get')||s;stats.loadMs=+(now()-t).toFixed(2)
-  }catch{failure()}
+  }catch{db?.close();db=null;failure()}
   ready=true;portal.hidden=false;visit(v.state().id,false)
  }
  async function prepare(){
@@ -100,7 +111,7 @@ export function discovery(v){
   }
  }
  function visit(id,forward){
-  if(!ready||!works.has(id))return
+  if(!ready||restoring||!works.has(id))return
   const o=source(),a=s.visits[id]??={n:0}
   a.n++;a[o]=(a[o]||0)+1;a.last=Date.now()
   if(forward){s.links[prev+'>'+id]=true;s.steps++;if(active)q.steps++}
@@ -135,7 +146,7 @@ export function discovery(v){
   if(active&&q.done)finish(true);else{save();hud()}
  }
  function pick(x,y){
-  if(!active||paused||!panel.hidden||q.done)return
+  if(!active||restoring||paused||!panel.hidden||q.done)return
   const a=v.point(x,y),n=g.nodes.get(v.state().id)
   if(!n||a.x<0||a.y<0||a.x>=1||a.y>=1)return
   inspect(n,Math.floor(a.y*n.rows)*n.cols+Math.floor(a.x*n.cols))
@@ -152,7 +163,7 @@ export function discovery(v){
   ].map(([a,b,c])=>btn(a,b+'<br>'+c,a==='game')).join('')+'</div>'+
   (s.game&&s.game.rev===g.rev&&!active?btn('resume','続きから　'+modes[s.game.mode],true):'')+
   (active?btn('pause',paused?'再開':'一時停止')+btn('exit','ゲームを保存して鑑賞へ'):btn('center','画面中央の写真を確認'))+
-  `<h3>探索記録</h3>`+btn('backup','JSON保存')+btn('restore','復元')+btn('debug','DEBUG LAB')+btn('settings','設定')+
+  `<h3>探索記録</h3>`+btn('backup','JSON保存')+btn('restore','復元')+btn('prior','復元前の記録を保存')+btn('debug','DEBUG LAB')+btn('settings','設定')+
   '<small>端末内だけに保存します。ブラウザのデータ消去や接続先の変更に備えてバックアップしてください。</small>')
  }
  function setup(){
@@ -248,7 +259,7 @@ export function discovery(v){
  }
  function tick(){
   const t=now(),dt=t-timer;timer=t
-  if(!ready||document.hidden||paused)return
+  if(!ready||restoring||document.hidden||paused)return
   s.ms+=dt
   if(active){
    q.ms+=dt
@@ -362,6 +373,7 @@ export function discovery(v){
   stats.batch={ms:now()-start,valid:count-invalid,invalid,rejected,duplicates:count-set.size,groups};debug()
  }
  function restore(){
+  if(!db||restoring){failure();return}
   const f=document.createElement('input');f.type='file';f.accept='.json'
   f.onchange=async()=>{
    try{
@@ -369,12 +381,25 @@ export function discovery(v){
     const valid=x=>/^[a-f0-9]{32}$/.test(x)
     if(!Object.keys(a.visits).every(valid)||!Object.keys(a.photos).every(x=>/^[a-f0-9]{64}$/.test(x))||a.history.some(h=>!valid(h.id)))throw Error()
     if(a.id!==key||!a.photos||!a.visits||!a.options||!a.wins||!a.badges||!a.links||!Array.isArray(a.history)||!Array.isArray(a.recent)||!a.days||!Number.isFinite(a.ms))throw Error()
+    if(![a.photos,a.visits,a.options,a.wins,a.badges,a.links,a.days].every(o=>typeof o==='object'&&!Array.isArray(o))||
+     ![a.steps,a.peak,a.ms].every(x=>Number.isFinite(x)&&x>=0)||
+     Object.values(a.photos).some(p=>!valid(p.id)||!Number.isInteger(p.count)||p.count<1)||
+     Object.values(a.visits).some(w=>!Number.isInteger(w.n)||w.n<1))throw Error()
     if(a.game&&a.game.rev===g.rev){
+     if(![a.game.steps,a.game.ms,a.game.hints,a.game.wrong,a.game.fresh,a.camera.x,a.camera.y,a.camera.z].every(Number.isFinite)||
+       a.camera.z<=0||!Array.isArray(a.camera.trail)||a.camera.trail.some(t=>!works.has(t.id)||!t.rel||!t.tile||!t.before||!t.focus)||
+       !a.game.targets?.length&&a.game.mode!==11)throw Error()
      if(!Number.isInteger(a.game.mode)||!modes[a.game.mode]||!Array.isArray(a.game.targets)||a.game.targets.some(t=>!works.has(t.id)||t.i!=null&&!Number.isInteger(t.i))||!Number.isFinite(a.camera.z)||!works.has(a.camera.id)||!Array.isArray(a.track)||!Array.isArray(a.game.found))throw Error()
      g.question(a.game.mode,a.game.level,a.game.seed,a.game.targets,{})
     }
     if(!confirm('現在の記録をJSON保存してから、選択したバックアップで置き換えますか？'))return
-    download(snapshot(),'before-restore');leave();s=a;await save();menu()
+    restoring=true
+    try{
+     download(snapshot(),'before-restore')
+     await io('replace',a)
+     leave();s=a;warn=a.game&&a.game.rev!==g.rev?'以前の版の問題です。元の世界で再開してください。':''
+     menu()
+    }catch{failure()}finally{restoring=false}
    }catch{alert9('同じ世界の有効な記録を指定してください')}
   }
   f.click()
@@ -385,6 +410,7 @@ export function discovery(v){
    <p>通常鑑賞の実績通知は常にオフ。ゲーム時間は非表示中と一時停止中を除きます。</p>`+btn('options','保存',true))
  }
  async function act(command){
+  if(restoring)return
   const [a,k]=command.split(':')
   switch(a){
    case 'menu':menu();break
@@ -436,6 +462,11 @@ export function discovery(v){
    case 'debug':debug();break
    case 'test':test();break
    case 'backup':download(snapshot(),'discovery-'+key);break
+   case 'prior':{
+    const prior=db&&await io('backup')
+    if(prior)download(prior,'before-restore');else alert9('この端末に復元前の記録はありません')
+    break
+   }
    case 'restore':restore();break
    case 'tour':case 'stars':tour(a);break
    case 'route':download(s.route,'discovery-route');break

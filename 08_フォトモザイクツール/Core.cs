@@ -153,6 +153,9 @@ public static class Images {
             int marker=s.ReadByte();s.Position=0;
             string frameKey=(marker==71||marker==73||marker==77)?"_first51":"";
             string key=Path.Combine(bank??Cache,hash+frameKey+"_"+opt.Background+"_"+opt.Fit+(rebuild?"_"+Guid.NewGuid().ToString("N"):""));
+            // Rebuilt bank thumbnails are addressed by the stored path, not by this filename.
+            // Keep the GIF/TIFF first-frame marker used by incremental scans.
+            if(bank!=null&&rebuild)key=Path.Combine(bank,Guid.NewGuid().ToString("N")+frameKey);
             string meta=key+".json",thumb=key+".png";
             Photo p=null;
             if(bank==null&&File.Exists(meta)&&File.Exists(thumb)){

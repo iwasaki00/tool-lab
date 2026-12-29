@@ -1,0 +1,36 @@
+Rejected disk full OK
+Rejected 空き容量 OK
+Interrupted writes keep existing file OK
+v0.1 project and target OK
+v0.2 catalog rename and reopen OK
+v0.5 SQLite copy OK
+decode sample.png OK
+decode sample.jpg OK
+decode sample.gif OK
+decode sample.tiff OK
+decode sample.ico OK
+decode sample.webp OK
+decode sample.avif OK
+decode sample.heic OK
+decode wrong.img OK
+Bank 25 and rescan OK
+Rejected 未許可 OK
+No unapproved export OK
+Rejected 未許可 OK
+Rejected 未許可 OK
+Rejected 公開許可 OK
+Vault and pre-restore copy 0 OK
+Vault and pre-restore copy 1 OK
+Rejected 破損 OK
+Vault and pre-restore copy 2 OK
+v0.7 transfer restored to new folder OK
+25 original SHA256 OK
+Rejected 未検出 OK
+ffmpeg version N-112634-gf2687a3b69-20231101 Copyright (c) 2000-2023 the FFmpeg developers
+ffprobe version N-112634-gf2687a3b69-20231101 Copyright (c) 2007-2023 the FFmpeg developers
+一覧に存在（GPU 動作は別確認）　libx264 / aac / h264_nvenc / h264_qsv / h264_amf
+CPU H.264 + AAC　動作確認済み
+v0.9 movie reopen OK
+v0.8 route import OK
+NVENCを使用できないためCPUで続行
+MP4 H.264 + BGM 150 frames OK

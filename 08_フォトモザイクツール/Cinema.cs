@@ -75,7 +75,7 @@ partial class MainWindow {
         void H(string s){var l=L(s);l.ForeColor=accent;l.Font=new Font("Yu Gothic UI",11,FontStyle.Bold);page.Controls.Add(l);}
         static readonly int[,] dimensions={{1280,720},{1920,1080},{2560,1440},{3840,2160},{1080,1920},{2160,3840},{1080,1080}};
         public Cinema(PhotoBank bank,BankWorld initial,string path,bool demo=false){
-            db=bank;Directory.CreateDirectory(Home);Text="PHOTO MOSAIC LAB    /    CINEMA STUDIO    0.9.0";
+            db=bank;Directory.CreateDirectory(Home);Text="PHOTO MOSAIC LAB    /    CINEMA STUDIO    1.0.0";
             Font=new Font("Yu Gothic UI",10);BackColor=paper;ForeColor=ink;ClientSize=new Size(1320,850);MinimumSize=new Size(1080,720);StartPosition=FormStartPosition.CenterScreen;
             var brand=L("CINEMA   /   08");brand.Font=new Font("Segoe UI",14,FontStyle.Bold);brand.ForeColor=Color.Turquoise;origin.ForeColor=Color.White;name.Width=210;
             var top=Row(brand,name,B("新規",()=>NewFilm()),B("保存",Save,true),B("複製",()=>{film.Id=Guid.NewGuid().ToString("N");name.Text+=" コピー";Save();}),origin);
