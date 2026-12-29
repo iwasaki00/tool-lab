@@ -7,7 +7,7 @@
     "cc0"
   ],
   "apiInterval": 1.4,
-  "imageInterval": 0.24,
+  "imageInterval": 0.18,
   "retries": 3,
   "keywords": "",
   "categories": {
@@ -21,7 +21,7 @@
     ],
     "sea": [
       150,
-      "Amphiprion|Chelonia mydas|Chaetodontidae|Tursiops|Zebrasoma|Acanthuridae|Otariidae|Megaptera novaeangliae|Octopoda|Scyphozoa|Nudibranchia|Asteroidea|Mobula|Serranidae|Phocidae|Eretmochelys imbricata|Labridae|Pomacanthidae"
+      "Amphiprion|Chelonia mydas|Chaetodontidae|Tursiops|Zebrasoma|Acanthuridae|Otariidae|Megaptera novaeangliae|Labridae|Pomacanthidae|Spheniscus|Pterois|Aetobatus|Balistidae|Holacanthus"
     ],
     "cats": [
       100,
@@ -41,11 +41,22 @@
     ],
     "herps": [
       50,
-      "Hyla|Chamaeleonidae|Iguana iguana|Anolis|Dendrobatidae|Salamandra|Testudines|Gekkonidae|Thamnophis"
+      "Dendrobatidae|Anolis|Iguana iguana|Thamnophis|Agalychnis|Trachemys scripta|Phelsuma|Rana temporaria"
     ],
     "other": [
       50,
-      "Equus caballus|Capra hircus|Ovis aries|Bos taurus|Vicugna pacos|Lama glama|Camelus|Sus scrofa|Bubalus bubalis"
+      "Equus caballus|Ovis aries|Bos taurus|Vicugna pacos|Lama glama|Capra hircus"
     ]
-  }
+  },
+  "iconic": [
+    "Mammalia",
+    "Aves",
+    "Reptilia",
+    "Amphibia",
+    "Actinopterygii",
+    "Elasmobranchii",
+    "Insecta",
+    "Animalia",
+    "Mollusca"
+  ]
 }

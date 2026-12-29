@@ -1,4 +1,4 @@
-"""iNaturalist Open Data. One serial API stream, one serial S3 stream."""
+"""iNaturalist Open Data. One serial API stream, up to four paced S3 downloads."""
 import sys,json,csv,io,hashlib,time,datetime,email.utils,re,os
 from pathlib import Path
 import requests,numpy as np
@@ -56,6 +56,7 @@ def search(term,page):
  if not r:return []
  out=[]
  for o in r.json()['results']:
+  if not o.get('taxon') or (cfg.get('iconic') and o['taxon'].get('iconic_taxon_name') not in cfg['iconic']):log('taxon',o['id']);continue
   if o.get('flags') or re.search(r'tracks|footprint|scat\b|droppings|feces|skeleton|carcas|deceased|dead|roadkill|carcass|killed|blood|injured|taxiderm|skull|died|corpse|死骸',str(o.get('description') or '')+' '+str(o.get('tags')),re.I) or any(a.get('controlled_value_id')==19 for a in o.get('annotations',[])):log('content',o['id']);continue
   for p in o['photos']:
    if p.get('license_code')!='cc0' or p.get('hidden') or p.get('flags') or not p.get('original_dimensions') or not re.fullmatch(r'https://inaturalist-open-data\.s3\.amazonaws\.com/photos/\d+/square\.jpg',p['url']):continue
@@ -126,7 +127,8 @@ def run():
   if any(a['sha256']==sha for a in rows):skip('duplicate',id);return
   f=photos/(id+'.jpg')
   if f.exists() and f.read_bytes()!=data:raise SystemExit('Photo conflict')
-  if not f.exists():f.write_bytes(data)
+  if not f.exists():
+   temp=f.with_suffix('.part');temp.write_bytes(data);temp.rename(f)
   rows.append(dict(p,category=cat,acquired=now(),saved=im.size,sha256=sha,dh=hex(dh),processing='S3 large, auto-orient, fit, JPEG 92, metadata stripped'))
   save(db,rows);print(len(rows),target,cat,term,id,flush=True)
  def total(key,v):return sum(a[key]==v for a in rows)+sum(a[key]==v for a,_ in pending)
@@ -136,7 +138,7 @@ def run():
   count=lambda:total('category',cat)
   for cycle in range(6):
    if count()>=limit:break
-   for term in terms:
+   for term in sorted(terms,key=lambda k:total('term',k)):
     if count()>=limit:break
     quota=int(np.ceil(limit/len(terms)))+cycle*3
     if total('term',term)>=quota:continue
@@ -145,12 +147,15 @@ def run():
      id=p['id']
      if id in seen or any(a['login']==p['login'] and a['category']==cat for a,_ in pending) or sum(a['login']==p['login'] and a['category']==cat for a in rows)>=3:continue
      seen.add(id)
+     if p['title'].startswith(('Asteroideae ', 'Camelina ')):skip('taxon',id);continue
      if min(p['original'])<360:skip('small',id);continue
      pending.append((dict(p,category=cat),pool.submit(fetch,p['url'])))
      if len(pending)>=6:drain()
    while pending:drain()
  pool.shutdown()
  log('finish',len(rows))
+ print('accepted',len(rows),'target',target,'rejections and errors:',logs/'events.jsonl')
+ if len(rows)<target:raise SystemExit('Insufficient eligible photos. Review search terms.')
 if __name__=='__main__':
  log('start',sys.argv[1])
  try:run()
