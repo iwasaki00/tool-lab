@@ -1,4 +1,22 @@
-# PHOTO MOSAIC LAB v1.0.0 — FINAL MASTERPIECE
+# PHOTO MOSAIC LAB v1.1.2 — HIGH DENSITY MOSAIC & STORAGE OPTIMIZATION
+
+標準40列、最大300列。動物サンプルは既存の270枚を使います。操作方法と上限は [簡易版ガイド](docs/realtime.md) を参照してください。
+
+Windows x64 / .NET Framework 4.8 / Windows 標準 SQLite。作成から無限ズーム、PNG・JPEG保存まで Windows Forms 内で利用できます。通常の作成・鑑賞はオフラインです。
+
+1. 「起動.cmd」をダブルクリックします。
+2. 「フォトモザイクを作る」で素材フォルダと目標画像を選んで「モザイクを作成する」を押します。既存の動物写真がある開発環境では「サンプルで体験する」でも始められます。
+3. 「作品を鑑賞する」で写真をダブルクリックすると、その写真が次のモザイクになります。「戻る」で親作品に戻ります。自動鑑賞は「無限ズームを開始する」から利用できます。
+4. 「メニューを隠す（H）」の後は、右上の「メニュー表示」、Hキー、Escキーで操作欄を戻せます。
+5. 「画像保存」で完成画像、「作品保存」で探索履歴を含む簡易作品を保存します。
+
+[簡易版の操作・制約](docs/realtime.md) ・ [性能と確認範囲](docs/realtime-tests.md) ・ [動物写真の準備](docs/animal-world.md) ・ [Git保存ルール](docs/git-storage.md)
+
+動物の実写真、生成画像、検証動画はローカル専用です。配布ZIPとGitには含みません。旧プロジェクトの編集・Web・動画・ゲーム・バックアップは「詳細版・従来機能」から開きます。
+
+## 以下は v1.0.0 詳細版の記録と従来の操作
+
+従来の起動手順で「起動.cmd」を実行した後は「詳細版・従来機能」を選びます。
 
 Windows x64 用のローカル制作ツールです。Windows Forms / .NET Framework 4.8、Windows 標準 SQLite を使用します。鑑賞と探索はブラウザで行います。AIサービス・APIキー・Python常駐は不要です。外部公開や第三者配布の承認は含みません。
 
@@ -34,9 +52,21 @@ Windows x64 用のローカル制作ツールです。Windows Forms / .NET Frame
 
 ## 開発時の保存方針
 
+起動用のCMDはプロジェクト直下にあります。開発用ファイルは次の場所にまとめています。
+
+| フォルダ | 内容 |
+|---|---|
+| `src/` | Windowsアプリと検証用のC#ソース |
+| `tests/` | ブラウザ試験・集計スクリプト、試験画像の作成 |
+| `evidence/` | バージョン別の検証資料。旧 `evidence8/` は `evidence/v0.8/`、旧 `evidence10/` は `evidence/v1.0/` |
+| `animal/` | 動物デモ専用の取得・制作ツール |
+| `viewer/` | Webビューアー |
+
+コマンドはプロジェクト直下から実行します。検証スクリプトは `node tests/ファイル名.cjs` の形式です。実行に旧版の配布物やローカル試験データが必要なものもあります。
+
 [Git管理ルール](docs/git-storage.md)を正式運用します。ソース、vendor、サンプル、軽量な検証記録はGit管理対象です。Gitから新規取得すると、過去の検証ページにリンクされたMP4・WebM、配布ZIP、巨大画像、一時データは含まれません。既存のローカル環境では元の場所で再生できます。配布物は build.ps1、動画は元の世界と設定を使って再生成できます。過去の検証の再現にはローカル試験データが別途必要です。
 
-コミット前にソース側のフォルダで `node check-git-size.cjs` を実行します。配布用は dist/、作業は lab/、保存用動画と巨大画像は artifacts/、軽い結果は evidence番号/ へ。ZIPには開発用スクリプトと検証素材を同梱しません。
+コミット前にソース側のフォルダで `node check-git-size.cjs` を実行します。配布用は dist/、作業は lab/、保存用動画と巨大画像は artifacts/、軽い結果は evidence/vX.Y/ へ。ZIPには開発用スクリプトと検証素材を同梱しません。
 
 ## 探索と制作の詳しい使い方
 
@@ -229,4 +259,4 @@ QR 作成には QRCoder 1.6.0 の .NET Framework 4.0 版を使用します。MIT
 
 ソースのあるフォルダで Windows PowerShell から `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build.ps1` を実行すると .NET Framework 付属 csc で x64 最適化ビルドを作成し、dist 内の配布物を更新します。ソース側の「起動.cmd」は EXE がなければ自動ビルドします。
 
-`powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\verify.ps1` でビルド、人工画像の比較、別プロセスでの再読込を実行します。結果は lab の実行別フォルダに保存します。Core.cs は画像分析・永続化・作品定義、Engine.cs は配置・描画・評価、Main.cs、Jobs.cs、Dialogs.cs、Preview.cs は Windows Forms、Lab.cs は検証用です。
+`powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\verify.ps1` でビルド、人工画像の比較、別プロセスでの再読込を実行します。結果は lab の実行別フォルダに保存します。src/Core.cs は画像分析・永続化・作品定義、src/Engine.cs は配置・描画・評価、src/Main.cs、src/Jobs.cs、src/Dialogs.cs、src/Preview.cs は Windows Forms、src/Lab.cs は検証用です。

@@ -1,0 +1,4 @@
+1 240 OK
+4 1080 OK
+250 67500 OK
+split cancel impossible size PASS

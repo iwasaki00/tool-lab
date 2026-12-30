@@ -1,0 +1,15 @@
+DPI equivalent 100 OK
+still OK visits=1 current=0
+manual OK visits=1 current=0
+auto OK visits=1 current=0
+generating OK visits=1 current=0
+prefetch OK visits=1 current=0
+hidden OK visits=1 current=0
+full OK visits=1 current=0
+deep OK visits=3 current=2
+menu OK visits=3 current=2
+restore OK visits=3 current=2
+reopen OK visits=3 current=2
+auto-menu OK visits=3 current=2
+after close PNG OK
+PASS

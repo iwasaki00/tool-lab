@@ -1,0 +1,1202 @@
+0 suspect=0 DEBUG LAB  D   1 visits   586 ms/gen   cache 0/1   F8 prefetch True 0/0   errors 0
+0.0 fps   p95 0.0 ms   max 0.0 ms   RAM 82/88 MiB   GDI 21   export 0 ms
+1 suspect=0 DEBUG LAB  D   1 visits   457 ms/gen   cache 0/2   F8 prefetch True 0/0   errors 0
+39.7 fps   p95 54.7 ms   max 101.2 ms   RAM 93/99 MiB   GDI 21   export 0 ms
+2 suspect=0 DEBUG LAB  D   1 visits   457 ms/gen   cache 0/2   F8 prefetch True 0/0   errors 0
+40.9 fps   p95 35.5 ms   max 101.2 ms   RAM 93/99 MiB   GDI 21   export 0 ms
+3 suspect=0 DEBUG LAB  D   1 visits   457 ms/gen   cache 0/2   F8 prefetch True 0/0   errors 0
+40.3 fps   p95 35.5 ms   max 101.2 ms   RAM 93/99 MiB   GDI 21   export 0 ms
+4 suspect=0 DEBUG LAB  D   2 visits   457 ms/gen   cache 0/3   F8 prefetch True 1/1   errors 0
+37.6 fps   p95 40.9 ms   max 101.2 ms   RAM 93/104 MiB   GDI 21   export 0 ms
+5 suspect=0 DEBUG LAB  D   2 visits   457 ms/gen   cache 0/3   F8 prefetch True 1/1   errors 0
+36.6 fps   p95 43.4 ms   max 101.3 ms   RAM 107/112 MiB   GDI 21   export 0 ms
+6 suspect=0 DEBUG LAB  D   2 visits   713 ms/gen   cache 0/3   F8 prefetch True 1/1   errors 0
+36.0 fps   p95 44.7 ms   max 101.3 ms   RAM 107/113 MiB   GDI 21   export 0 ms
+7 suspect=0 DEBUG LAB  D   2 visits   713 ms/gen   cache 0/3   F8 prefetch True 2/2   errors 0
+36.6 fps   p95 46.4 ms   max 101.3 ms   RAM 118/129 MiB   GDI 21   export 0 ms
+8 suspect=0 DEBUG LAB  D   3 visits   713 ms/gen   cache 0/4   F8 prefetch True 2/2   errors 0
+36.8 fps   p95 46.4 ms   max 101.3 ms   RAM 123/134 MiB   GDI 21   export 0 ms
+9 suspect=0 DEBUG LAB  D   3 visits   601 ms/gen   cache 0/4   F8 prefetch True 2/2   errors 0
+37.6 fps   p95 44.7 ms   max 101.3 ms   RAM 123/134 MiB   GDI 21   export 0 ms
+10 suspect=0 DEBUG LAB  D   3 visits   601 ms/gen   cache 0/4   F8 prefetch True 2/2   errors 0
+37.7 fps   p95 41.6 ms   max 101.3 ms   RAM 123/134 MiB   GDI 21   export 0 ms
+11 suspect=0 DEBUG LAB  D   3 visits   601 ms/gen   cache 0/4   F8 prefetch True 3/3   errors 0
+37.9 fps   p95 41.6 ms   max 101.3 ms   RAM 130/137 MiB   GDI 21   export 0 ms
+12 suspect=0 DEBUG LAB  D   4 visits   547 ms/gen   cache 0/5   F8 prefetch True 3/3   errors 0
+37.2 fps   p95 43.4 ms   max 122.0 ms   RAM 130/137 MiB   GDI 21   export 0 ms
+13 suspect=0 DEBUG LAB  D   4 visits   547 ms/gen   cache 0/5   F8 prefetch True 3/3   errors 0
+37.7 fps   p95 41.6 ms   max 122.0 ms   RAM 130/137 MiB   GDI 21   export 0 ms
+14 suspect=0 DEBUG LAB  D   4 visits   547 ms/gen   cache 0/5   F8 prefetch True 3/3   errors 0
+37.3 fps   p95 41.6 ms   max 122.0 ms   RAM 130/137 MiB   GDI 21   export 0 ms
+15 suspect=0 DEBUG LAB  D   4 visits   547 ms/gen   cache 0/5   F8 prefetch True 4/4   errors 0
+37.2 fps   p95 42.4 ms   max 122.0 ms   RAM 137/146 MiB   GDI 21   export 0 ms
+16 suspect=0 DEBUG LAB  D   5 visits   517 ms/gen   cache 0/6   F8 prefetch True 4/4   errors 0
+36.6 fps   p95 44.5 ms   max 161.8 ms   RAM 141/148 MiB   GDI 21   export 0 ms
+17 suspect=0 DEBUG LAB  D   5 visits   517 ms/gen   cache 0/6   F8 prefetch True 4/4   errors 0
+36.8 fps   p95 43.7 ms   max 161.8 ms   RAM 140/148 MiB   GDI 21   export 0 ms
+18 suspect=0 DEBUG LAB  D   5 visits   517 ms/gen   cache 0/6   F8 prefetch True 4/4   errors 0
+36.5 fps   p95 44.4 ms   max 161.8 ms   RAM 140/148 MiB   GDI 21   export 0 ms
+19 suspect=0 DEBUG LAB  D   5 visits   517 ms/gen   cache 0/6   F8 prefetch True 5/5   errors 0
+35.8 fps   p95 46.7 ms   max 161.8 ms   RAM 149/158 MiB   GDI 21   export 0 ms
+20 suspect=0 DEBUG LAB  D   6 visits   517 ms/gen   cache 0/7   F8 prefetch True 5/5   errors 0
+35.5 fps   p95 46.7 ms   max 161.8 ms   RAM 143/159 MiB   GDI 21   export 0 ms
+21 suspect=0 DEBUG LAB  D   6 visits   517 ms/gen   cache 0/7   F8 prefetch True 5/5   errors 0
+36.0 fps   p95 46.4 ms   max 161.8 ms   RAM 143/159 MiB   GDI 21   export 0 ms
+22 suspect=0 DEBUG LAB  D   6 visits   517 ms/gen   cache 0/7   F8 prefetch True 5/5   errors 0
+36.0 fps   p95 45.5 ms   max 161.8 ms   RAM 143/159 MiB   GDI 21   export 0 ms
+23 suspect=0 DEBUG LAB  D   6 visits   517 ms/gen   cache 0/7   F8 prefetch True 6/6   errors 0
+36.2 fps   p95 45.4 ms   max 161.8 ms   RAM 149/159 MiB   GDI 21   export 0 ms
+24 suspect=0 DEBUG LAB  D   7 visits   517 ms/gen   cache 0/8   F8 prefetch True 6/6   errors 0
+36.2 fps   p95 45.1 ms   max 161.8 ms   RAM 155/162 MiB   GDI 21   export 0 ms
+25 suspect=0 DEBUG LAB  D   7 visits   556 ms/gen   cache 0/8   F8 prefetch True 6/6   errors 0
+36.4 fps   p95 44.7 ms   max 161.8 ms   RAM 142/162 MiB   GDI 21   export 0 ms
+26 suspect=0 DEBUG LAB  D   7 visits   556 ms/gen   cache 0/8   F8 prefetch True 6/6   errors 0
+36.4 fps   p95 44.5 ms   max 161.8 ms   RAM 142/162 MiB   GDI 21   export 0 ms
+27 suspect=0 DEBUG LAB  D   7 visits   556 ms/gen   cache 0/8   F8 prefetch True 7/7   errors 0
+36.7 fps   p95 44.4 ms   max 161.8 ms   RAM 153/164 MiB   GDI 21   export 0 ms
+28 suspect=0 DEBUG LAB  D   8 visits   537 ms/gen   cache 0/9   F8 prefetch True 7/7   errors 0
+36.8 fps   p95 44.4 ms   max 161.8 ms   RAM 145/166 MiB   GDI 21   export 0 ms
+29 suspect=0 DEBUG LAB  D   8 visits   537 ms/gen   cache 0/9   F8 prefetch True 7/7   errors 0
+37.1 fps   p95 43.4 ms   max 161.8 ms   RAM 145/166 MiB   GDI 21   export 0 ms
+30 suspect=0 DEBUG LAB  D   8 visits   537 ms/gen   cache 0/9   F8 prefetch True 7/7   errors 0
+37.1 fps   p95 43.3 ms   max 161.8 ms   RAM 145/166 MiB   GDI 21   export 0 ms
+31 suspect=0 DEBUG LAB  D   8 visits   537 ms/gen   cache 0/9   F8 prefetch True 8/8   errors 0
+37.0 fps   p95 43.1 ms   max 161.8 ms   RAM 152/166 MiB   GDI 21   export 0 ms
+32 suspect=0 DEBUG LAB  D   9 visits   519 ms/gen   cache 0/10   F8 prefetch True 8/8   errors 0
+37.2 fps   p95 43.0 ms   max 161.8 ms   RAM 142/166 MiB   GDI 21   export 0 ms
+33 suspect=0 DEBUG LAB  D   9 visits   519 ms/gen   cache 0/10   F8 prefetch True 8/8   errors 0
+37.4 fps   p95 42.4 ms   max 161.8 ms   RAM 142/166 MiB   GDI 21   export 0 ms
+34 suspect=0 DEBUG LAB  D   9 visits   519 ms/gen   cache 0/10   F8 prefetch True 8/8   errors 0
+37.5 fps   p95 42.8 ms   max 161.8 ms   RAM 142/166 MiB   GDI 21   export 0 ms
+35 suspect=0 DEBUG LAB  D   10 visits   519 ms/gen   cache 0/11   F8 prefetch True 9/9   errors 0
+37.5 fps   p95 42.4 ms   max 161.8 ms   RAM 143/166 MiB   GDI 21   export 0 ms
+36 suspect=0 DEBUG LAB  D   10 visits   491 ms/gen   cache 0/11   F8 prefetch True 9/9   errors 0
+37.7 fps   p95 42.4 ms   max 161.8 ms   RAM 140/166 MiB   GDI 21   export 0 ms
+37 suspect=0 DEBUG LAB  D   10 visits   491 ms/gen   cache 0/11   F8 prefetch True 9/9   errors 0
+37.8 fps   p95 42.0 ms   max 161.8 ms   RAM 140/166 MiB   GDI 21   export 0 ms
+38 suspect=0 DEBUG LAB  D   10 visits   491 ms/gen   cache 0/11   F8 prefetch True 10/10   errors 0
+37.9 fps   p95 42.0 ms   max 161.8 ms   RAM 147/166 MiB   GDI 21   export 0 ms
+39 suspect=0 DEBUG LAB  D   11 visits   491 ms/gen   cache 0/12   F8 prefetch True 10/10   errors 0
+37.7 fps   p95 42.0 ms   max 161.8 ms   RAM 150/166 MiB   GDI 21   export 0 ms
+40 suspect=0 DEBUG LAB  D   11 visits   474 ms/gen   cache 0/12   F8 prefetch True 10/10   errors 0
+38.0 fps   p95 41.6 ms   max 161.8 ms   RAM 141/166 MiB   GDI 21   export 0 ms
+41 suspect=0 DEBUG LAB  D   11 visits   474 ms/gen   cache 0/12   F8 prefetch True 10/10   errors 0
+38.0 fps   p95 41.6 ms   max 161.8 ms   RAM 141/166 MiB   GDI 21   export 0 ms
+42 suspect=0 DEBUG LAB  D   11 visits   474 ms/gen   cache 0/12   F8 prefetch True 11/11   errors 0
+38.1 fps   p95 41.4 ms   max 161.8 ms   RAM 149/166 MiB   GDI 21   export 0 ms
+43 suspect=0 DEBUG LAB  D   12 visits   460 ms/gen   cache 0/13   F8 prefetch True 11/11   errors 0
+38.0 fps   p95 41.4 ms   max 161.8 ms   RAM 137/166 MiB   GDI 21   export 0 ms
+44 suspect=0 DEBUG LAB  D   12 visits   460 ms/gen   cache 0/13   F8 prefetch True 11/11   errors 0
+38.3 fps   p95 41.2 ms   max 161.8 ms   RAM 137/166 MiB   GDI 21   export 0 ms
+45 suspect=0 DEBUG LAB  D   12 visits   460 ms/gen   cache 0/13   F8 prefetch True 11/11   errors 0
+38.3 fps   p95 41.0 ms   max 161.8 ms   RAM 137/166 MiB   GDI 21   export 0 ms
+46 suspect=0 DEBUG LAB  D   12 visits   460 ms/gen   cache 0/13   F8 prefetch True 12/12   errors 0
+38.4 fps   p95 41.0 ms   max 161.8 ms   RAM 144/166 MiB   GDI 21   export 0 ms
+47 suspect=0 DEBUG LAB  D   13 visits   449 ms/gen   cache 0/14   F8 prefetch True 12/12   errors 0
+38.3 fps   p95 41.0 ms   max 161.8 ms   RAM 138/166 MiB   GDI 21   export 0 ms
+48 suspect=0 DEBUG LAB  D   13 visits   449 ms/gen   cache 0/14   F8 prefetch True 12/12   errors 0
+38.5 fps   p95 40.8 ms   max 161.8 ms   RAM 138/166 MiB   GDI 21   export 0 ms
+49 suspect=0 DEBUG LAB  D   13 visits   449 ms/gen   cache 0/14   F8 prefetch True 12/12   errors 0
+38.5 fps   p95 40.8 ms   max 161.8 ms   RAM 138/166 MiB   GDI 21   export 0 ms
+50 suspect=0 DEBUG LAB  D   13 visits   449 ms/gen   cache 0/14   F8 prefetch True 13/13   errors 0
+38.6 fps   p95 40.8 ms   max 161.8 ms   RAM 145/166 MiB   GDI 21   export 0 ms
+51 suspect=0 DEBUG LAB  D   14 visits   443 ms/gen   cache 0/15   F8 prefetch True 13/13   errors 0
+38.5 fps   p95 40.6 ms   max 161.8 ms   RAM 142/166 MiB   GDI 21   export 0 ms
+52 suspect=0 DEBUG LAB  D   14 visits   443 ms/gen   cache 0/15   F8 prefetch True 13/13   errors 0
+38.7 fps   p95 40.4 ms   max 161.8 ms   RAM 142/166 MiB   GDI 21   export 0 ms
+53 suspect=0 DEBUG LAB  D   14 visits   443 ms/gen   cache 0/15   F8 prefetch True 13/13   errors 0
+38.6 fps   p95 40.4 ms   max 161.8 ms   RAM 142/166 MiB   GDI 21   export 0 ms
+54 suspect=0 DEBUG LAB  D   14 visits   443 ms/gen   cache 0/15   F8 prefetch True 14/14   errors 0
+38.7 fps   p95 40.3 ms   max 161.8 ms   RAM 151/166 MiB   GDI 21   export 0 ms
+55 suspect=0 DEBUG LAB  D   15 visits   457 ms/gen   cache 0/16   F8 prefetch True 14/14   errors 0
+38.6 fps   p95 40.4 ms   max 161.8 ms   RAM 148/166 MiB   GDI 21   export 0 ms
+56 suspect=0 DEBUG LAB  D   15 visits   457 ms/gen   cache 0/16   F8 prefetch True 14/14   errors 0
+38.7 fps   p95 40.3 ms   max 161.8 ms   RAM 148/166 MiB   GDI 21   export 0 ms
+57 suspect=0 DEBUG LAB  D   15 visits   457 ms/gen   cache 0/16   F8 prefetch True 14/14   errors 0
+38.7 fps   p95 40.2 ms   max 161.8 ms   RAM 148/166 MiB   GDI 21   export 0 ms
+58 suspect=0 DEBUG LAB  D   15 visits   457 ms/gen   cache 0/16   F8 prefetch True 15/15   errors 0
+38.9 fps   p95 40.1 ms   max 161.8 ms   RAM 159/170 MiB   GDI 21   export 0 ms
+59 suspect=0 DEBUG LAB  D   16 visits   446 ms/gen   cache 0/17   F8 prefetch True 15/15   errors 0
+39.0 fps   p95 40.1 ms   max 161.8 ms   RAM 148/170 MiB   GDI 21   export 0 ms
+60 suspect=0 DEBUG LAB  D   16 visits   446 ms/gen   cache 0/17   F8 prefetch True 15/15   errors 0
+39.1 fps   p95 39.7 ms   max 161.8 ms   RAM 148/170 MiB   GDI 21   export 0 ms
+61 suspect=0 DEBUG LAB  D   16 visits   446 ms/gen   cache 0/17   F8 prefetch True 15/15   errors 0
+39.1 fps   p95 39.7 ms   max 161.8 ms   RAM 148/170 MiB   GDI 21   export 0 ms
+62 suspect=0 DEBUG LAB  D   17 visits   446 ms/gen   cache 0/18   F8 prefetch True 16/16   errors 0
+39.1 fps   p95 39.7 ms   max 161.8 ms   RAM 143/170 MiB   GDI 21   export 0 ms
+63 suspect=0 DEBUG LAB  D   17 visits   459 ms/gen   cache 0/18   F8 prefetch True 16/16   errors 0
+39.0 fps   p95 39.7 ms   max 161.8 ms   RAM 148/170 MiB   GDI 21   export 0 ms
+64 suspect=0 DEBUG LAB  D   17 visits   459 ms/gen   cache 0/18   F8 prefetch True 16/16   errors 0
+39.1 fps   p95 39.6 ms   max 161.8 ms   RAM 148/170 MiB   GDI 21   export 0 ms
+65 suspect=0 DEBUG LAB  D   17 visits   459 ms/gen   cache 0/18   F8 prefetch True 17/17   errors 0
+39.2 fps   p95 39.4 ms   max 161.8 ms   RAM 159/170 MiB   GDI 21   export 0 ms
+66 suspect=0 DEBUG LAB  D   18 visits   459 ms/gen   cache 0/19   F8 prefetch True 17/17   errors 0
+39.1 fps   p95 39.7 ms   max 161.8 ms   RAM 155/175 MiB   GDI 21   export 0 ms
+67 suspect=0 DEBUG LAB  D   18 visits   447 ms/gen   cache 0/19   F8 prefetch True 17/17   errors 0
+39.3 fps   p95 39.6 ms   max 161.8 ms   RAM 155/175 MiB   GDI 21   export 0 ms
+68 suspect=0 DEBUG LAB  D   18 visits   447 ms/gen   cache 0/19   F8 prefetch True 17/17   errors 0
+39.4 fps   p95 39.4 ms   max 161.8 ms   RAM 155/175 MiB   GDI 21   export 0 ms
+69 suspect=0 DEBUG LAB  D   18 visits   447 ms/gen   cache 0/19   F8 prefetch True 18/18   errors 0
+39.4 fps   p95 39.5 ms   max 161.8 ms   RAM 163/175 MiB   GDI 21   export 0 ms
+70 suspect=0 DEBUG LAB  D   19 visits   437 ms/gen   cache 0/20   F8 prefetch True 18/18   errors 0
+39.4 fps   p95 39.4 ms   max 161.8 ms   RAM 149/175 MiB   GDI 21   export 0 ms
+71 suspect=0 DEBUG LAB  D   19 visits   437 ms/gen   cache 0/20   F8 prefetch True 18/18   errors 0
+39.4 fps   p95 39.6 ms   max 161.8 ms   RAM 149/175 MiB   GDI 21   export 0 ms
+72 suspect=0 DEBUG LAB  D   19 visits   437 ms/gen   cache 0/20   F8 prefetch True 18/18   errors 0
+39.2 fps   p95 40.1 ms   max 161.8 ms   RAM 149/175 MiB   GDI 21   export 0 ms
+73 suspect=0 DEBUG LAB  D   19 visits   437 ms/gen   cache 0/20   F8 prefetch True 19/19   errors 0
+39.1 fps   p95 40.4 ms   max 161.8 ms   RAM 156/175 MiB   GDI 21   export 0 ms
+74 suspect=0 DEBUG LAB  D   20 visits   429 ms/gen   cache 0/21   F8 prefetch True 19/19   errors 0
+38.9 fps   p95 40.8 ms   max 161.8 ms   RAM 143/175 MiB   GDI 21   export 0 ms
+75 suspect=0 DEBUG LAB  D   20 visits   429 ms/gen   cache 0/21   F8 prefetch True 19/19   errors 0
+38.8 fps   p95 40.8 ms   max 161.8 ms   RAM 143/175 MiB   GDI 21   export 0 ms
+76 suspect=0 DEBUG LAB  D   20 visits   429 ms/gen   cache 0/21   F8 prefetch True 19/19   errors 0
+38.6 fps   p95 41.4 ms   max 161.8 ms   RAM 143/175 MiB   GDI 21   export 0 ms
+77 suspect=0 DEBUG LAB  D   20 visits   429 ms/gen   cache 0/21   F8 prefetch True 20/20   errors 0
+38.6 fps   p95 41.4 ms   max 161.8 ms   RAM 149/175 MiB   GDI 21   export 0 ms
+78 suspect=0 DEBUG LAB  D   21 visits   422 ms/gen   cache 0/22   F8 prefetch True 20/20   errors 0
+38.5 fps   p95 41.4 ms   max 161.8 ms   RAM 143/175 MiB   GDI 21   export 0 ms
+79 suspect=0 DEBUG LAB  D   21 visits   422 ms/gen   cache 0/22   F8 prefetch True 20/20   errors 0
+38.5 fps   p95 41.4 ms   max 161.8 ms   RAM 143/175 MiB   GDI 21   export 0 ms
+80 suspect=0 DEBUG LAB  D   21 visits   422 ms/gen   cache 0/22   F8 prefetch True 20/20   errors 0
+38.4 fps   p95 41.6 ms   max 161.8 ms   RAM 143/175 MiB   GDI 21   export 0 ms
+81 suspect=0 DEBUG LAB  D   21 visits   422 ms/gen   cache 0/22   F8 prefetch True 21/21   errors 0
+38.4 fps   p95 41.6 ms   max 161.8 ms   RAM 151/175 MiB   GDI 21   export 0 ms
+82 suspect=0 DEBUG LAB  D   22 visits   413 ms/gen   cache 0/23   F8 prefetch True 21/21   errors 0
+38.4 fps   p95 41.4 ms   max 161.8 ms   RAM 137/175 MiB   GDI 21   export 0 ms
+83 suspect=0 DEBUG LAB  D   22 visits   413 ms/gen   cache 0/23   F8 prefetch True 21/21   errors 0
+38.4 fps   p95 41.4 ms   max 161.8 ms   RAM 137/175 MiB   GDI 21   export 0 ms
+84 suspect=0 DEBUG LAB  D   22 visits   413 ms/gen   cache 0/23   F8 prefetch True 21/21   errors 0
+38.4 fps   p95 41.3 ms   max 161.8 ms   RAM 137/175 MiB   GDI 21   export 0 ms
+85 suspect=0 DEBUG LAB  D   22 visits   413 ms/gen   cache 0/23   F8 prefetch True 22/22   errors 0
+38.3 fps   p95 41.3 ms   max 161.8 ms   RAM 143/175 MiB   GDI 21   export 0 ms
+86 suspect=0 DEBUG LAB  D   23 visits   408 ms/gen   cache 0/24   F8 prefetch True 22/22   errors 0
+38.3 fps   p95 41.4 ms   max 161.8 ms   RAM 136/175 MiB   GDI 21   export 0 ms
+87 suspect=0 DEBUG LAB  D   23 visits   408 ms/gen   cache 0/24   F8 prefetch True 22/22   errors 0
+38.3 fps   p95 41.3 ms   max 161.8 ms   RAM 136/175 MiB   GDI 21   export 0 ms
+88 suspect=0 DEBUG LAB  D   23 visits   408 ms/gen   cache 0/24   F8 prefetch True 22/22   errors 0
+38.3 fps   p95 41.3 ms   max 161.8 ms   RAM 136/175 MiB   GDI 21   export 0 ms
+89 suspect=0 DEBUG LAB  D   24 visits   408 ms/gen   cache 0/24   F8 prefetch True 23/23   errors 0
+38.3 fps   p95 41.4 ms   max 161.8 ms   RAM 136/175 MiB   GDI 21   export 0 ms
+90 suspect=0 DEBUG LAB  D   24 visits   423 ms/gen   cache 0/25   F8 prefetch True 23/23   errors 0
+38.2 fps   p95 41.4 ms   max 161.8 ms   RAM 142/175 MiB   GDI 21   export 0 ms
+91 suspect=0 DEBUG LAB  D   24 visits   423 ms/gen   cache 0/25   F8 prefetch True 23/23   errors 0
+38.3 fps   p95 41.2 ms   max 161.8 ms   RAM 142/175 MiB   GDI 21   export 0 ms
+92 suspect=0 DEBUG LAB  D   24 visits   423 ms/gen   cache 0/25   F8 prefetch True 23/23   errors 0
+38.4 fps   p95 41.0 ms   max 161.8 ms   RAM 142/175 MiB   GDI 21   export 0 ms
+93 suspect=0 DEBUG LAB  D   25 visits   423 ms/gen   cache 0/26   F8 prefetch True 24/24   errors 0
+38.5 fps   p95 41.0 ms   max 161.8 ms   RAM 145/175 MiB   GDI 21   export 0 ms
+94 suspect=0 DEBUG LAB  D   25 visits   430 ms/gen   cache 0/26   F8 prefetch True 24/24   errors 0
+38.6 fps   p95 41.0 ms   max 161.8 ms   RAM 144/175 MiB   GDI 21   export 0 ms
+95 suspect=0 DEBUG LAB  D   25 visits   430 ms/gen   cache 0/26   F8 prefetch True 24/24   errors 0
+38.6 fps   p95 41.0 ms   max 161.8 ms   RAM 144/175 MiB   GDI 21   export 0 ms
+96 suspect=0 DEBUG LAB  D   25 visits   430 ms/gen   cache 0/26   F8 prefetch True 25/25   errors 0
+38.7 fps   p95 40.9 ms   max 161.8 ms   RAM 151/175 MiB   GDI 21   export 0 ms
+97 suspect=0 DEBUG LAB  D   26 visits   430 ms/gen   cache 0/27   F8 prefetch True 25/25   errors 0
+38.8 fps   p95 40.9 ms   max 161.8 ms   RAM 151/175 MiB   GDI 21   export 0 ms
+98 suspect=0 DEBUG LAB  D   26 visits   427 ms/gen   cache 0/27   F8 prefetch True 25/25   errors 0
+38.9 fps   p95 40.9 ms   max 161.8 ms   RAM 141/175 MiB   GDI 21   export 0 ms
+99 suspect=0 DEBUG LAB  D   26 visits   427 ms/gen   cache 0/27   F8 prefetch True 25/25   errors 0
+38.9 fps   p95 40.8 ms   max 161.8 ms   RAM 141/175 MiB   GDI 21   export 0 ms
+100 suspect=0 DEBUG LAB  D   26 visits   427 ms/gen   cache 0/27   F8 prefetch True 26/26   errors 0
+39.0 fps   p95 40.8 ms   max 161.8 ms   RAM 148/175 MiB   GDI 21   export 0 ms
+101 suspect=0 DEBUG LAB  D   27 visits   427 ms/gen   cache 0/28   F8 prefetch True 26/26   errors 0
+38.9 fps   p95 40.8 ms   max 161.8 ms   RAM 155/175 MiB   GDI 21   export 0 ms
+102 suspect=0 DEBUG LAB  D   27 visits   436 ms/gen   cache 0/28   F8 prefetch True 26/26   errors 0
+38.9 fps   p95 40.8 ms   max 161.8 ms   RAM 147/175 MiB   GDI 21   export 0 ms
+103 suspect=0 DEBUG LAB  D   27 visits   436 ms/gen   cache 0/28   F8 prefetch True 26/26   errors 0
+38.8 fps   p95 40.8 ms   max 161.8 ms   RAM 147/175 MiB   GDI 21   export 0 ms
+104 suspect=0 DEBUG LAB  D   27 visits   436 ms/gen   cache 0/28   F8 prefetch True 27/27   errors 0
+38.9 fps   p95 40.8 ms   max 161.8 ms   RAM 158/175 MiB   GDI 21   export 0 ms
+105 suspect=0 DEBUG LAB  D   28 visits   432 ms/gen   cache 0/29   F8 prefetch True 27/27   errors 0
+38.9 fps   p95 40.8 ms   max 161.8 ms   RAM 154/176 MiB   GDI 21   export 0 ms
+106 suspect=0 DEBUG LAB  D   28 visits   432 ms/gen   cache 0/29   F8 prefetch True 27/27   errors 0
+39.0 fps   p95 40.6 ms   max 161.8 ms   RAM 154/176 MiB   GDI 21   export 0 ms
+107 suspect=0 DEBUG LAB  D   28 visits   432 ms/gen   cache 0/29   F8 prefetch True 27/27   errors 0
+38.9 fps   p95 40.6 ms   max 161.8 ms   RAM 154/176 MiB   GDI 21   export 0 ms
+108 suspect=0 DEBUG LAB  D   28 visits   432 ms/gen   cache 0/29   F8 prefetch True 28/28   errors 0
+39.0 fps   p95 40.4 ms   max 161.8 ms   RAM 164/176 MiB   GDI 21   export 0 ms
+109 suspect=0 DEBUG LAB  D   29 visits   427 ms/gen   cache 0/30   F8 prefetch True 28/28   errors 0
+39.0 fps   p95 40.4 ms   max 161.8 ms   RAM 150/176 MiB   GDI 21   export 0 ms
+110 suspect=0 DEBUG LAB  D   29 visits   427 ms/gen   cache 0/30   F8 prefetch True 28/28   errors 0
+39.0 fps   p95 40.4 ms   max 161.8 ms   RAM 150/176 MiB   GDI 21   export 0 ms
+111 suspect=0 DEBUG LAB  D   29 visits   427 ms/gen   cache 0/30   F8 prefetch True 28/28   errors 0
+39.0 fps   p95 40.4 ms   max 161.8 ms   RAM 150/176 MiB   GDI 21   export 0 ms
+112 suspect=0 DEBUG LAB  D   29 visits   427 ms/gen   cache 0/30   F8 prefetch True 29/29   errors 0
+39.0 fps   p95 40.4 ms   max 161.8 ms   RAM 159/176 MiB   GDI 21   export 0 ms
+113 suspect=0 DEBUG LAB  D   30 visits   421 ms/gen   cache 0/31   F8 prefetch True 29/29   errors 0
+39.0 fps   p95 40.3 ms   max 161.8 ms   RAM 150/176 MiB   GDI 21   export 0 ms
+114 suspect=0 DEBUG LAB  D   30 visits   421 ms/gen   cache 0/31   F8 prefetch True 29/29   errors 0
+39.0 fps   p95 40.4 ms   max 161.8 ms   RAM 150/176 MiB   GDI 21   export 0 ms
+115 suspect=0 DEBUG LAB  D   30 visits   421 ms/gen   cache 0/31   F8 prefetch True 29/29   errors 0
+38.9 fps   p95 40.6 ms   max 161.8 ms   RAM 150/176 MiB   GDI 21   export 0 ms
+116 suspect=0 DEBUG LAB  D   30 visits   421 ms/gen   cache 0/31   F8 prefetch True 30/30   errors 0
+38.8 fps   p95 40.8 ms   max 161.8 ms   RAM 158/176 MiB   GDI 21   export 0 ms
+117 suspect=0 DEBUG LAB  D   31 visits   420 ms/gen   cache 0/32   F8 prefetch True 30/30   errors 0
+38.6 fps   p95 40.9 ms   max 183.2 ms   RAM 149/176 MiB   GDI 21   export 0 ms
+118 suspect=0 DEBUG LAB  D   31 visits   420 ms/gen   cache 0/32   F8 prefetch True 30/30   errors 0
+38.6 fps   p95 40.9 ms   max 183.2 ms   RAM 149/176 MiB   GDI 21   export 0 ms
+119 suspect=0 DEBUG LAB  D   31 visits   420 ms/gen   cache 0/32   F8 prefetch True 30/30   errors 0
+38.6 fps   p95 40.9 ms   max 183.2 ms   RAM 149/176 MiB   GDI 21   export 0 ms
+120 suspect=0 DEBUG LAB  D   31 visits   420 ms/gen   cache 0/32   F8 prefetch True 31/31   errors 0
+38.5 fps   p95 41.0 ms   max 183.2 ms   RAM 157/176 MiB   GDI 21   export 0 ms
+121 suspect=0 DEBUG LAB  D   32 visits   416 ms/gen   cache 0/33   F8 prefetch True 31/31   errors 0
+38.4 fps   p95 41.0 ms   max 183.2 ms   RAM 144/176 MiB   GDI 21   export 0 ms
+122 suspect=0 DEBUG LAB  D   32 visits   416 ms/gen   cache 0/33   F8 prefetch True 31/31   errors 0
+38.4 fps   p95 41.0 ms   max 183.2 ms   RAM 144/176 MiB   GDI 21   export 0 ms
+123 suspect=0 DEBUG LAB  D   32 visits   416 ms/gen   cache 0/33   F8 prefetch True 31/31   errors 0
+38.4 fps   p95 41.0 ms   max 183.2 ms   RAM 144/176 MiB   GDI 21   export 0 ms
+124 suspect=0 DEBUG LAB  D   32 visits   416 ms/gen   cache 0/33   F8 prefetch True 32/32   errors 0
+38.3 fps   p95 41.0 ms   max 183.2 ms   RAM 151/176 MiB   GDI 21   export 0 ms
+125 suspect=0 DEBUG LAB  D   33 visits   410 ms/gen   cache 0/34   F8 prefetch True 32/32   errors 0
+38.3 fps   p95 41.0 ms   max 183.2 ms   RAM 139/176 MiB   GDI 21   export 0 ms
+126 suspect=0 DEBUG LAB  D   33 visits   410 ms/gen   cache 0/34   F8 prefetch True 32/32   errors 0
+38.3 fps   p95 41.0 ms   max 183.2 ms   RAM 139/176 MiB   GDI 21   export 0 ms
+127 suspect=0 DEBUG LAB  D   33 visits   410 ms/gen   cache 0/34   F8 prefetch True 32/32   errors 0
+38.3 fps   p95 41.0 ms   max 183.2 ms   RAM 139/176 MiB   GDI 21   export 0 ms
+128 suspect=0 DEBUG LAB  D   34 visits   410 ms/gen   cache 0/35   F8 prefetch True 33/33   errors 0
+38.2 fps   p95 41.3 ms   max 183.2 ms   RAM 139/176 MiB   GDI 21   export 0 ms
+129 suspect=0 DEBUG LAB  D   34 visits   406 ms/gen   cache 0/35   F8 prefetch True 33/33   errors 0
+38.1 fps   p95 41.4 ms   max 183.2 ms   RAM 135/176 MiB   GDI 21   export 0 ms
+130 suspect=0 DEBUG LAB  D   34 visits   406 ms/gen   cache 0/35   F8 prefetch True 33/33   errors 0
+38.1 fps   p95 41.4 ms   max 183.2 ms   RAM 135/176 MiB   GDI 21   export 0 ms
+131 suspect=0 DEBUG LAB  D   34 visits   406 ms/gen   cache 0/35   F8 prefetch True 34/34   errors 0
+38.0 fps   p95 41.6 ms   max 183.2 ms   RAM 140/176 MiB   GDI 21   export 0 ms
+132 suspect=0 DEBUG LAB  D   35 visits   406 ms/gen   cache 0/36   F8 prefetch True 34/34   errors 0
+37.9 fps   p95 42.1 ms   max 186.1 ms   RAM 134/176 MiB   GDI 21   export 0 ms
+133 suspect=0 DEBUG LAB  D   35 visits   401 ms/gen   cache 0/36   F8 prefetch True 34/34   errors 0
+37.9 fps   p95 42.1 ms   max 186.1 ms   RAM 132/176 MiB   GDI 21   export 0 ms
+134 suspect=0 DEBUG LAB  D   35 visits   401 ms/gen   cache 0/36   F8 prefetch True 34/34   errors 0
+37.9 fps   p95 42.0 ms   max 186.1 ms   RAM 132/176 MiB   GDI 21   export 0 ms
+135 suspect=0 DEBUG LAB  D   35 visits   401 ms/gen   cache 0/36   F8 prefetch True 35/35   errors 0
+37.8 fps   p95 42.3 ms   max 186.1 ms   RAM 139/176 MiB   GDI 21   export 0 ms
+136 suspect=0 DEBUG LAB  D   36 visits   401 ms/gen   cache 0/37   F8 prefetch True 35/35   errors 0
+37.7 fps   p95 42.8 ms   max 186.1 ms   RAM 140/176 MiB   GDI 21   export 0 ms
+137 suspect=0 DEBUG LAB  D   36 visits   397 ms/gen   cache 0/37   F8 prefetch True 35/35   errors 0
+37.6 fps   p95 43.1 ms   max 186.1 ms   RAM 131/176 MiB   GDI 21   export 0 ms
+138 suspect=0 DEBUG LAB  D   36 visits   397 ms/gen   cache 0/37   F8 prefetch True 35/35   errors 0
+37.5 fps   p95 43.2 ms   max 186.1 ms   RAM 131/176 MiB   GDI 21   export 0 ms
+139 suspect=0 DEBUG LAB  D   36 visits   397 ms/gen   cache 0/37   F8 prefetch True 36/36   errors 0
+37.5 fps   p95 43.3 ms   max 186.1 ms   RAM 136/176 MiB   GDI 21   export 0 ms
+140 suspect=0 DEBUG LAB  D   37 visits   394 ms/gen   cache 0/38   F8 prefetch True 36/36   errors 0
+37.4 fps   p95 43.3 ms   max 186.1 ms   RAM 131/176 MiB   GDI 21   export 0 ms
+141 suspect=0 DEBUG LAB  D   37 visits   394 ms/gen   cache 0/38   F8 prefetch True 36/36   errors 0
+37.5 fps   p95 43.3 ms   max 186.1 ms   RAM 131/176 MiB   GDI 21   export 0 ms
+142 suspect=0 DEBUG LAB  D   37 visits   394 ms/gen   cache 0/38   F8 prefetch True 36/36   errors 0
+37.5 fps   p95 43.2 ms   max 186.1 ms   RAM 131/176 MiB   GDI 21   export 0 ms
+143 suspect=0 DEBUG LAB  D   37 visits   394 ms/gen   cache 0/38   F8 prefetch True 37/37   errors 0
+37.5 fps   p95 43.2 ms   max 186.1 ms   RAM 138/176 MiB   GDI 21   export 0 ms
+144 suspect=0 DEBUG LAB  D   38 visits   390 ms/gen   cache 0/39   F8 prefetch True 37/37   errors 0
+37.5 fps   p95 43.2 ms   max 186.1 ms   RAM 136/176 MiB   GDI 21   export 0 ms
+145 suspect=0 DEBUG LAB  D   38 visits   390 ms/gen   cache 0/39   F8 prefetch True 37/37   errors 0
+37.5 fps   p95 43.1 ms   max 186.1 ms   RAM 136/176 MiB   GDI 21   export 0 ms
+146 suspect=0 DEBUG LAB  D   38 visits   390 ms/gen   cache 0/39   F8 prefetch True 37/37   errors 0
+37.5 fps   p95 43.1 ms   max 186.1 ms   RAM 136/176 MiB   GDI 21   export 0 ms
+147 suspect=0 DEBUG LAB  D   38 visits   390 ms/gen   cache 0/39   F8 prefetch True 38/38   errors 0
+37.5 fps   p95 43.1 ms   max 186.1 ms   RAM 145/176 MiB   GDI 21   export 0 ms
+148 suspect=0 DEBUG LAB  D   39 visits   391 ms/gen   cache 0/40   F8 prefetch True 38/38   errors 0
+37.4 fps   p95 43.2 ms   max 232.9 ms   RAM 142/176 MiB   GDI 21   export 0 ms
+149 suspect=0 DEBUG LAB  D   39 visits   391 ms/gen   cache 0/40   F8 prefetch True 38/38   errors 0
+37.5 fps   p95 43.1 ms   max 232.9 ms   RAM 142/176 MiB   GDI 21   export 0 ms
+150 suspect=0 DEBUG LAB  D   39 visits   391 ms/gen   cache 0/40   F8 prefetch True 38/38   errors 0
+37.4 fps   p95 43.2 ms   max 232.9 ms   RAM 142/176 MiB   GDI 21   export 0 ms
+151 suspect=0 DEBUG LAB  D   39 visits   391 ms/gen   cache 0/40   F8 prefetch True 39/39   errors 0
+37.4 fps   p95 43.3 ms   max 232.9 ms   RAM 150/176 MiB   GDI 21   export 0 ms
+152 suspect=0 DEBUG LAB  D   40 visits   390 ms/gen   cache 0/41   F8 prefetch True 39/39   errors 0
+37.3 fps   p95 43.4 ms   max 232.9 ms   RAM 141/176 MiB   GDI 21   export 0 ms
+153 suspect=0 DEBUG LAB  D   40 visits   390 ms/gen   cache 0/41   F8 prefetch True 39/39   errors 0
+37.4 fps   p95 43.3 ms   max 232.9 ms   RAM 141/176 MiB   GDI 21   export 0 ms
+154 suspect=0 DEBUG LAB  D   40 visits   390 ms/gen   cache 0/41   F8 prefetch True 39/39   errors 0
+37.3 fps   p95 43.3 ms   max 232.9 ms   RAM 141/176 MiB   GDI 21   export 0 ms
+155 suspect=0 DEBUG LAB  D   40 visits   390 ms/gen   cache 0/41   F8 prefetch True 40/40   errors 0
+37.3 fps   p95 43.4 ms   max 232.9 ms   RAM 147/176 MiB   GDI 21   export 0 ms
+156 suspect=0 DEBUG LAB  D   41 visits   386 ms/gen   cache 0/42   F8 prefetch True 40/40   errors 0
+37.3 fps   p95 43.4 ms   max 232.9 ms   RAM 140/176 MiB   GDI 21   export 0 ms
+157 suspect=0 DEBUG LAB  D   41 visits   386 ms/gen   cache 0/42   F8 prefetch True 40/40   errors 0
+37.3 fps   p95 43.3 ms   max 232.9 ms   RAM 140/176 MiB   GDI 21   export 0 ms
+158 suspect=0 DEBUG LAB  D   41 visits   386 ms/gen   cache 0/42   F8 prefetch True 40/40   errors 0
+37.3 fps   p95 43.3 ms   max 232.9 ms   RAM 140/176 MiB   GDI 21   export 0 ms
+159 suspect=0 DEBUG LAB  D   41 visits   386 ms/gen   cache 0/42   F8 prefetch True 41/41   errors 0
+37.2 fps   p95 43.4 ms   max 232.9 ms   RAM 147/176 MiB   GDI 21   export 0 ms
+160 suspect=0 DEBUG LAB  D   42 visits   385 ms/gen   cache 0/43   F8 prefetch True 41/41   errors 0
+37.2 fps   p95 43.4 ms   max 232.9 ms   RAM 145/176 MiB   GDI 21   export 0 ms
+161 suspect=0 DEBUG LAB  D   42 visits   385 ms/gen   cache 0/43   F8 prefetch True 41/41   errors 0
+37.2 fps   p95 43.4 ms   max 232.9 ms   RAM 145/176 MiB   GDI 21   export 0 ms
+162 suspect=0 DEBUG LAB  D   42 visits   385 ms/gen   cache 0/43   F8 prefetch True 41/41   errors 0
+37.2 fps   p95 43.4 ms   max 232.9 ms   RAM 145/176 MiB   GDI 21   export 0 ms
+163 suspect=0 DEBUG LAB  D   42 visits   385 ms/gen   cache 0/43   F8 prefetch True 42/42   errors 0
+37.2 fps   p95 43.4 ms   max 232.9 ms   RAM 155/176 MiB   GDI 21   export 0 ms
+164 suspect=0 DEBUG LAB  D   43 visits   385 ms/gen   cache 0/44   F8 prefetch True 42/42   errors 0
+37.2 fps   p95 43.4 ms   max 232.9 ms   RAM 146/176 MiB   GDI 21   export 0 ms
+165 suspect=0 DEBUG LAB  D   43 visits   385 ms/gen   cache 0/44   F8 prefetch True 42/42   errors 0
+37.1 fps   p95 43.6 ms   max 232.9 ms   RAM 146/176 MiB   GDI 21   export 0 ms
+166 suspect=0 DEBUG LAB  D   43 visits   385 ms/gen   cache 0/44   F8 prefetch True 42/42   errors 0
+37.1 fps   p95 43.8 ms   max 232.9 ms   RAM 146/176 MiB   GDI 21   export 0 ms
+167 suspect=0 DEBUG LAB  D   44 visits   385 ms/gen   cache 0/45   F8 prefetch True 43/43   errors 0
+37.1 fps   p95 43.8 ms   max 232.9 ms   RAM 144/176 MiB   GDI 21   export 0 ms
+168 suspect=0 DEBUG LAB  D   44 visits   383 ms/gen   cache 0/45   F8 prefetch True 43/43   errors 0
+37.1 fps   p95 43.7 ms   max 232.9 ms   RAM 143/176 MiB   GDI 21   export 0 ms
+169 suspect=0 DEBUG LAB  D   44 visits   383 ms/gen   cache 0/45   F8 prefetch True 43/43   errors 0
+37.0 fps   p95 43.8 ms   max 232.9 ms   RAM 143/176 MiB   GDI 21   export 0 ms
+170 suspect=0 DEBUG LAB  D   44 visits   383 ms/gen   cache 0/45   F8 prefetch True 44/44   errors 0
+37.1 fps   p95 43.7 ms   max 232.9 ms   RAM 150/176 MiB   GDI 21   export 0 ms
+171 suspect=0 DEBUG LAB  D   45 visits   383 ms/gen   cache 0/46   F8 prefetch True 44/44   errors 0
+37.0 fps   p95 43.7 ms   max 232.9 ms   RAM 151/176 MiB   GDI 21   export 0 ms
+172 suspect=0 DEBUG LAB  D   45 visits   380 ms/gen   cache 0/46   F8 prefetch True 44/44   errors 0
+37.1 fps   p95 43.7 ms   max 232.9 ms   RAM 142/176 MiB   GDI 21   export 0 ms
+173 suspect=0 DEBUG LAB  D   45 visits   380 ms/gen   cache 0/46   F8 prefetch True 44/44   errors 0
+37.1 fps   p95 43.6 ms   max 232.9 ms   RAM 142/176 MiB   GDI 21   export 0 ms
+174 suspect=0 DEBUG LAB  D   45 visits   380 ms/gen   cache 0/46   F8 prefetch True 45/45   errors 0
+37.1 fps   p95 43.6 ms   max 232.9 ms   RAM 149/176 MiB   GDI 21   export 0 ms
+175 suspect=0 DEBUG LAB  D   46 visits   376 ms/gen   cache 0/47   F8 prefetch True 45/45   errors 0
+37.1 fps   p95 43.6 ms   max 232.9 ms   RAM 140/176 MiB   GDI 21   export 0 ms
+176 suspect=0 DEBUG LAB  D   46 visits   376 ms/gen   cache 0/47   F8 prefetch True 45/45   errors 0
+37.1 fps   p95 43.6 ms   max 232.9 ms   RAM 140/176 MiB   GDI 21   export 0 ms
+177 suspect=0 DEBUG LAB  D   46 visits   376 ms/gen   cache 0/47   F8 prefetch True 45/45   errors 0
+37.1 fps   p95 43.6 ms   max 232.9 ms   RAM 140/176 MiB   GDI 21   export 0 ms
+178 suspect=0 DEBUG LAB  D   46 visits   376 ms/gen   cache 0/47   F8 prefetch True 46/46   errors 0
+37.0 fps   p95 43.9 ms   max 232.9 ms   RAM 145/176 MiB   GDI 21   export 0 ms
+179 suspect=0 DEBUG LAB  D   47 visits   374 ms/gen   cache 0/48   F8 prefetch True 46/46   errors 0
+36.9 fps   p95 44.5 ms   max 232.9 ms   RAM 133/176 MiB   GDI 21   export 0 ms
+180 suspect=0 DEBUG LAB  D   47 visits   374 ms/gen   cache 0/48   F8 prefetch True 46/46   errors 0
+36.9 fps   p95 44.5 ms   max 232.9 ms   RAM 133/176 MiB   GDI 21   export 0 ms
+181 suspect=0 DEBUG LAB  D   47 visits   374 ms/gen   cache 0/48   F8 prefetch True 46/46   errors 0
+36.9 fps   p95 44.4 ms   max 232.9 ms   RAM 133/176 MiB   GDI 21   export 0 ms
+182 suspect=0 DEBUG LAB  D   47 visits   374 ms/gen   cache 0/48   F8 prefetch True 47/47   errors 0
+36.9 fps   p95 44.5 ms   max 232.9 ms   RAM 138/176 MiB   GDI 21   export 0 ms
+183 suspect=0 DEBUG LAB  D   48 visits   372 ms/gen   cache 0/49   F8 prefetch True 47/47   errors 0
+36.8 fps   p95 44.7 ms   max 232.9 ms   RAM 131/176 MiB   GDI 21   export 0 ms
+184 suspect=0 DEBUG LAB  D   48 visits   372 ms/gen   cache 0/49   F8 prefetch True 47/47   errors 0
+36.8 fps   p95 44.6 ms   max 232.9 ms   RAM 131/176 MiB   GDI 21   export 0 ms
+185 suspect=0 DEBUG LAB  D   48 visits   372 ms/gen   cache 0/49   F8 prefetch True 47/47   errors 0
+36.8 fps   p95 44.5 ms   max 232.9 ms   RAM 131/176 MiB   GDI 21   export 0 ms
+186 suspect=0 DEBUG LAB  D   48 visits   372 ms/gen   cache 0/49   F8 prefetch True 48/48   errors 0
+36.8 fps   p95 44.5 ms   max 232.9 ms   RAM 138/176 MiB   GDI 21   export 0 ms
+187 suspect=0 DEBUG LAB  D   49 visits   371 ms/gen   cache 0/50   F8 prefetch True 48/48   errors 0
+36.7 fps   p95 44.7 ms   max 232.9 ms   RAM 134/176 MiB   GDI 21   export 0 ms
+188 suspect=0 DEBUG LAB  D   49 visits   371 ms/gen   cache 0/50   F8 prefetch True 48/48   errors 0
+36.7 fps   p95 44.8 ms   max 232.9 ms   RAM 134/176 MiB   GDI 21   export 0 ms
+189 suspect=0 DEBUG LAB  D   49 visits   371 ms/gen   cache 0/50   F8 prefetch True 48/48   errors 0
+36.6 fps   p95 45.1 ms   max 232.9 ms   RAM 134/176 MiB   GDI 21   export 0 ms
+190 suspect=0 DEBUG LAB  D   49 visits   371 ms/gen   cache 0/50   F8 prefetch True 49/49   errors 0
+36.5 fps   p95 45.5 ms   max 232.9 ms   RAM 142/176 MiB   GDI 21   export 0 ms
+191 suspect=0 DEBUG LAB  D   50 visits   369 ms/gen   cache 0/51   F8 prefetch True 49/49   errors 0
+36.5 fps   p95 45.5 ms   max 232.9 ms   RAM 135/176 MiB   GDI 21   export 0 ms
+192 suspect=0 DEBUG LAB  D   50 visits   369 ms/gen   cache 0/51   F8 prefetch True 49/49   errors 0
+36.5 fps   p95 45.3 ms   max 232.9 ms   RAM 135/176 MiB   GDI 21   export 0 ms
+193 suspect=0 DEBUG LAB  D   50 visits   369 ms/gen   cache 0/51   F8 prefetch True 49/49   errors 0
+36.5 fps   p95 45.3 ms   max 232.9 ms   RAM 134/176 MiB   GDI 21   export 0 ms
+194 suspect=0 DEBUG LAB  D   50 visits   369 ms/gen   cache 0/51   F8 prefetch True 50/50   errors 0
+36.6 fps   p95 45.3 ms   max 232.9 ms   RAM 141/176 MiB   GDI 21   export 0 ms
+195 suspect=0 DEBUG LAB  D   51 visits   365 ms/gen   cache 0/52   F8 prefetch True 50/50   errors 0
+36.6 fps   p95 45.3 ms   max 232.9 ms   RAM 135/176 MiB   GDI 21   export 0 ms
+196 suspect=0 DEBUG LAB  D   51 visits   365 ms/gen   cache 0/52   F8 prefetch True 50/50   errors 0
+36.6 fps   p95 45.3 ms   max 232.9 ms   RAM 135/176 MiB   GDI 21   export 0 ms
+197 suspect=0 DEBUG LAB  D   51 visits   365 ms/gen   cache 0/52   F8 prefetch True 50/50   errors 0
+36.6 fps   p95 45.2 ms   max 232.9 ms   RAM 135/176 MiB   GDI 21   export 0 ms
+198 suspect=0 DEBUG LAB  D   51 visits   365 ms/gen   cache 0/52   F8 prefetch True 51/51   errors 0
+36.7 fps   p95 45.1 ms   max 232.9 ms   RAM 141/176 MiB   GDI 21   export 0 ms
+199 suspect=0 DEBUG LAB  D   52 visits   365 ms/gen   cache 0/53   F8 prefetch True 51/51   errors 0
+36.6 fps   p95 45.3 ms   max 232.9 ms   RAM 148/176 MiB   GDI 21   export 0 ms
+200 suspect=0 DEBUG LAB  D   52 visits   376 ms/gen   cache 0/53   F8 prefetch True 51/51   errors 0
+36.6 fps   p95 45.3 ms   max 232.9 ms   RAM 141/176 MiB   GDI 21   export 0 ms
+201 suspect=0 DEBUG LAB  D   52 visits   376 ms/gen   cache 0/53   F8 prefetch True 51/51   errors 0
+36.7 fps   p95 45.2 ms   max 232.9 ms   RAM 141/176 MiB   GDI 21   export 0 ms
+202 suspect=0 DEBUG LAB  D   52 visits   376 ms/gen   cache 0/53   F8 prefetch True 52/52   errors 0
+36.7 fps   p95 45.1 ms   max 232.9 ms   RAM 152/176 MiB   GDI 21   export 0 ms
+203 suspect=0 DEBUG LAB  D   53 visits   383 ms/gen   cache 0/54   F8 prefetch True 52/52   errors 0
+36.7 fps   p95 45.1 ms   max 232.9 ms   RAM 151/176 MiB   GDI 21   export 0 ms
+204 suspect=0 DEBUG LAB  D   53 visits   383 ms/gen   cache 0/54   F8 prefetch True 52/52   errors 0
+36.8 fps   p95 45.1 ms   max 232.9 ms   RAM 151/176 MiB   GDI 21   export 0 ms
+205 suspect=0 DEBUG LAB  D   53 visits   383 ms/gen   cache 0/54   F8 prefetch True 52/52   errors 0
+36.8 fps   p95 44.9 ms   max 232.9 ms   RAM 151/176 MiB   GDI 21   export 0 ms
+206 suspect=0 DEBUG LAB  D   53 visits   383 ms/gen   cache 0/54   F8 prefetch True 53/53   errors 0
+36.8 fps   p95 44.8 ms   max 232.9 ms   RAM 162/176 MiB   GDI 21   export 0 ms
+207 suspect=0 DEBUG LAB  D   54 visits   380 ms/gen   cache 0/55   F8 prefetch True 53/53   errors 0
+36.9 fps   p95 44.8 ms   max 232.9 ms   RAM 149/176 MiB   GDI 21   export 0 ms
+208 suspect=0 DEBUG LAB  D   54 visits   380 ms/gen   cache 0/55   F8 prefetch True 53/53   errors 0
+37.0 fps   p95 44.8 ms   max 232.9 ms   RAM 149/176 MiB   GDI 21   export 0 ms
+209 suspect=0 DEBUG LAB  D   54 visits   380 ms/gen   cache 0/55   F8 prefetch True 53/53   errors 0
+37.0 fps   p95 44.8 ms   max 232.9 ms   RAM 149/176 MiB   GDI 21   export 0 ms
+210 suspect=0 DEBUG LAB  D   55 visits   380 ms/gen   cache 0/55   F8 prefetch True 54/54   errors 0
+37.0 fps   p95 44.8 ms   max 232.9 ms   RAM 142/176 MiB   GDI 21   export 0 ms
+211 suspect=0 DEBUG LAB  D   55 visits   377 ms/gen   cache 0/56   F8 prefetch True 54/54   errors 0
+37.0 fps   p95 44.7 ms   max 232.9 ms   RAM 145/176 MiB   GDI 21   export 0 ms
+212 suspect=0 DEBUG LAB  D   55 visits   377 ms/gen   cache 0/56   F8 prefetch True 54/54   errors 0
+37.0 fps   p95 44.6 ms   max 232.9 ms   RAM 145/176 MiB   GDI 21   export 0 ms
+213 suspect=0 DEBUG LAB  D   55 visits   377 ms/gen   cache 0/56   F8 prefetch True 54/54   errors 0
+37.1 fps   p95 44.5 ms   max 232.9 ms   RAM 145/176 MiB   GDI 21   export 0 ms
+214 suspect=0 DEBUG LAB  D   56 visits   377 ms/gen   cache 0/57   F8 prefetch True 55/55   errors 0
+37.1 fps   p95 44.5 ms   max 232.9 ms   RAM 146/176 MiB   GDI 21   export 0 ms
+215 suspect=0 DEBUG LAB  D   56 visits   374 ms/gen   cache 0/57   F8 prefetch True 55/55   errors 0
+37.1 fps   p95 44.5 ms   max 232.9 ms   RAM 148/176 MiB   GDI 21   export 0 ms
+216 suspect=0 DEBUG LAB  D   56 visits   374 ms/gen   cache 0/57   F8 prefetch True 55/55   errors 0
+37.1 fps   p95 44.5 ms   max 232.9 ms   RAM 148/176 MiB   GDI 21   export 0 ms
+217 suspect=0 DEBUG LAB  D   56 visits   374 ms/gen   cache 0/57   F8 prefetch True 56/56   errors 0
+37.2 fps   p95 44.5 ms   max 232.9 ms   RAM 155/176 MiB   GDI 21   export 0 ms
+218 suspect=0 DEBUG LAB  D   57 visits   372 ms/gen   cache 0/58   F8 prefetch True 56/56   errors 0
+37.2 fps   p95 44.5 ms   max 232.9 ms   RAM 142/176 MiB   GDI 21   export 0 ms
+219 suspect=0 DEBUG LAB  D   57 visits   372 ms/gen   cache 0/58   F8 prefetch True 56/56   errors 0
+37.2 fps   p95 44.4 ms   max 232.9 ms   RAM 142/176 MiB   GDI 21   export 0 ms
+220 suspect=0 DEBUG LAB  D   57 visits   372 ms/gen   cache 0/58   F8 prefetch True 56/56   errors 0
+37.3 fps   p95 44.3 ms   max 232.9 ms   RAM 142/176 MiB   GDI 21   export 0 ms
+221 suspect=0 DEBUG LAB  D   57 visits   372 ms/gen   cache 0/58   F8 prefetch True 57/57   errors 0
+37.3 fps   p95 44.3 ms   max 232.9 ms   RAM 149/176 MiB   GDI 21   export 0 ms
+222 suspect=0 DEBUG LAB  D   58 visits   368 ms/gen   cache 0/59   F8 prefetch True 57/57   errors 0
+37.3 fps   p95 44.2 ms   max 232.9 ms   RAM 136/176 MiB   GDI 21   export 0 ms
+223 suspect=3 DEBUG LAB  D   58 visits   368 ms/gen   cache 0/59   F8 prefetch True 57/57   errors 0
+37.4 fps   p95 44.1 ms   max 232.9 ms   RAM 136/176 MiB   GDI 21   export 0 ms
+224 suspect=7 DEBUG LAB  D   58 visits   368 ms/gen   cache 0/59   F8 prefetch True 57/57   errors 0
+37.4 fps   p95 44.0 ms   max 232.9 ms   RAM 136/176 MiB   GDI 21   export 0 ms
+225 suspect=7 DEBUG LAB  D   58 visits   368 ms/gen   cache 0/59   F8 prefetch True 58/58   errors 0
+37.4 fps   p95 44.0 ms   max 232.9 ms   RAM 142/176 MiB   GDI 21   export 0 ms
+226 suspect=7 DEBUG LAB  D   59 visits   365 ms/gen   cache 0/60   F8 prefetch True 58/58   errors 0
+37.4 fps   p95 43.9 ms   max 232.9 ms   RAM 136/176 MiB   GDI 21   export 0 ms
+227 suspect=7 DEBUG LAB  D   59 visits   365 ms/gen   cache 0/60   F8 prefetch True 58/58   errors 0
+37.5 fps   p95 43.9 ms   max 232.9 ms   RAM 136/176 MiB   GDI 21   export 0 ms
+228 suspect=7 DEBUG LAB  D   59 visits   365 ms/gen   cache 0/60   F8 prefetch True 58/58   errors 0
+37.5 fps   p95 43.9 ms   max 232.9 ms   RAM 136/176 MiB   GDI 21   export 0 ms
+229 suspect=7 DEBUG LAB  D   59 visits   365 ms/gen   cache 0/60   F8 prefetch True 59/59   errors 0
+37.5 fps   p95 43.8 ms   max 232.9 ms   RAM 143/176 MiB   GDI 21   export 0 ms
+230 suspect=7 DEBUG LAB  D   60 visits   362 ms/gen   cache 0/61   F8 prefetch True 59/59   errors 0
+37.5 fps   p95 43.8 ms   max 232.9 ms   RAM 132/176 MiB   GDI 21   export 0 ms
+231 suspect=7 DEBUG LAB  D   60 visits   362 ms/gen   cache 0/61   F8 prefetch True 59/59   errors 0
+37.6 fps   p95 43.7 ms   max 232.9 ms   RAM 132/176 MiB   GDI 21   export 0 ms
+232 suspect=7 DEBUG LAB  D   60 visits   362 ms/gen   cache 0/61   F8 prefetch True 59/59   errors 0
+37.6 fps   p95 43.8 ms   max 232.9 ms   RAM 132/176 MiB   GDI 21   export 0 ms
+233 suspect=7 DEBUG LAB  D   60 visits   362 ms/gen   cache 0/61   F8 prefetch True 60/60   errors 0
+37.6 fps   p95 43.7 ms   max 232.9 ms   RAM 137/176 MiB   GDI 21   export 0 ms
+234 suspect=7 DEBUG LAB  D   61 visits   361 ms/gen   cache 0/62   F8 prefetch True 60/60   errors 0
+37.6 fps   p95 43.7 ms   max 232.9 ms   RAM 131/176 MiB   GDI 21   export 0 ms
+235 suspect=7 DEBUG LAB  D   61 visits   361 ms/gen   cache 0/62   F8 prefetch True 60/60   errors 0
+37.6 fps   p95 43.6 ms   max 232.9 ms   RAM 131/176 MiB   GDI 21   export 0 ms
+236 suspect=7 DEBUG LAB  D   61 visits   361 ms/gen   cache 0/62   F8 prefetch True 60/60   errors 0
+37.6 fps   p95 43.6 ms   max 232.9 ms   RAM 131/176 MiB   GDI 21   export 0 ms
+237 suspect=7 DEBUG LAB  D   61 visits   361 ms/gen   cache 0/62   F8 prefetch True 61/61   errors 0
+37.6 fps   p95 43.6 ms   max 232.9 ms   RAM 138/176 MiB   GDI 21   export 0 ms
+238 suspect=7 DEBUG LAB  D   62 visits   366 ms/gen   cache 0/63   F8 prefetch True 61/61   errors 0
+37.6 fps   p95 43.5 ms   max 232.9 ms   RAM 139/176 MiB   GDI 21   export 0 ms
+239 suspect=7 DEBUG LAB  D   62 visits   366 ms/gen   cache 0/63   F8 prefetch True 61/61   errors 0
+37.7 fps   p95 43.5 ms   max 232.9 ms   RAM 139/176 MiB   GDI 21   export 0 ms
+240 suspect=7 DEBUG LAB  D   62 visits   366 ms/gen   cache 0/63   F8 prefetch True 61/61   errors 0
+37.7 fps   p95 43.4 ms   max 232.9 ms   RAM 139/176 MiB   GDI 21   export 0 ms
+241 suspect=7 DEBUG LAB  D   63 visits   366 ms/gen   cache 0/64   F8 prefetch True 62/62   errors 0
+37.7 fps   p95 43.4 ms   max 232.9 ms   RAM 143/176 MiB   GDI 21   export 0 ms
+242 suspect=7 DEBUG LAB  D   63 visits   365 ms/gen   cache 0/64   F8 prefetch True 62/62   errors 0
+37.7 fps   p95 43.4 ms   max 232.9 ms   RAM 145/176 MiB   GDI 21   export 0 ms
+243 suspect=7 DEBUG LAB  D   63 visits   365 ms/gen   cache 0/64   F8 prefetch True 62/62   errors 0
+37.7 fps   p95 43.4 ms   max 232.9 ms   RAM 145/176 MiB   GDI 21   export 0 ms
+244 suspect=7 DEBUG LAB  D   63 visits   365 ms/gen   cache 0/64   F8 prefetch True 62/62   errors 0
+37.7 fps   p95 43.4 ms   max 232.9 ms   RAM 145/176 MiB   GDI 21   export 0 ms
+245 suspect=7 DEBUG LAB  D   64 visits   365 ms/gen   cache 0/65   F8 prefetch True 63/63   errors 0
+37.7 fps   p95 43.4 ms   max 232.9 ms   RAM 142/176 MiB   GDI 21   export 0 ms
+246 suspect=7 DEBUG LAB  D   64 visits   364 ms/gen   cache 0/65   F8 prefetch True 63/63   errors 0
+37.7 fps   p95 43.4 ms   max 232.9 ms   RAM 145/176 MiB   GDI 21   export 0 ms
+247 suspect=7 DEBUG LAB  D   64 visits   364 ms/gen   cache 0/65   F8 prefetch True 63/63   errors 0
+37.7 fps   p95 43.4 ms   max 232.9 ms   RAM 145/176 MiB   GDI 21   export 0 ms
+248 suspect=7 DEBUG LAB  D   64 visits   364 ms/gen   cache 0/65   F8 prefetch True 64/64   errors 0
+37.8 fps   p95 43.3 ms   max 232.9 ms   RAM 153/176 MiB   GDI 21   export 0 ms
+249 suspect=7 DEBUG LAB  D   65 visits   362 ms/gen   cache 0/66   F8 prefetch True 64/64   errors 0
+37.8 fps   p95 43.3 ms   max 232.9 ms   RAM 148/176 MiB   GDI 21   export 0 ms
+250 suspect=7 DEBUG LAB  D   65 visits   362 ms/gen   cache 0/66   F8 prefetch True 64/64   errors 0
+37.8 fps   p95 43.3 ms   max 232.9 ms   RAM 148/176 MiB   GDI 21   export 0 ms
+251 suspect=7 DEBUG LAB  D   65 visits   362 ms/gen   cache 0/66   F8 prefetch True 64/64   errors 0
+37.8 fps   p95 43.2 ms   max 232.9 ms   RAM 148/176 MiB   GDI 21   export 0 ms
+252 suspect=7 DEBUG LAB  D   65 visits   362 ms/gen   cache 0/66   F8 prefetch True 65/65   errors 0
+37.9 fps   p95 43.2 ms   max 232.9 ms   RAM 155/176 MiB   GDI 21   export 0 ms
+253 suspect=7 DEBUG LAB  D   66 visits   362 ms/gen   cache 0/67   F8 prefetch True 65/65   errors 0
+37.8 fps   p95 43.3 ms   max 232.9 ms   RAM 160/176 MiB   GDI 21   export 0 ms
+254 suspect=7 DEBUG LAB  D   66 visits   367 ms/gen   cache 0/67   F8 prefetch True 65/65   errors 0
+37.8 fps   p95 43.3 ms   max 232.9 ms   RAM 150/176 MiB   GDI 21   export 0 ms
+255 suspect=7 DEBUG LAB  D   66 visits   367 ms/gen   cache 0/67   F8 prefetch True 65/65   errors 0
+37.8 fps   p95 43.4 ms   max 232.9 ms   RAM 150/176 MiB   GDI 21   export 0 ms
+256 suspect=7 DEBUG LAB  D   66 visits   367 ms/gen   cache 0/67   F8 prefetch True 66/66   errors 0
+37.8 fps   p95 43.3 ms   max 232.9 ms   RAM 161/176 MiB   GDI 21   export 0 ms
+257 suspect=7 DEBUG LAB  D   67 visits   364 ms/gen   cache 0/68   F8 prefetch True 66/66   errors 0
+37.9 fps   p95 43.3 ms   max 232.9 ms   RAM 148/176 MiB   GDI 21   export 0 ms
+258 suspect=7 DEBUG LAB  D   67 visits   364 ms/gen   cache 0/68   F8 prefetch True 66/66   errors 0
+38.0 fps   p95 43.2 ms   max 232.9 ms   RAM 148/176 MiB   GDI 21   export 0 ms
+259 suspect=7 DEBUG LAB  D   67 visits   364 ms/gen   cache 0/68   F8 prefetch True 66/66   errors 0
+38.0 fps   p95 43.2 ms   max 232.9 ms   RAM 148/176 MiB   GDI 21   export 0 ms
+260 suspect=7 DEBUG LAB  D   67 visits   364 ms/gen   cache 0/68   F8 prefetch True 67/67   errors 0
+38.0 fps   p95 43.3 ms   max 232.9 ms   RAM 154/176 MiB   GDI 21   export 0 ms
+261 suspect=7 DEBUG LAB  D   68 visits   362 ms/gen   cache 0/69   F8 prefetch True 67/67   errors 0
+37.9 fps   p95 43.3 ms   max 232.9 ms   RAM 143/176 MiB   GDI 21   export 0 ms
+262 suspect=7 DEBUG LAB  D   68 visits   362 ms/gen   cache 0/69   F8 prefetch True 67/67   errors 0
+38.0 fps   p95 43.3 ms   max 232.9 ms   RAM 143/176 MiB   GDI 21   export 0 ms
+263 suspect=7 DEBUG LAB  D   68 visits   362 ms/gen   cache 0/69   F8 prefetch True 67/67   errors 0
+37.9 fps   p95 43.3 ms   max 232.9 ms   RAM 143/176 MiB   GDI 21   export 0 ms
+264 suspect=7 DEBUG LAB  D   68 visits   362 ms/gen   cache 0/69   F8 prefetch True 68/68   errors 0
+37.9 fps   p95 43.4 ms   max 232.9 ms   RAM 149/176 MiB   GDI 21   export 0 ms
+265 suspect=7 DEBUG LAB  D   69 visits   361 ms/gen   cache 0/70   F8 prefetch True 68/68   errors 0
+37.9 fps   p95 43.4 ms   max 232.9 ms   RAM 146/176 MiB   GDI 21   export 0 ms
+266 suspect=7 DEBUG LAB  D   69 visits   361 ms/gen   cache 0/70   F8 prefetch True 68/68   errors 0
+37.9 fps   p95 43.3 ms   max 232.9 ms   RAM 146/176 MiB   GDI 21   export 0 ms
+267 suspect=7 DEBUG LAB  D   69 visits   361 ms/gen   cache 0/70   F8 prefetch True 68/68   errors 0
+37.9 fps   p95 43.3 ms   max 232.9 ms   RAM 146/176 MiB   GDI 21   export 0 ms
+268 suspect=7 DEBUG LAB  D   69 visits   361 ms/gen   cache 0/70   F8 prefetch True 69/69   errors 0
+37.9 fps   p95 43.2 ms   max 232.9 ms   RAM 157/176 MiB   GDI 21   export 0 ms
+269 suspect=7 DEBUG LAB  D   70 visits   361 ms/gen   cache 0/71   F8 prefetch True 69/69   errors 0
+37.9 fps   p95 43.3 ms   max 232.9 ms   RAM 150/176 MiB   GDI 21   export 0 ms
+270 suspect=7 DEBUG LAB  D   70 visits   361 ms/gen   cache 0/71   F8 prefetch True 69/69   errors 0
+38.0 fps   p95 43.2 ms   max 232.9 ms   RAM 150/176 MiB   GDI 21   export 0 ms
+271 suspect=7 DEBUG LAB  D   70 visits   361 ms/gen   cache 0/71   F8 prefetch True 69/69   errors 0
+38.0 fps   p95 43.2 ms   max 232.9 ms   RAM 150/176 MiB   GDI 21   export 0 ms
+272 suspect=7 DEBUG LAB  D   71 visits   361 ms/gen   cache 0/72   F8 prefetch True 70/70   errors 0
+38.0 fps   p95 43.1 ms   max 232.9 ms   RAM 147/176 MiB   GDI 21   export 0 ms
+273 suspect=7 DEBUG LAB  D   71 visits   358 ms/gen   cache 0/72   F8 prefetch True 70/70   errors 0
+38.1 fps   p95 43.1 ms   max 232.9 ms   RAM 140/176 MiB   GDI 21   export 0 ms
+274 suspect=7 DEBUG LAB  D   71 visits   358 ms/gen   cache 0/72   F8 prefetch True 70/70   errors 0
+38.1 fps   p95 43.1 ms   max 232.9 ms   RAM 140/176 MiB   GDI 21   export 0 ms
+275 suspect=7 DEBUG LAB  D   71 visits   358 ms/gen   cache 0/72   F8 prefetch True 71/71   errors 0
+38.2 fps   p95 43.0 ms   max 232.9 ms   RAM 146/176 MiB   GDI 21   export 0 ms
+276 suspect=7 DEBUG LAB  D   72 visits   355 ms/gen   cache 0/73   F8 prefetch True 71/71   errors 0
+38.2 fps   p95 43.0 ms   max 232.9 ms   RAM 140/176 MiB   GDI 21   export 0 ms
+277 suspect=7 DEBUG LAB  D   72 visits   355 ms/gen   cache 0/73   F8 prefetch True 71/71   errors 0
+38.2 fps   p95 42.9 ms   max 232.9 ms   RAM 140/176 MiB   GDI 21   export 0 ms
+278 suspect=7 DEBUG LAB  D   72 visits   355 ms/gen   cache 0/73   F8 prefetch True 71/71   errors 0
+38.3 fps   p95 42.9 ms   max 232.9 ms   RAM 140/176 MiB   GDI 21   export 0 ms
+279 suspect=7 DEBUG LAB  D   72 visits   355 ms/gen   cache 0/73   F8 prefetch True 72/72   errors 0
+38.3 fps   p95 42.8 ms   max 232.9 ms   RAM 147/176 MiB   GDI 21   export 0 ms
+280 suspect=7 DEBUG LAB  D   73 visits   354 ms/gen   cache 0/74   F8 prefetch True 72/72   errors 0
+38.2 fps   p95 43.0 ms   max 232.9 ms   RAM 142/176 MiB   GDI 21   export 0 ms
+281 suspect=7 DEBUG LAB  D   73 visits   354 ms/gen   cache 0/74   F8 prefetch True 72/72   errors 0
+38.2 fps   p95 43.0 ms   max 232.9 ms   RAM 142/176 MiB   GDI 21   export 0 ms
+282 suspect=7 DEBUG LAB  D   73 visits   354 ms/gen   cache 0/74   F8 prefetch True 72/72   errors 0
+38.2 fps   p95 42.9 ms   max 232.9 ms   RAM 142/176 MiB   GDI 21   export 0 ms
+283 suspect=7 DEBUG LAB  D   73 visits   354 ms/gen   cache 0/74   F8 prefetch True 73/73   errors 0
+38.3 fps   p95 42.9 ms   max 232.9 ms   RAM 150/176 MiB   GDI 21   export 0 ms
+284 suspect=7 DEBUG LAB  D   74 visits   354 ms/gen   cache 0/75   F8 prefetch True 73/73   errors 0
+38.2 fps   p95 42.9 ms   max 232.9 ms   RAM 156/176 MiB   GDI 21   export 0 ms
+285 suspect=7 DEBUG LAB  D   74 visits   359 ms/gen   cache 0/75   F8 prefetch True 73/73   errors 0
+38.3 fps   p95 42.9 ms   max 232.9 ms   RAM 144/176 MiB   GDI 21   export 0 ms
+286 suspect=7 DEBUG LAB  D   74 visits   359 ms/gen   cache 0/75   F8 prefetch True 73/73   errors 0
+38.2 fps   p95 42.9 ms   max 232.9 ms   RAM 144/176 MiB   GDI 21   export 0 ms
+287 suspect=7 DEBUG LAB  D   74 visits   359 ms/gen   cache 0/75   F8 prefetch True 74/74   errors 0
+38.3 fps   p95 42.9 ms   max 232.9 ms   RAM 155/176 MiB   GDI 21   export 0 ms
+288 suspect=7 DEBUG LAB  D   75 visits   359 ms/gen   cache 0/76   F8 prefetch True 74/74   errors 0
+38.3 fps   p95 42.8 ms   max 232.9 ms   RAM 151/176 MiB   GDI 21   export 0 ms
+289 suspect=7 DEBUG LAB  D   75 visits   359 ms/gen   cache 0/76   F8 prefetch True 74/74   errors 0
+38.3 fps   p95 42.8 ms   max 232.9 ms   RAM 151/176 MiB   GDI 21   export 0 ms
+290 suspect=7 DEBUG LAB  D   75 visits   359 ms/gen   cache 0/76   F8 prefetch True 74/74   errors 0
+38.3 fps   p95 42.8 ms   max 232.9 ms   RAM 151/176 MiB   GDI 21   export 0 ms
+291 suspect=7 DEBUG LAB  D   75 visits   359 ms/gen   cache 0/76   F8 prefetch True 75/75   errors 0
+38.3 fps   p95 42.8 ms   max 232.9 ms   RAM 161/176 MiB   GDI 21   export 0 ms
+292 suspect=7 DEBUG LAB  D   76 visits   358 ms/gen   cache 0/77   F8 prefetch True 75/75   errors 0
+38.3 fps   p95 42.8 ms   max 232.9 ms   RAM 151/176 MiB   GDI 21   export 0 ms
+293 suspect=7 DEBUG LAB  D   76 visits   358 ms/gen   cache 0/77   F8 prefetch True 75/75   errors 0
+38.4 fps   p95 42.8 ms   max 232.9 ms   RAM 151/176 MiB   GDI 21   export 0 ms
+294 suspect=7 DEBUG LAB  D   76 visits   358 ms/gen   cache 0/77   F8 prefetch True 75/75   errors 0
+38.3 fps   p95 42.7 ms   max 232.9 ms   RAM 151/176 MiB   GDI 21   export 0 ms
+295 suspect=7 DEBUG LAB  D   76 visits   358 ms/gen   cache 0/77   F8 prefetch True 76/76   errors 0
+38.4 fps   p95 42.7 ms   max 232.9 ms   RAM 158/176 MiB   GDI 21   export 0 ms
+296 suspect=7 DEBUG LAB  D   77 visits   356 ms/gen   cache 0/78   F8 prefetch True 76/76   errors 0
+38.4 fps   p95 42.7 ms   max 232.9 ms   RAM 148/176 MiB   GDI 21   export 0 ms
+297 suspect=7 DEBUG LAB  D   77 visits   356 ms/gen   cache 0/78   F8 prefetch True 76/76   errors 0
+38.4 fps   p95 42.6 ms   max 232.9 ms   RAM 148/176 MiB   GDI 21   export 0 ms
+298 suspect=7 DEBUG LAB  D   77 visits   356 ms/gen   cache 0/78   F8 prefetch True 76/76   errors 0
+38.4 fps   p95 42.6 ms   max 232.9 ms   RAM 148/176 MiB   GDI 21   export 0 ms
+299 suspect=7 DEBUG LAB  D   77 visits   356 ms/gen   cache 0/78   F8 prefetch True 77/77   errors 0
+38.4 fps   p95 42.6 ms   max 232.9 ms   RAM 155/176 MiB   GDI 21   export 0 ms
+300 suspect=7 DEBUG LAB  D   78 visits   360 ms/gen   cache 0/79   F8 prefetch True 77/77   errors 0
+38.4 fps   p95 42.7 ms   max 232.9 ms   RAM 151/176 MiB   GDI 21   export 0 ms
+301 suspect=7 DEBUG LAB  D   78 visits   360 ms/gen   cache 0/79   F8 prefetch True 77/77   errors 0
+38.4 fps   p95 42.7 ms   max 232.9 ms   RAM 151/176 MiB   GDI 21   export 0 ms
+302 suspect=7 DEBUG LAB  D   78 visits   360 ms/gen   cache 0/79   F8 prefetch True 77/77   errors 0
+38.4 fps   p95 42.6 ms   max 232.9 ms   RAM 151/176 MiB   GDI 21   export 0 ms
+303 suspect=7 DEBUG LAB  D   79 visits   360 ms/gen   cache 0/79   F8 prefetch True 78/78   errors 0
+38.4 fps   p95 42.6 ms   max 232.9 ms   RAM 156/176 MiB   GDI 21   export 0 ms
+304 suspect=7 DEBUG LAB  D   79 visits   359 ms/gen   cache 0/80   F8 prefetch True 78/78   errors 0
+38.4 fps   p95 42.6 ms   max 232.9 ms   RAM 152/177 MiB   GDI 21   export 0 ms
+305 suspect=7 DEBUG LAB  D   79 visits   359 ms/gen   cache 0/80   F8 prefetch True 78/78   errors 0
+38.4 fps   p95 42.6 ms   max 232.9 ms   RAM 152/177 MiB   GDI 21   export 0 ms
+306 suspect=7 DEBUG LAB  D   79 visits   359 ms/gen   cache 0/80   F8 prefetch True 78/78   errors 0
+38.4 fps   p95 42.6 ms   max 232.9 ms   RAM 152/177 MiB   GDI 21   export 0 ms
+307 suspect=7 DEBUG LAB  D   80 visits   359 ms/gen   cache 0/81   F8 prefetch True 79/79   errors 0
+38.4 fps   p95 42.6 ms   max 232.9 ms   RAM 149/177 MiB   GDI 21   export 0 ms
+308 suspect=7 DEBUG LAB  D   80 visits   362 ms/gen   cache 0/81   F8 prefetch True 79/79   errors 0
+38.4 fps   p95 42.6 ms   max 232.9 ms   RAM 149/177 MiB   GDI 21   export 0 ms
+309 suspect=7 DEBUG LAB  D   80 visits   362 ms/gen   cache 0/81   F8 prefetch True 79/79   errors 0
+38.4 fps   p95 42.6 ms   max 232.9 ms   RAM 149/177 MiB   GDI 21   export 0 ms
+310 suspect=7 DEBUG LAB  D   80 visits   362 ms/gen   cache 0/81   F8 prefetch True 80/80   errors 0
+38.5 fps   p95 42.6 ms   max 232.9 ms   RAM 160/177 MiB   GDI 21   export 0 ms
+311 suspect=7 DEBUG LAB  D   81 visits   361 ms/gen   cache 0/82   F8 prefetch True 80/80   errors 0
+38.5 fps   p95 42.6 ms   max 232.9 ms   RAM 159/178 MiB   GDI 21   export 0 ms
+312 suspect=7 DEBUG LAB  D   81 visits   361 ms/gen   cache 0/82   F8 prefetch True 80/80   errors 0
+38.5 fps   p95 42.5 ms   max 232.9 ms   RAM 159/178 MiB   GDI 21   export 0 ms
+313 suspect=7 DEBUG LAB  D   81 visits   361 ms/gen   cache 0/82   F8 prefetch True 80/80   errors 0
+38.5 fps   p95 42.5 ms   max 232.9 ms   RAM 159/178 MiB   GDI 21   export 0 ms
+314 suspect=7 DEBUG LAB  D   81 visits   361 ms/gen   cache 0/82   F8 prefetch True 81/81   errors 0
+38.5 fps   p95 42.5 ms   max 232.9 ms   RAM 170/182 MiB   GDI 21   export 0 ms
+315 suspect=7 DEBUG LAB  D   82 visits   359 ms/gen   cache 0/83   F8 prefetch True 81/81   errors 0
+38.5 fps   p95 42.5 ms   max 232.9 ms   RAM 158/182 MiB   GDI 21   export 0 ms
+316 suspect=7 DEBUG LAB  D   82 visits   359 ms/gen   cache 0/83   F8 prefetch True 81/81   errors 0
+38.6 fps   p95 42.4 ms   max 232.9 ms   RAM 158/182 MiB   GDI 21   export 0 ms
+317 suspect=7 DEBUG LAB  D   82 visits   359 ms/gen   cache 0/83   F8 prefetch True 81/81   errors 0
+38.6 fps   p95 42.4 ms   max 232.9 ms   RAM 158/182 MiB   GDI 21   export 0 ms
+318 suspect=7 DEBUG LAB  D   82 visits   359 ms/gen   cache 0/83   F8 prefetch True 82/82   errors 0
+38.6 fps   p95 42.4 ms   max 232.9 ms   RAM 165/182 MiB   GDI 21   export 0 ms
+319 suspect=7 DEBUG LAB  D   83 visits   356 ms/gen   cache 0/84   F8 prefetch True 82/82   errors 0
+38.6 fps   p95 42.4 ms   max 232.9 ms   RAM 147/182 MiB   GDI 21   export 0 ms
+320 suspect=7 DEBUG LAB  D   83 visits   356 ms/gen   cache 0/84   F8 prefetch True 82/82   errors 0
+38.6 fps   p95 42.3 ms   max 232.9 ms   RAM 147/182 MiB   GDI 21   export 0 ms
+321 suspect=7 DEBUG LAB  D   83 visits   356 ms/gen   cache 0/84   F8 prefetch True 82/82   errors 0
+38.7 fps   p95 42.3 ms   max 232.9 ms   RAM 147/182 MiB   GDI 21   export 0 ms
+322 suspect=7 DEBUG LAB  D   83 visits   356 ms/gen   cache 0/84   F8 prefetch True 83/83   errors 0
+38.7 fps   p95 42.2 ms   max 232.9 ms   RAM 153/182 MiB   GDI 21   export 0 ms
+323 suspect=7 DEBUG LAB  D   84 visits   354 ms/gen   cache 0/85   F8 prefetch True 83/83   errors 0
+38.7 fps   p95 42.2 ms   max 232.9 ms   RAM 146/182 MiB   GDI 21   export 0 ms
+324 suspect=7 DEBUG LAB  D   84 visits   354 ms/gen   cache 0/85   F8 prefetch True 83/83   errors 0
+38.7 fps   p95 42.1 ms   max 232.9 ms   RAM 144/182 MiB   GDI 21   export 0 ms
+325 suspect=7 DEBUG LAB  D   84 visits   354 ms/gen   cache 0/85   F8 prefetch True 83/83   errors 0
+38.8 fps   p95 42.0 ms   max 232.9 ms   RAM 144/182 MiB   GDI 21   export 0 ms
+326 suspect=7 DEBUG LAB  D   84 visits   354 ms/gen   cache 0/85   F8 prefetch True 84/84   errors 0
+38.8 fps   p95 42.0 ms   max 232.9 ms   RAM 151/182 MiB   GDI 21   export 0 ms
+327 suspect=7 DEBUG LAB  D   85 visits   352 ms/gen   cache 0/86   F8 prefetch True 84/84   errors 0
+38.8 fps   p95 42.0 ms   max 232.9 ms   RAM 140/182 MiB   GDI 21   export 0 ms
+328 suspect=7 DEBUG LAB  D   85 visits   352 ms/gen   cache 0/86   F8 prefetch True 84/84   errors 0
+38.8 fps   p95 42.0 ms   max 232.9 ms   RAM 140/182 MiB   GDI 21   export 0 ms
+329 suspect=7 DEBUG LAB  D   85 visits   352 ms/gen   cache 0/86   F8 prefetch True 84/84   errors 0
+38.8 fps   p95 42.0 ms   max 232.9 ms   RAM 140/182 MiB   GDI 21   export 0 ms
+330 suspect=7 DEBUG LAB  D   86 visits   352 ms/gen   cache 0/86   F8 prefetch True 85/85   errors 0
+38.8 fps   p95 41.9 ms   max 232.9 ms   RAM 137/182 MiB   GDI 21   export 0 ms
+331 suspect=7 DEBUG LAB  D   86 visits   352 ms/gen   cache 0/87   F8 prefetch True 85/85   errors 0
+38.8 fps   p95 42.0 ms   max 232.9 ms   RAM 136/182 MiB   GDI 21   export 0 ms
+332 suspect=7 DEBUG LAB  D   86 visits   352 ms/gen   cache 0/87   F8 prefetch True 85/85   errors 0
+38.8 fps   p95 42.0 ms   max 232.9 ms   RAM 136/182 MiB   GDI 21   export 0 ms
+333 suspect=7 DEBUG LAB  D   86 visits   352 ms/gen   cache 0/87   F8 prefetch True 85/85   errors 0
+38.8 fps   p95 41.9 ms   max 232.9 ms   RAM 136/182 MiB   GDI 21   export 0 ms
+334 suspect=7 DEBUG LAB  D   87 visits   352 ms/gen   cache 0/88   F8 prefetch True 86/86   errors 0
+38.8 fps   p95 41.9 ms   max 232.9 ms   RAM 137/182 MiB   GDI 21   export 0 ms
+335 suspect=7 DEBUG LAB  D   87 visits   351 ms/gen   cache 0/88   F8 prefetch True 86/86   errors 0
+38.8 fps   p95 41.9 ms   max 232.9 ms   RAM 137/182 MiB   GDI 21   export 0 ms
+336 suspect=7 DEBUG LAB  D   87 visits   351 ms/gen   cache 0/88   F8 prefetch True 86/86   errors 0
+38.8 fps   p95 42.0 ms   max 232.9 ms   RAM 137/182 MiB   GDI 21   export 0 ms
+337 suspect=7 DEBUG LAB  D   87 visits   351 ms/gen   cache 0/88   F8 prefetch True 87/87   errors 0
+38.8 fps   p95 41.9 ms   max 232.9 ms   RAM 143/182 MiB   GDI 21   export 0 ms
+338 suspect=7 DEBUG LAB  D   88 visits   349 ms/gen   cache 0/89   F8 prefetch True 87/87   errors 0
+38.8 fps   p95 42.0 ms   max 232.9 ms   RAM 143/182 MiB   GDI 21   export 0 ms
+339 suspect=7 DEBUG LAB  D   88 visits   349 ms/gen   cache 0/89   F8 prefetch True 87/87   errors 0
+38.8 fps   p95 42.0 ms   max 232.9 ms   RAM 143/182 MiB   GDI 21   export 0 ms
+340 suspect=7 DEBUG LAB  D   88 visits   349 ms/gen   cache 0/89   F8 prefetch True 87/87   errors 0
+38.8 fps   p95 42.0 ms   max 232.9 ms   RAM 143/182 MiB   GDI 21   export 0 ms
+341 suspect=7 DEBUG LAB  D   88 visits   349 ms/gen   cache 0/89   F8 prefetch True 88/88   errors 0
+38.8 fps   p95 41.9 ms   max 232.9 ms   RAM 152/182 MiB   GDI 21   export 0 ms
+342 suspect=7 DEBUG LAB  D   89 visits   348 ms/gen   cache 0/90   F8 prefetch True 88/88   errors 0
+38.8 fps   p95 41.9 ms   max 232.9 ms   RAM 143/182 MiB   GDI 21   export 0 ms
+343 suspect=7 DEBUG LAB  D   89 visits   348 ms/gen   cache 0/90   F8 prefetch True 88/88   errors 0
+38.9 fps   p95 41.9 ms   max 232.9 ms   RAM 143/182 MiB   GDI 21   export 0 ms
+344 suspect=7 DEBUG LAB  D   89 visits   348 ms/gen   cache 0/90   F8 prefetch True 88/88   errors 0
+38.9 fps   p95 41.9 ms   max 232.9 ms   RAM 143/182 MiB   GDI 21   export 0 ms
+345 suspect=7 DEBUG LAB  D   89 visits   348 ms/gen   cache 0/90   F8 prefetch True 89/89   errors 0
+38.9 fps   p95 41.8 ms   max 232.9 ms   RAM 149/182 MiB   GDI 21   export 0 ms
+346 suspect=7 DEBUG LAB  D   90 visits   346 ms/gen   cache 0/91   F8 prefetch True 89/89   errors 0
+39.0 fps   p95 41.7 ms   max 232.9 ms   RAM 145/182 MiB   GDI 21   export 0 ms
+347 suspect=7 DEBUG LAB  D   90 visits   346 ms/gen   cache 0/91   F8 prefetch True 89/89   errors 0
+39.0 fps   p95 41.7 ms   max 232.9 ms   RAM 145/182 MiB   GDI 21   export 0 ms
+348 suspect=7 DEBUG LAB  D   90 visits   346 ms/gen   cache 0/91   F8 prefetch True 89/89   errors 0
+39.1 fps   p95 41.7 ms   max 232.9 ms   RAM 145/182 MiB   GDI 21   export 0 ms
+349 suspect=7 DEBUG LAB  D   90 visits   346 ms/gen   cache 0/91   F8 prefetch True 90/90   errors 0
+39.1 fps   p95 41.7 ms   max 232.9 ms   RAM 155/182 MiB   GDI 21   export 0 ms
+350 suspect=7 DEBUG LAB  D   91 visits   345 ms/gen   cache 0/92   F8 prefetch True 90/90   errors 0
+39.1 fps   p95 41.7 ms   max 232.9 ms   RAM 150/182 MiB   GDI 21   export 0 ms
+351 suspect=7 DEBUG LAB  D   91 visits   345 ms/gen   cache 0/92   F8 prefetch True 90/90   errors 0
+39.1 fps   p95 41.7 ms   max 232.9 ms   RAM 150/182 MiB   GDI 21   export 0 ms
+352 suspect=7 DEBUG LAB  D   91 visits   345 ms/gen   cache 0/92   F8 prefetch True 90/90   errors 0
+39.1 fps   p95 41.7 ms   max 232.9 ms   RAM 149/182 MiB   GDI 21   export 0 ms
+353 suspect=7 DEBUG LAB  D   91 visits   345 ms/gen   cache 0/92   F8 prefetch True 91/91   errors 0
+39.1 fps   p95 41.7 ms   max 232.9 ms   RAM 157/182 MiB   GDI 21   export 0 ms
+354 suspect=7 DEBUG LAB  D   92 visits   343 ms/gen   cache 0/93   F8 prefetch True 91/91   errors 0
+39.1 fps   p95 41.6 ms   max 232.9 ms   RAM 146/182 MiB   GDI 21   export 0 ms
+355 suspect=7 DEBUG LAB  D   92 visits   343 ms/gen   cache 0/93   F8 prefetch True 91/91   errors 0
+39.2 fps   p95 41.6 ms   max 232.9 ms   RAM 146/182 MiB   GDI 21   export 0 ms
+356 suspect=7 DEBUG LAB  D   92 visits   343 ms/gen   cache 0/93   F8 prefetch True 91/91   errors 0
+39.2 fps   p95 41.6 ms   max 232.9 ms   RAM 146/182 MiB   GDI 21   export 0 ms
+357 suspect=7 DEBUG LAB  D   92 visits   343 ms/gen   cache 0/93   F8 prefetch True 92/92   errors 0
+39.2 fps   p95 41.5 ms   max 232.9 ms   RAM 154/182 MiB   GDI 21   export 0 ms
+358 suspect=7 DEBUG LAB  D   93 visits   342 ms/gen   cache 0/94   F8 prefetch True 92/92   errors 0
+39.2 fps   p95 41.5 ms   max 232.9 ms   RAM 145/182 MiB   GDI 21   export 0 ms
+359 suspect=7 DEBUG LAB  D   93 visits   342 ms/gen   cache 0/94   F8 prefetch True 92/92   errors 0
+39.2 fps   p95 41.4 ms   max 232.9 ms   RAM 144/182 MiB   GDI 21   export 0 ms
+360 suspect=7 DEBUG LAB  D   93 visits   342 ms/gen   cache 0/94   F8 prefetch True 92/92   errors 0
+39.2 fps   p95 41.4 ms   max 232.9 ms   RAM 144/182 MiB   GDI 21   export 0 ms
+361 suspect=7 DEBUG LAB  D   94 visits   342 ms/gen   cache 0/95   F8 prefetch True 93/93   errors 0
+39.2 fps   p95 41.4 ms   max 232.9 ms   RAM 147/182 MiB   GDI 21   export 0 ms
+362 suspect=7 DEBUG LAB  D   94 visits   344 ms/gen   cache 0/95   F8 prefetch True 93/93   errors 0
+39.3 fps   p95 41.4 ms   max 232.9 ms   RAM 149/182 MiB   GDI 21   export 0 ms
+363 suspect=7 DEBUG LAB  D   94 visits   344 ms/gen   cache 0/95   F8 prefetch True 93/93   errors 0
+39.3 fps   p95 41.4 ms   max 232.9 ms   RAM 149/182 MiB   GDI 21   export 0 ms
+364 suspect=7 DEBUG LAB  D   94 visits   344 ms/gen   cache 0/95   F8 prefetch True 94/94   errors 0
+39.3 fps   p95 41.4 ms   max 232.9 ms   RAM 159/182 MiB   GDI 21   export 0 ms
+365 suspect=7 DEBUG LAB  D   95 visits   344 ms/gen   cache 0/96   F8 prefetch True 94/94   errors 0
+39.4 fps   p95 41.3 ms   max 232.9 ms   RAM 155/182 MiB   GDI 21   export 0 ms
+366 suspect=7 DEBUG LAB  D   95 visits   343 ms/gen   cache 0/96   F8 prefetch True 94/94   errors 0
+39.4 fps   p95 41.3 ms   max 232.9 ms   RAM 151/182 MiB   GDI 21   export 0 ms
+367 suspect=7 DEBUG LAB  D   95 visits   343 ms/gen   cache 0/96   F8 prefetch True 94/94   errors 0
+39.5 fps   p95 41.3 ms   max 232.9 ms   RAM 151/182 MiB   GDI 21   export 0 ms
+368 suspect=7 DEBUG LAB  D   95 visits   343 ms/gen   cache 0/96   F8 prefetch True 95/95   errors 0
+39.5 fps   p95 41.3 ms   max 232.9 ms   RAM 159/182 MiB   GDI 21   export 0 ms
+369 suspect=7 DEBUG LAB  D   96 visits   343 ms/gen   cache 0/97   F8 prefetch True 95/95   errors 0
+39.5 fps   p95 41.3 ms   max 232.9 ms   RAM 162/182 MiB   GDI 21   export 0 ms
+370 suspect=7 DEBUG LAB  D   96 visits   345 ms/gen   cache 0/97   F8 prefetch True 95/95   errors 0
+39.6 fps   p95 41.3 ms   max 232.9 ms   RAM 152/182 MiB   GDI 21   export 0 ms
+371 suspect=7 DEBUG LAB  D   96 visits   345 ms/gen   cache 0/97   F8 prefetch True 95/95   errors 0
+39.6 fps   p95 41.3 ms   max 232.9 ms   RAM 152/182 MiB   GDI 21   export 0 ms
+372 suspect=7 DEBUG LAB  D   96 visits   345 ms/gen   cache 0/97   F8 prefetch True 96/96   errors 0
+39.6 fps   p95 41.3 ms   max 232.9 ms   RAM 163/182 MiB   GDI 21   export 0 ms
+373 suspect=7 DEBUG LAB  D   97 visits   344 ms/gen   cache 0/98   F8 prefetch True 96/96   errors 0
+39.6 fps   p95 41.3 ms   max 232.9 ms   RAM 160/182 MiB   GDI 21   export 0 ms
+374 suspect=7 DEBUG LAB  D   97 visits   344 ms/gen   cache 0/98   F8 prefetch True 96/96   errors 0
+39.6 fps   p95 41.2 ms   max 232.9 ms   RAM 160/182 MiB   GDI 21   export 0 ms
+375 suspect=7 DEBUG LAB  D   97 visits   344 ms/gen   cache 0/98   F8 prefetch True 96/96   errors 0
+39.6 fps   p95 41.2 ms   max 232.9 ms   RAM 160/182 MiB   GDI 21   export 0 ms
+376 suspect=7 DEBUG LAB  D   97 visits   344 ms/gen   cache 0/98   F8 prefetch True 97/97   errors 0
+39.6 fps   p95 41.2 ms   max 232.9 ms   RAM 170/182 MiB   GDI 21   export 0 ms
+377 suspect=7 DEBUG LAB  D   98 visits   343 ms/gen   cache 0/99   F8 prefetch True 97/97   errors 0
+39.6 fps   p95 41.2 ms   max 232.9 ms   RAM 161/182 MiB   GDI 21   export 0 ms
+378 suspect=7 DEBUG LAB  D   98 visits   343 ms/gen   cache 0/99   F8 prefetch True 97/97   errors 0
+39.7 fps   p95 41.2 ms   max 232.9 ms   RAM 161/182 MiB   GDI 21   export 0 ms
+379 suspect=7 DEBUG LAB  D   98 visits   343 ms/gen   cache 0/99   F8 prefetch True 97/97   errors 0
+39.7 fps   p95 41.1 ms   max 232.9 ms   RAM 161/182 MiB   GDI 21   export 0 ms
+380 suspect=7 DEBUG LAB  D   98 visits   343 ms/gen   cache 0/99   F8 prefetch True 98/98   errors 0
+39.8 fps   p95 41.1 ms   max 232.9 ms   RAM 170/182 MiB   GDI 21   export 0 ms
+381 suspect=7 DEBUG LAB  D   99 visits   342 ms/gen   cache 0/100   F8 prefetch True 98/98   errors 0
+39.8 fps   p95 41.1 ms   max 232.9 ms   RAM 161/183 MiB   GDI 21   export 0 ms
+382 suspect=7 DEBUG LAB  D   99 visits   342 ms/gen   cache 0/100   F8 prefetch True 98/98   errors 0
+39.8 fps   p95 41.1 ms   max 232.9 ms   RAM 161/183 MiB   GDI 21   export 0 ms
+383 suspect=7 DEBUG LAB  D   99 visits   342 ms/gen   cache 0/100   F8 prefetch True 98/98   errors 0
+39.8 fps   p95 41.1 ms   max 232.9 ms   RAM 161/183 MiB   GDI 21   export 0 ms
+384 suspect=7 DEBUG LAB  D   99 visits   342 ms/gen   cache 0/100   F8 prefetch True 99/99   errors 0
+39.8 fps   p95 41.1 ms   max 232.9 ms   RAM 172/183 MiB   GDI 21   export 0 ms
+385 suspect=7 DEBUG LAB  D   100 visits   340 ms/gen   cache 0/101   F8 prefetch True 99/99   errors 0
+39.9 fps   p95 41.1 ms   max 232.9 ms   RAM 160/183 MiB   GDI 21   export 0 ms
+386 suspect=7 DEBUG LAB  D   100 visits   340 ms/gen   cache 0/101   F8 prefetch True 99/99   errors 0
+39.9 fps   p95 41.1 ms   max 232.9 ms   RAM 161/183 MiB   GDI 21   export 0 ms
+387 suspect=7 DEBUG LAB  D   100 visits   340 ms/gen   cache 0/101   F8 prefetch True 99/99   errors 0
+39.9 fps   p95 41.0 ms   max 232.9 ms   RAM 161/183 MiB   GDI 21   export 0 ms
+388 suspect=7 DEBUG LAB  D   101 visits   340 ms/gen   cache 0/101   F8 prefetch True 100/100   errors 0
+39.9 fps   p95 41.0 ms   max 232.9 ms   RAM 156/183 MiB   GDI 21   export 0 ms
+389 suspect=7 DEBUG LAB  D   101 visits   339 ms/gen   cache 0/102   F8 prefetch True 100/100   errors 0
+39.9 fps   p95 41.0 ms   max 232.9 ms   RAM 157/183 MiB   GDI 21   export 0 ms
+390 suspect=7 DEBUG LAB  D   101 visits   339 ms/gen   cache 0/102   F8 prefetch True 100/100   errors 0
+39.9 fps   p95 41.0 ms   max 232.9 ms   RAM 157/183 MiB   GDI 21   export 0 ms
+391 suspect=7 DEBUG LAB  D   101 visits   339 ms/gen   cache 0/102   F8 prefetch True 100/100   errors 0
+40.0 fps   p95 41.0 ms   max 232.9 ms   RAM 157/183 MiB   GDI 21   export 0 ms
+392 suspect=7 DEBUG LAB  D   102 visits   339 ms/gen   cache 0/103   F8 prefetch True 101/101   errors 0
+39.9 fps   p95 41.0 ms   max 232.9 ms   RAM 158/183 MiB   GDI 21   export 0 ms
+393 suspect=7 DEBUG LAB  D   102 visits   338 ms/gen   cache 0/103   F8 prefetch True 101/101   errors 0
+39.9 fps   p95 41.0 ms   max 232.9 ms   RAM 154/183 MiB   GDI 21   export 0 ms
+394 suspect=7 DEBUG LAB  D   102 visits   338 ms/gen   cache 0/103   F8 prefetch True 101/101   errors 0
+39.9 fps   p95 41.0 ms   max 232.9 ms   RAM 154/183 MiB   GDI 21   export 0 ms
+395 suspect=7 DEBUG LAB  D   102 visits   338 ms/gen   cache 0/103   F8 prefetch True 102/102   errors 0
+40.0 fps   p95 41.0 ms   max 232.9 ms   RAM 162/183 MiB   GDI 21   export 0 ms
+396 suspect=7 DEBUG LAB  D   103 visits   338 ms/gen   cache 0/104   F8 prefetch True 102/102   errors 0
+39.9 fps   p95 41.0 ms   max 232.9 ms   RAM 163/183 MiB   GDI 21   export 0 ms
+397 suspect=7 DEBUG LAB  D   103 visits   338 ms/gen   cache 0/104   F8 prefetch True 102/102   errors 0
+40.0 fps   p95 41.0 ms   max 232.9 ms   RAM 150/183 MiB   GDI 21   export 0 ms
+398 suspect=7 DEBUG LAB  D   103 visits   338 ms/gen   cache 0/104   F8 prefetch True 102/102   errors 0
+40.0 fps   p95 41.0 ms   max 232.9 ms   RAM 150/183 MiB   GDI 21   export 0 ms
+399 suspect=7 DEBUG LAB  D   103 visits   338 ms/gen   cache 0/104   F8 prefetch True 103/103   errors 0
+40.0 fps   p95 41.0 ms   max 232.9 ms   RAM 158/183 MiB   GDI 21   export 0 ms
+400 suspect=7 DEBUG LAB  D   104 visits   336 ms/gen   cache 0/105   F8 prefetch True 103/103   errors 0
+40.0 fps   p95 41.0 ms   max 232.9 ms   RAM 146/183 MiB   GDI 21   export 0 ms
+401 suspect=7 DEBUG LAB  D   104 visits   336 ms/gen   cache 0/105   F8 prefetch True 103/103   errors 0
+40.0 fps   p95 40.9 ms   max 232.9 ms   RAM 146/183 MiB   GDI 21   export 0 ms
+402 suspect=7 DEBUG LAB  D   104 visits   336 ms/gen   cache 0/105   F8 prefetch True 103/103   errors 0
+40.0 fps   p95 40.9 ms   max 232.9 ms   RAM 146/183 MiB   GDI 21   export 0 ms
+403 suspect=7 DEBUG LAB  D   104 visits   336 ms/gen   cache 0/105   F8 prefetch True 104/104   errors 0
+40.0 fps   p95 40.9 ms   max 232.9 ms   RAM 153/183 MiB   GDI 21   export 0 ms
+404 suspect=7 DEBUG LAB  D   105 visits   335 ms/gen   cache 0/106   F8 prefetch True 104/104   errors 0
+40.0 fps   p95 41.0 ms   max 232.9 ms   RAM 142/183 MiB   GDI 21   export 0 ms
+405 suspect=8 DEBUG LAB  D   105 visits   335 ms/gen   cache 0/106   F8 prefetch True 104/104   errors 0
+40.0 fps   p95 41.0 ms   max 232.9 ms   RAM 142/183 MiB   GDI 21   export 0 ms
+406 suspect=8 DEBUG LAB  D   105 visits   335 ms/gen   cache 0/106   F8 prefetch True 104/104   errors 0
+40.0 fps   p95 41.0 ms   max 232.9 ms   RAM 142/183 MiB   GDI 21   export 0 ms
+407 suspect=8 DEBUG LAB  D   105 visits   335 ms/gen   cache 0/106   F8 prefetch True 105/105   errors 0
+40.0 fps   p95 41.0 ms   max 232.9 ms   RAM 147/183 MiB   GDI 21   export 0 ms
+408 suspect=8 DEBUG LAB  D   106 visits   334 ms/gen   cache 0/107   F8 prefetch True 105/105   errors 0
+40.0 fps   p95 41.0 ms   max 232.9 ms   RAM 138/183 MiB   GDI 21   export 0 ms
+409 suspect=8 DEBUG LAB  D   106 visits   334 ms/gen   cache 0/107   F8 prefetch True 105/105   errors 0
+40.0 fps   p95 41.0 ms   max 232.9 ms   RAM 138/183 MiB   GDI 21   export 0 ms
+410 suspect=8 DEBUG LAB  D   106 visits   334 ms/gen   cache 0/107   F8 prefetch True 105/105   errors 0
+40.0 fps   p95 41.0 ms   max 232.9 ms   RAM 138/183 MiB   GDI 21   export 0 ms
+411 suspect=8 DEBUG LAB  D   106 visits   334 ms/gen   cache 0/107   F8 prefetch True 106/106   errors 0
+40.0 fps   p95 41.0 ms   max 232.9 ms   RAM 144/183 MiB   GDI 21   export 0 ms
+412 suspect=8 DEBUG LAB  D   107 visits   332 ms/gen   cache 0/108   F8 prefetch True 106/106   errors 0
+40.0 fps   p95 41.0 ms   max 232.9 ms   RAM 138/183 MiB   GDI 21   export 0 ms
+413 suspect=8 DEBUG LAB  D   107 visits   332 ms/gen   cache 0/108   F8 prefetch True 106/106   errors 0
+40.1 fps   p95 40.9 ms   max 232.9 ms   RAM 138/183 MiB   GDI 21   export 0 ms
+414 suspect=8 DEBUG LAB  D   107 visits   332 ms/gen   cache 0/108   F8 prefetch True 106/106   errors 0
+40.1 fps   p95 40.9 ms   max 232.9 ms   RAM 138/183 MiB   GDI 21   export 0 ms
+415 suspect=8 DEBUG LAB  D   107 visits   332 ms/gen   cache 0/108   F8 prefetch True 107/107   errors 0
+40.2 fps   p95 40.9 ms   max 232.9 ms   RAM 145/183 MiB   GDI 21   export 0 ms
+416 suspect=8 DEBUG LAB  D   108 visits   334 ms/gen   cache 0/109   F8 prefetch True 107/107   errors 0
+40.2 fps   p95 40.9 ms   max 232.9 ms   RAM 142/183 MiB   GDI 21   export 0 ms
+417 suspect=8 DEBUG LAB  D   108 visits   334 ms/gen   cache 0/109   F8 prefetch True 107/107   errors 0
+40.2 fps   p95 40.9 ms   max 232.9 ms   RAM 142/183 MiB   GDI 21   export 0 ms
+418 suspect=8 DEBUG LAB  D   108 visits   334 ms/gen   cache 0/109   F8 prefetch True 107/107   errors 0
+40.2 fps   p95 40.9 ms   max 232.9 ms   RAM 142/183 MiB   GDI 21   export 0 ms
+419 suspect=8 DEBUG LAB  D   109 visits   334 ms/gen   cache 0/110   F8 prefetch True 108/108   errors 0
+40.2 fps   p95 40.8 ms   max 232.9 ms   RAM 146/183 MiB   GDI 21   export 0 ms
+420 suspect=8 DEBUG LAB  D   109 visits   337 ms/gen   cache 0/110   F8 prefetch True 108/108   errors 0
+40.2 fps   p95 40.8 ms   max 232.9 ms   RAM 150/183 MiB   GDI 21   export 0 ms
+421 suspect=8 DEBUG LAB  D   109 visits   337 ms/gen   cache 0/110   F8 prefetch True 108/108   errors 0
+40.3 fps   p95 40.8 ms   max 232.9 ms   RAM 149/183 MiB   GDI 21   export 0 ms
+422 suspect=8 DEBUG LAB  D   109 visits   337 ms/gen   cache 0/110   F8 prefetch True 109/109   errors 0
+40.3 fps   p95 40.8 ms   max 232.9 ms   RAM 159/183 MiB   GDI 21   export 0 ms
+423 suspect=8 DEBUG LAB  D   110 visits   335 ms/gen   cache 0/111   F8 prefetch True 109/109   errors 0
+40.3 fps   p95 40.8 ms   max 232.9 ms   RAM 146/183 MiB   GDI 21   export 0 ms
+424 suspect=8 DEBUG LAB  D   110 visits   335 ms/gen   cache 0/111   F8 prefetch True 109/109   errors 0
+40.3 fps   p95 40.8 ms   max 232.9 ms   RAM 146/183 MiB   GDI 21   export 0 ms
+425 suspect=8 DEBUG LAB  D   110 visits   335 ms/gen   cache 0/111   F8 prefetch True 109/109   errors 0
+40.3 fps   p95 40.8 ms   max 232.9 ms   RAM 144/183 MiB   GDI 21   export 0 ms
+426 suspect=8 DEBUG LAB  D   110 visits   335 ms/gen   cache 0/111   F8 prefetch True 110/110   errors 0
+40.3 fps   p95 40.8 ms   max 232.9 ms   RAM 149/183 MiB   GDI 21   export 0 ms
+427 suspect=8 DEBUG LAB  D   111 visits   334 ms/gen   cache 0/112   F8 prefetch True 110/110   errors 0
+40.3 fps   p95 40.8 ms   max 232.9 ms   RAM 142/183 MiB   GDI 21   export 0 ms
+428 suspect=8 DEBUG LAB  D   111 visits   334 ms/gen   cache 0/112   F8 prefetch True 110/110   errors 0
+40.4 fps   p95 40.8 ms   max 232.9 ms   RAM 142/183 MiB   GDI 21   export 0 ms
+429 suspect=8 DEBUG LAB  D   111 visits   334 ms/gen   cache 0/112   F8 prefetch True 110/110   errors 0
+40.4 fps   p95 40.8 ms   max 232.9 ms   RAM 142/183 MiB   GDI 21   export 0 ms
+430 suspect=8 DEBUG LAB  D   111 visits   334 ms/gen   cache 0/112   F8 prefetch True 111/111   errors 0
+40.4 fps   p95 40.7 ms   max 232.9 ms   RAM 150/183 MiB   GDI 21   export 0 ms
+431 suspect=8 DEBUG LAB  D   112 visits   333 ms/gen   cache 0/113   F8 prefetch True 111/111   errors 0
+40.4 fps   p95 40.7 ms   max 232.9 ms   RAM 151/183 MiB   GDI 21   export 0 ms
+432 suspect=8 DEBUG LAB  D   112 visits   333 ms/gen   cache 0/113   F8 prefetch True 111/111   errors 0
+40.4 fps   p95 40.7 ms   max 232.9 ms   RAM 151/183 MiB   GDI 21   export 0 ms
+433 suspect=8 DEBUG LAB  D   112 visits   333 ms/gen   cache 0/113   F8 prefetch True 111/111   errors 0
+40.4 fps   p95 40.7 ms   max 232.9 ms   RAM 151/183 MiB   GDI 21   export 0 ms
+434 suspect=8 DEBUG LAB  D   112 visits   333 ms/gen   cache 0/113   F8 prefetch True 112/112   errors 0
+40.5 fps   p95 40.6 ms   max 232.9 ms   RAM 161/183 MiB   GDI 21   export 0 ms
+435 suspect=8 DEBUG LAB  D   113 visits   333 ms/gen   cache 0/114   F8 prefetch True 112/112   errors 0
+40.5 fps   p95 40.6 ms   max 232.9 ms   RAM 153/183 MiB   GDI 21   export 0 ms
+436 suspect=8 DEBUG LAB  D   113 visits   333 ms/gen   cache 0/114   F8 prefetch True 112/112   errors 0
+40.5 fps   p95 40.6 ms   max 232.9 ms   RAM 153/183 MiB   GDI 21   export 0 ms
+437 suspect=8 DEBUG LAB  D   113 visits   333 ms/gen   cache 0/114   F8 prefetch True 112/112   errors 0
+40.5 fps   p95 40.6 ms   max 232.9 ms   RAM 153/183 MiB   GDI 21   export 0 ms
+438 suspect=8 DEBUG LAB  D   113 visits   333 ms/gen   cache 0/114   F8 prefetch True 113/113   errors 0
+40.6 fps   p95 40.6 ms   max 232.9 ms   RAM 164/183 MiB   GDI 21   export 0 ms
+439 suspect=8 DEBUG LAB  D   114 visits   332 ms/gen   cache 0/115   F8 prefetch True 113/113   errors 0
+40.6 fps   p95 40.5 ms   max 232.9 ms   RAM 148/183 MiB   GDI 21   export 0 ms
+440 suspect=8 DEBUG LAB  D   114 visits   332 ms/gen   cache 0/115   F8 prefetch True 113/113   errors 0
+40.7 fps   p95 40.5 ms   max 232.9 ms   RAM 148/183 MiB   GDI 21   export 0 ms
+441 suspect=8 DEBUG LAB  D   114 visits   332 ms/gen   cache 0/115   F8 prefetch True 113/113   errors 0
+40.7 fps   p95 40.5 ms   max 232.9 ms   RAM 148/183 MiB   GDI 21   export 0 ms
+442 suspect=8 DEBUG LAB  D   114 visits   332 ms/gen   cache 0/115   F8 prefetch True 114/114   errors 0
+40.7 fps   p95 40.5 ms   max 232.9 ms   RAM 154/183 MiB   GDI 21   export 0 ms
+443 suspect=8 DEBUG LAB  D   115 visits   331 ms/gen   cache 0/116   F8 prefetch True 114/114   errors 0
+40.7 fps   p95 40.4 ms   max 232.9 ms   RAM 144/183 MiB   GDI 21   export 0 ms
+444 suspect=8 DEBUG LAB  D   115 visits   331 ms/gen   cache 0/116   F8 prefetch True 114/114   errors 0
+40.7 fps   p95 40.4 ms   max 232.9 ms   RAM 144/183 MiB   GDI 21   export 0 ms
+445 suspect=8 DEBUG LAB  D   115 visits   331 ms/gen   cache 0/116   F8 prefetch True 114/114   errors 0
+40.7 fps   p95 40.4 ms   max 232.9 ms   RAM 144/183 MiB   GDI 21   export 0 ms
+446 suspect=8 DEBUG LAB  D   116 visits   331 ms/gen   cache 0/117   F8 prefetch True 115/115   errors 0
+40.8 fps   p95 40.4 ms   max 232.9 ms   RAM 145/183 MiB   GDI 21   export 0 ms
+447 suspect=8 DEBUG LAB  D   116 visits   329 ms/gen   cache 0/117   F8 prefetch True 115/115   errors 0
+40.8 fps   p95 40.4 ms   max 232.9 ms   RAM 145/183 MiB   GDI 21   export 0 ms
+448 suspect=8 DEBUG LAB  D   116 visits   329 ms/gen   cache 0/117   F8 prefetch True 115/115   errors 0
+40.8 fps   p95 40.3 ms   max 232.9 ms   RAM 145/183 MiB   GDI 21   export 0 ms
+449 suspect=8 DEBUG LAB  D   116 visits   329 ms/gen   cache 0/117   F8 prefetch True 116/116   errors 0
+40.8 fps   p95 40.3 ms   max 232.9 ms   RAM 154/183 MiB   GDI 21   export 0 ms
+450 suspect=8 DEBUG LAB  D   117 visits   328 ms/gen   cache 0/118   F8 prefetch True 116/116   errors 0
+40.8 fps   p95 40.3 ms   max 232.9 ms   RAM 143/183 MiB   GDI 21   export 0 ms
+451 suspect=8 DEBUG LAB  D   117 visits   328 ms/gen   cache 0/118   F8 prefetch True 116/116   errors 0
+40.9 fps   p95 40.2 ms   max 232.9 ms   RAM 143/183 MiB   GDI 21   export 0 ms
+452 suspect=8 DEBUG LAB  D   117 visits   328 ms/gen   cache 0/118   F8 prefetch True 116/116   errors 0
+40.9 fps   p95 40.2 ms   max 232.9 ms   RAM 143/183 MiB   GDI 21   export 0 ms
+453 suspect=8 DEBUG LAB  D   117 visits   328 ms/gen   cache 0/118   F8 prefetch True 117/117   errors 0
+40.9 fps   p95 40.2 ms   max 232.9 ms   RAM 150/183 MiB   GDI 21   export 0 ms
+454 suspect=8 DEBUG LAB  D   118 visits   326 ms/gen   cache 0/119   F8 prefetch True 117/117   errors 0
+40.9 fps   p95 40.2 ms   max 232.9 ms   RAM 137/183 MiB   GDI 21   export 0 ms
+455 suspect=8 DEBUG LAB  D   118 visits   326 ms/gen   cache 0/119   F8 prefetch True 117/117   errors 0
+40.9 fps   p95 40.2 ms   max 232.9 ms   RAM 137/183 MiB   GDI 21   export 0 ms
+456 suspect=8 DEBUG LAB  D   118 visits   326 ms/gen   cache 0/119   F8 prefetch True 117/117   errors 0
+41.0 fps   p95 40.2 ms   max 232.9 ms   RAM 138/183 MiB   GDI 21   export 0 ms
+457 suspect=8 DEBUG LAB  D   118 visits   326 ms/gen   cache 0/119   F8 prefetch True 118/118   errors 0
+40.9 fps   p95 40.2 ms   max 232.9 ms   RAM 144/183 MiB   GDI 21   export 0 ms
+458 suspect=8 DEBUG LAB  D   119 visits   325 ms/gen   cache 0/120   F8 prefetch True 118/118   errors 0
+40.9 fps   p95 40.2 ms   max 232.9 ms   RAM 141/183 MiB   GDI 21   export 0 ms
+459 suspect=8 DEBUG LAB  D   119 visits   325 ms/gen   cache 0/120   F8 prefetch True 118/118   errors 0
+41.0 fps   p95 40.2 ms   max 232.9 ms   RAM 140/183 MiB   GDI 21   export 0 ms
+460 suspect=8 DEBUG LAB  D   119 visits   325 ms/gen   cache 0/120   F8 prefetch True 118/118   errors 0
+41.0 fps   p95 40.1 ms   max 232.9 ms   RAM 140/183 MiB   GDI 21   export 0 ms
+461 suspect=8 DEBUG LAB  D   119 visits   325 ms/gen   cache 0/120   F8 prefetch True 119/119   errors 0
+41.0 fps   p95 40.1 ms   max 232.9 ms   RAM 148/183 MiB   GDI 21   export 0 ms
+462 suspect=8 DEBUG LAB  D   120 visits   324 ms/gen   cache 0/121   F8 prefetch True 119/119   errors 0
+41.0 fps   p95 40.2 ms   max 232.9 ms   RAM 144/183 MiB   GDI 21   export 0 ms
+463 suspect=8 DEBUG LAB  D   120 visits   324 ms/gen   cache 0/121   F8 prefetch True 119/119   errors 0
+41.0 fps   p95 40.1 ms   max 232.9 ms   RAM 144/183 MiB   GDI 21   export 0 ms
+464 suspect=8 DEBUG LAB  D   120 visits   324 ms/gen   cache 0/121   F8 prefetch True 119/119   errors 0
+41.0 fps   p95 40.1 ms   max 232.9 ms   RAM 144/183 MiB   GDI 21   export 0 ms
+465 suspect=8 DEBUG LAB  D   120 visits   324 ms/gen   cache 0/121   F8 prefetch True 120/120   errors 0
+41.0 fps   p95 40.1 ms   max 232.9 ms   RAM 152/183 MiB   GDI 21   export 0 ms
+466 suspect=8 DEBUG LAB  D   121 visits   324 ms/gen   cache 0/122   F8 prefetch True 120/120   errors 0
+41.0 fps   p95 40.1 ms   max 232.9 ms   RAM 142/183 MiB   GDI 21   export 0 ms
+467 suspect=8 DEBUG LAB  D   121 visits   324 ms/gen   cache 0/122   F8 prefetch True 120/120   errors 0
+41.0 fps   p95 40.1 ms   max 232.9 ms   RAM 142/183 MiB   GDI 21   export 0 ms
+468 suspect=8 DEBUG LAB  D   121 visits   324 ms/gen   cache 0/122   F8 prefetch True 120/120   errors 0
+41.0 fps   p95 40.1 ms   max 232.9 ms   RAM 142/183 MiB   GDI 21   export 0 ms
+469 suspect=8 DEBUG LAB  D   121 visits   324 ms/gen   cache 0/122   F8 prefetch True 121/121   errors 0
+41.0 fps   p95 40.1 ms   max 232.9 ms   RAM 148/183 MiB   GDI 21   export 0 ms
+470 suspect=8 DEBUG LAB  D   122 visits   323 ms/gen   cache 0/123   F8 prefetch True 121/121   errors 0
+41.0 fps   p95 40.1 ms   max 232.9 ms   RAM 141/183 MiB   GDI 21   export 0 ms
+471 suspect=8 DEBUG LAB  D   122 visits   323 ms/gen   cache 0/123   F8 prefetch True 121/121   errors 0
+41.0 fps   p95 40.1 ms   max 232.9 ms   RAM 141/183 MiB   GDI 21   export 0 ms
+472 suspect=8 DEBUG LAB  D   122 visits   323 ms/gen   cache 0/123   F8 prefetch True 121/121   errors 0
+41.0 fps   p95 40.2 ms   max 232.9 ms   RAM 141/183 MiB   GDI 21   export 0 ms
+473 suspect=8 DEBUG LAB  D   123 visits   323 ms/gen   cache 0/123   F8 prefetch True 122/122   errors 0
+40.9 fps   p95 40.3 ms   max 232.9 ms   RAM 138/183 MiB   GDI 21   export 0 ms
+474 suspect=8 DEBUG LAB  D   123 visits   325 ms/gen   cache 0/124   F8 prefetch True 122/122   errors 0
+40.9 fps   p95 40.3 ms   max 232.9 ms   RAM 145/183 MiB   GDI 21   export 0 ms
+475 suspect=8 DEBUG LAB  D   123 visits   325 ms/gen   cache 0/124   F8 prefetch True 122/122   errors 0
+41.0 fps   p95 40.3 ms   max 232.9 ms   RAM 145/183 MiB   GDI 21   export 0 ms
+476 suspect=8 DEBUG LAB  D   123 visits   325 ms/gen   cache 0/124   F8 prefetch True 123/123   errors 0
+41.0 fps   p95 40.3 ms   max 232.9 ms   RAM 157/183 MiB   GDI 21   export 0 ms
+477 suspect=8 DEBUG LAB  D   124 visits   325 ms/gen   cache 0/125   F8 prefetch True 123/123   errors 0
+41.0 fps   p95 40.3 ms   max 232.9 ms   RAM 150/183 MiB   GDI 21   export 0 ms
+478 suspect=8 DEBUG LAB  D   124 visits   325 ms/gen   cache 0/125   F8 prefetch True 123/123   errors 0
+41.0 fps   p95 40.2 ms   max 232.9 ms   RAM 150/183 MiB   GDI 21   export 0 ms
+479 suspect=8 DEBUG LAB  D   124 visits   325 ms/gen   cache 0/125   F8 prefetch True 123/123   errors 0
+41.0 fps   p95 40.2 ms   max 232.9 ms   RAM 150/183 MiB   GDI 21   export 0 ms
+480 suspect=8 DEBUG LAB  D   124 visits   325 ms/gen   cache 0/125   F8 prefetch True 124/124   errors 0
+41.0 fps   p95 40.2 ms   max 232.9 ms   RAM 158/183 MiB   GDI 21   export 0 ms
+481 suspect=8 DEBUG LAB  D   125 visits   323 ms/gen   cache 0/126   F8 prefetch True 124/124   errors 0
+41.0 fps   p95 40.2 ms   max 232.9 ms   RAM 147/183 MiB   GDI 21   export 0 ms
+482 suspect=8 DEBUG LAB  D   125 visits   323 ms/gen   cache 0/126   F8 prefetch True 124/124   errors 0
+41.1 fps   p95 40.2 ms   max 232.9 ms   RAM 147/183 MiB   GDI 21   export 0 ms
+483 suspect=8 DEBUG LAB  D   125 visits   323 ms/gen   cache 0/126   F8 prefetch True 124/124   errors 0
+41.0 fps   p95 40.2 ms   max 232.9 ms   RAM 146/183 MiB   GDI 21   export 0 ms
+484 suspect=8 DEBUG LAB  D   125 visits   323 ms/gen   cache 0/126   F8 prefetch True 125/125   errors 0
+41.1 fps   p95 40.2 ms   max 232.9 ms   RAM 153/183 MiB   GDI 21   export 0 ms
+485 suspect=8 DEBUG LAB  D   126 visits   323 ms/gen   cache 0/127   F8 prefetch True 125/125   errors 0
+41.0 fps   p95 40.2 ms   max 232.9 ms   RAM 159/183 MiB   GDI 21   export 0 ms
+486 suspect=8 DEBUG LAB  D   126 visits   326 ms/gen   cache 0/127   F8 prefetch True 125/125   errors 0
+41.0 fps   p95 40.2 ms   max 232.9 ms   RAM 151/183 MiB   GDI 21   export 0 ms
+487 suspect=8 DEBUG LAB  D   126 visits   326 ms/gen   cache 0/127   F8 prefetch True 125/125   errors 0
+41.0 fps   p95 40.3 ms   max 232.9 ms   RAM 151/183 MiB   GDI 21   export 0 ms
+488 suspect=8 DEBUG LAB  D   126 visits   326 ms/gen   cache 0/127   F8 prefetch True 126/126   errors 0
+41.0 fps   p95 40.2 ms   max 232.9 ms   RAM 162/183 MiB   GDI 21   export 0 ms
+489 suspect=8 DEBUG LAB  D   127 visits   325 ms/gen   cache 0/128   F8 prefetch True 126/126   errors 0
+41.0 fps   p95 40.2 ms   max 232.9 ms   RAM 156/183 MiB   GDI 21   export 0 ms
+490 suspect=8 DEBUG LAB  D   127 visits   325 ms/gen   cache 0/128   F8 prefetch True 126/126   errors 0
+41.1 fps   p95 40.2 ms   max 232.9 ms   RAM 156/183 MiB   GDI 21   export 0 ms
+491 suspect=8 DEBUG LAB  D   127 visits   325 ms/gen   cache 0/128   F8 prefetch True 126/126   errors 0
+41.0 fps   p95 40.2 ms   max 232.9 ms   RAM 156/183 MiB   GDI 21   export 0 ms
+492 suspect=8 DEBUG LAB  D   127 visits   325 ms/gen   cache 0/128   F8 prefetch True 127/127   errors 0
+41.0 fps   p95 40.2 ms   max 232.9 ms   RAM 163/183 MiB   GDI 21   export 0 ms
+493 suspect=8 DEBUG LAB  D   128 visits   327 ms/gen   cache 0/129   F8 prefetch True 127/127   errors 0
+41.0 fps   p95 40.3 ms   max 232.9 ms   RAM 150/183 MiB   GDI 21   export 0 ms
+494 suspect=8 DEBUG LAB  D   128 visits   327 ms/gen   cache 0/129   F8 prefetch True 127/127   errors 0
+41.0 fps   p95 40.2 ms   max 232.9 ms   RAM 150/183 MiB   GDI 21   export 0 ms
+495 suspect=8 DEBUG LAB  D   128 visits   327 ms/gen   cache 0/129   F8 prefetch True 127/127   errors 0
+41.0 fps   p95 40.2 ms   max 232.9 ms   RAM 150/183 MiB   GDI 21   export 0 ms
+496 suspect=8 DEBUG LAB  D   128 visits   327 ms/gen   cache 0/129   F8 prefetch True 128/128   errors 0
+41.1 fps   p95 40.2 ms   max 232.9 ms   RAM 160/183 MiB   GDI 21   export 0 ms
+497 suspect=8 DEBUG LAB  D   129 visits   326 ms/gen   cache 0/130   F8 prefetch True 128/128   errors 0
+41.1 fps   p95 40.2 ms   max 232.9 ms   RAM 153/183 MiB   GDI 21   export 0 ms
+498 suspect=8 DEBUG LAB  D   129 visits   326 ms/gen   cache 0/130   F8 prefetch True 128/128   errors 0
+41.1 fps   p95 40.2 ms   max 232.9 ms   RAM 153/183 MiB   GDI 21   export 0 ms
+499 suspect=8 DEBUG LAB  D   129 visits   326 ms/gen   cache 0/130   F8 prefetch True 128/128   errors 0
+41.1 fps   p95 40.2 ms   max 232.9 ms   RAM 153/183 MiB   GDI 21   export 0 ms
+500 suspect=8 DEBUG LAB  D   130 visits   326 ms/gen   cache 0/131   F8 prefetch True 129/129   errors 0
+41.1 fps   p95 40.2 ms   max 232.9 ms   RAM 153/183 MiB   GDI 21   export 0 ms
+501 suspect=8 DEBUG LAB  D   130 visits   326 ms/gen   cache 0/131   F8 prefetch True 129/129   errors 0
+41.1 fps   p95 40.2 ms   max 232.9 ms   RAM 154/183 MiB   GDI 21   export 0 ms
+502 suspect=8 DEBUG LAB  D   130 visits   326 ms/gen   cache 0/131   F8 prefetch True 129/129   errors 0
+41.1 fps   p95 40.2 ms   max 232.9 ms   RAM 154/183 MiB   GDI 21   export 0 ms
+503 suspect=8 DEBUG LAB  D   130 visits   326 ms/gen   cache 0/131   F8 prefetch True 130/130   errors 0
+41.1 fps   p95 40.2 ms   max 232.9 ms   RAM 165/183 MiB   GDI 21   export 0 ms
+504 suspect=8 DEBUG LAB  D   131 visits   326 ms/gen   cache 0/132   F8 prefetch True 130/130   errors 0
+41.0 fps   p95 40.2 ms   max 232.9 ms   RAM 155/183 MiB   GDI 21   export 0 ms
+505 suspect=8 DEBUG LAB  D   131 visits   325 ms/gen   cache 0/132   F8 prefetch True 130/130   errors 0
+41.1 fps   p95 40.2 ms   max 232.9 ms   RAM 155/183 MiB   GDI 21   export 0 ms
+506 suspect=8 DEBUG LAB  D   131 visits   325 ms/gen   cache 0/132   F8 prefetch True 130/130   errors 0
+41.1 fps   p95 40.2 ms   max 232.9 ms   RAM 155/183 MiB   GDI 21   export 0 ms
+507 suspect=8 DEBUG LAB  D   131 visits   325 ms/gen   cache 0/132   F8 prefetch True 131/131   errors 0
+41.1 fps   p95 40.2 ms   max 232.9 ms   RAM 163/183 MiB   GDI 21   export 0 ms
+508 suspect=8 DEBUG LAB  D   132 visits   324 ms/gen   cache 0/133   F8 prefetch True 131/131   errors 0
+41.0 fps   p95 40.2 ms   max 232.9 ms   RAM 150/183 MiB   GDI 21   export 0 ms
+509 suspect=8 DEBUG LAB  D   132 visits   324 ms/gen   cache 0/133   F8 prefetch True 131/131   errors 0
+41.1 fps   p95 40.2 ms   max 232.9 ms   RAM 150/183 MiB   GDI 21   export 0 ms
+510 suspect=8 DEBUG LAB  D   132 visits   324 ms/gen   cache 0/133   F8 prefetch True 131/131   errors 0
+41.0 fps   p95 40.2 ms   max 232.9 ms   RAM 150/183 MiB   GDI 21   export 0 ms
+511 suspect=8 DEBUG LAB  D   132 visits   324 ms/gen   cache 0/133   F8 prefetch True 132/132   errors 0
+41.0 fps   p95 40.3 ms   max 232.9 ms   RAM 155/183 MiB   GDI 21   export 0 ms
+512 suspect=8 DEBUG LAB  D   133 visits   324 ms/gen   cache 0/134   F8 prefetch True 132/132   errors 0
+41.0 fps   p95 40.3 ms   max 232.9 ms   RAM 145/183 MiB   GDI 21   export 0 ms
+513 suspect=8 DEBUG LAB  D   133 visits   324 ms/gen   cache 0/134   F8 prefetch True 132/132   errors 0
+41.0 fps   p95 40.3 ms   max 232.9 ms   RAM 145/183 MiB   GDI 21   export 0 ms
+514 suspect=8 DEBUG LAB  D   133 visits   324 ms/gen   cache 0/134   F8 prefetch True 132/132   errors 0
+41.0 fps   p95 40.3 ms   max 232.9 ms   RAM 145/183 MiB   GDI 21   export 0 ms
+515 suspect=8 DEBUG LAB  D   133 visits   324 ms/gen   cache 0/134   F8 prefetch True 133/133   errors 0
+41.0 fps   p95 40.3 ms   max 232.9 ms   RAM 152/183 MiB   GDI 21   export 0 ms
+516 suspect=8 DEBUG LAB  D   134 visits   323 ms/gen   cache 0/135   F8 prefetch True 133/133   errors 0
+41.0 fps   p95 40.3 ms   max 232.9 ms   RAM 146/183 MiB   GDI 21   export 0 ms
+517 suspect=8 DEBUG LAB  D   134 visits   323 ms/gen   cache 0/135   F8 prefetch True 133/133   errors 0
+41.0 fps   p95 40.3 ms   max 232.9 ms   RAM 146/183 MiB   GDI 21   export 0 ms
+518 suspect=8 DEBUG LAB  D   134 visits   323 ms/gen   cache 0/135   F8 prefetch True 133/133   errors 0
+41.0 fps   p95 40.3 ms   max 232.9 ms   RAM 146/183 MiB   GDI 21   export 0 ms
+519 suspect=8 DEBUG LAB  D   134 visits   323 ms/gen   cache 0/135   F8 prefetch True 134/134   errors 0
+41.0 fps   p95 40.2 ms   max 232.9 ms   RAM 152/183 MiB   GDI 21   export 0 ms
+520 suspect=8 DEBUG LAB  D   135 visits   322 ms/gen   cache 0/136   F8 prefetch True 134/134   errors 0
+41.0 fps   p95 40.2 ms   max 232.9 ms   RAM 142/183 MiB   GDI 21   export 0 ms
+521 suspect=8 DEBUG LAB  D   135 visits   322 ms/gen   cache 0/136   F8 prefetch True 134/134   errors 0
+41.0 fps   p95 40.2 ms   max 232.9 ms   RAM 142/183 MiB   GDI 21   export 0 ms
+522 suspect=8 DEBUG LAB  D   135 visits   322 ms/gen   cache 0/136   F8 prefetch True 134/134   errors 0
+41.0 fps   p95 40.2 ms   max 232.9 ms   RAM 142/183 MiB   GDI 21   export 0 ms
+523 suspect=8 DEBUG LAB  D   135 visits   322 ms/gen   cache 0/136   F8 prefetch True 135/135   errors 0
+41.0 fps   p95 40.3 ms   max 232.9 ms   RAM 149/183 MiB   GDI 21   export 0 ms
+524 suspect=8 DEBUG LAB  D   136 visits   322 ms/gen   cache 0/137   F8 prefetch True 135/135   errors 0
+41.0 fps   p95 40.3 ms   max 232.9 ms   RAM 145/183 MiB   GDI 21   export 0 ms
+525 suspect=8 DEBUG LAB  D   136 visits   322 ms/gen   cache 0/137   F8 prefetch True 135/135   errors 0
+41.0 fps   p95 40.3 ms   max 232.9 ms   RAM 145/183 MiB   GDI 21   export 0 ms
+526 suspect=8 DEBUG LAB  D   136 visits   322 ms/gen   cache 0/137   F8 prefetch True 135/135   errors 0
+41.0 fps   p95 40.3 ms   max 232.9 ms   RAM 145/183 MiB   GDI 21   export 0 ms
+527 suspect=8 DEBUG LAB  D   137 visits   322 ms/gen   cache 0/137   F8 prefetch True 136/136   errors 0
+41.0 fps   p95 40.4 ms   max 232.9 ms   RAM 144/183 MiB   GDI 21   export 0 ms
+528 suspect=8 DEBUG LAB  D   137 visits   322 ms/gen   cache 0/138   F8 prefetch True 136/136   errors 0
+41.0 fps   p95 40.4 ms   max 232.9 ms   RAM 153/183 MiB   GDI 21   export 0 ms
+529 suspect=8 DEBUG LAB  D   137 visits   322 ms/gen   cache 0/138   F8 prefetch True 136/136   errors 0
+41.0 fps   p95 40.4 ms   max 232.9 ms   RAM 153/183 MiB   GDI 21   export 0 ms
+530 suspect=8 DEBUG LAB  D   137 visits   322 ms/gen   cache 0/138   F8 prefetch True 136/136   errors 0
+41.0 fps   p95 40.4 ms   max 232.9 ms   RAM 153/183 MiB   GDI 21   export 0 ms
+531 suspect=8 DEBUG LAB  D   138 visits   322 ms/gen   cache 0/139   F8 prefetch True 137/137   errors 0
+41.0 fps   p95 40.4 ms   max 232.9 ms   RAM 153/183 MiB   GDI 21   export 0 ms
+532 suspect=8 DEBUG LAB  D   138 visits   324 ms/gen   cache 0/139   F8 prefetch True 137/137   errors 0
+40.9 fps   p95 40.4 ms   max 232.9 ms   RAM 156/183 MiB   GDI 21   export 0 ms
+533 suspect=8 DEBUG LAB  D   138 visits   324 ms/gen   cache 0/139   F8 prefetch True 137/137   errors 0
+40.9 fps   p95 40.4 ms   max 232.9 ms   RAM 156/183 MiB   GDI 21   export 0 ms
+534 suspect=8 DEBUG LAB  D   138 visits   324 ms/gen   cache 0/139   F8 prefetch True 138/138   errors 0
+40.9 fps   p95 40.4 ms   max 232.9 ms   RAM 167/183 MiB   GDI 21   export 0 ms
+535 suspect=8 DEBUG LAB  D   139 visits   323 ms/gen   cache 0/140   F8 prefetch True 138/138   errors 0
+40.9 fps   p95 40.4 ms   max 232.9 ms   RAM 156/183 MiB   GDI 21   export 0 ms
+536 suspect=8 DEBUG LAB  D   139 visits   323 ms/gen   cache 0/140   F8 prefetch True 138/138   errors 0
+40.9 fps   p95 40.4 ms   max 232.9 ms   RAM 156/183 MiB   GDI 21   export 0 ms
+537 suspect=8 DEBUG LAB  D   139 visits   323 ms/gen   cache 0/140   F8 prefetch True 138/138   errors 0
+40.9 fps   p95 40.4 ms   max 232.9 ms   RAM 156/183 MiB   GDI 21   export 0 ms
+538 suspect=8 DEBUG LAB  D   139 visits   323 ms/gen   cache 0/140   F8 prefetch True 139/139   errors 0
+40.9 fps   p95 40.4 ms   max 232.9 ms   RAM 161/183 MiB   GDI 21   export 0 ms
+539 suspect=8 DEBUG LAB  D   140 visits   323 ms/gen   cache 0/141   F8 prefetch True 139/139   errors 0
+40.9 fps   p95 40.5 ms   max 232.9 ms   RAM 151/183 MiB   GDI 21   export 0 ms
+540 suspect=8 DEBUG LAB  D   140 visits   323 ms/gen   cache 0/141   F8 prefetch True 139/139   errors 0
+40.9 fps   p95 40.5 ms   max 232.9 ms   RAM 151/183 MiB   GDI 21   export 0 ms
+541 suspect=8 DEBUG LAB  D   140 visits   323 ms/gen   cache 0/141   F8 prefetch True 139/139   errors 0
+40.9 fps   p95 40.5 ms   max 232.9 ms   RAM 151/183 MiB   GDI 21   export 0 ms
+542 suspect=8 DEBUG LAB  D   140 visits   323 ms/gen   cache 0/141   F8 prefetch True 140/140   errors 0
+40.9 fps   p95 40.5 ms   max 232.9 ms   RAM 159/183 MiB   GDI 21   export 0 ms
+543 suspect=8 DEBUG LAB  D   141 visits   321 ms/gen   cache 0/142   F8 prefetch True 140/140   errors 0
+40.9 fps   p95 40.5 ms   max 232.9 ms   RAM 148/183 MiB   GDI 21   export 0 ms
+544 suspect=8 DEBUG LAB  D   141 visits   321 ms/gen   cache 0/142   F8 prefetch True 140/140   errors 0
+40.9 fps   p95 40.5 ms   max 232.9 ms   RAM 148/183 MiB   GDI 21   export 0 ms
+545 suspect=8 DEBUG LAB  D   141 visits   321 ms/gen   cache 0/142   F8 prefetch True 140/140   errors 0
+40.9 fps   p95 40.5 ms   max 232.9 ms   RAM 148/183 MiB   GDI 21   export 0 ms
+546 suspect=8 DEBUG LAB  D   141 visits   321 ms/gen   cache 0/142   F8 prefetch True 141/141   errors 0
+40.9 fps   p95 40.6 ms   max 232.9 ms   RAM 153/183 MiB   GDI 21   export 0 ms
+547 suspect=8 DEBUG LAB  D   142 visits   321 ms/gen   cache 0/143   F8 prefetch True 141/141   errors 0
+40.9 fps   p95 40.6 ms   max 232.9 ms   RAM 143/183 MiB   GDI 21   export 0 ms
+548 suspect=8 DEBUG LAB  D   142 visits   321 ms/gen   cache 0/143   F8 prefetch True 141/141   errors 0
+40.9 fps   p95 40.6 ms   max 232.9 ms   RAM 143/183 MiB   GDI 21   export 0 ms
+549 suspect=8 DEBUG LAB  D   142 visits   321 ms/gen   cache 0/143   F8 prefetch True 141/141   errors 0
+40.9 fps   p95 40.5 ms   max 232.9 ms   RAM 143/183 MiB   GDI 21   export 0 ms
+550 suspect=8 DEBUG LAB  D   142 visits   321 ms/gen   cache 0/143   F8 prefetch True 142/142   errors 0
+40.9 fps   p95 40.5 ms   max 232.9 ms   RAM 151/183 MiB   GDI 21   export 0 ms
+551 suspect=8 DEBUG LAB  D   143 visits   320 ms/gen   cache 0/144   F8 prefetch True 142/142   errors 0
+40.9 fps   p95 40.5 ms   max 232.9 ms   RAM 142/183 MiB   GDI 21   export 0 ms
+552 suspect=8 DEBUG LAB  D   143 visits   320 ms/gen   cache 0/144   F8 prefetch True 142/142   errors 0
+40.9 fps   p95 40.5 ms   max 232.9 ms   RAM 142/183 MiB   GDI 21   export 0 ms
+553 suspect=8 DEBUG LAB  D   143 visits   320 ms/gen   cache 0/144   F8 prefetch True 142/142   errors 0
+40.9 fps   p95 40.5 ms   max 232.9 ms   RAM 142/183 MiB   GDI 21   export 0 ms
+554 suspect=8 DEBUG LAB  D   143 visits   320 ms/gen   cache 0/144   F8 prefetch True 143/143   errors 0
+40.9 fps   p95 40.6 ms   max 232.9 ms   RAM 149/183 MiB   GDI 21   export 0 ms
+555 suspect=8 DEBUG LAB  D   144 visits   320 ms/gen   cache 0/145   F8 prefetch True 143/143   errors 0
+40.8 fps   p95 40.6 ms   max 232.9 ms   RAM 147/183 MiB   GDI 21   export 0 ms
+556 suspect=8 DEBUG LAB  D   144 visits   320 ms/gen   cache 0/145   F8 prefetch True 143/143   errors 0
+40.8 fps   p95 40.6 ms   max 232.9 ms   RAM 147/183 MiB   GDI 21   export 0 ms
+557 suspect=8 DEBUG LAB  D   144 visits   320 ms/gen   cache 0/145   F8 prefetch True 143/143   errors 0
+40.8 fps   p95 40.6 ms   max 232.9 ms   RAM 147/183 MiB   GDI 21   export 0 ms
+558 suspect=8 DEBUG LAB  D   145 visits   320 ms/gen   cache 0/145   F8 prefetch True 144/144   errors 0
+40.9 fps   p95 40.5 ms   max 232.9 ms   RAM 146/183 MiB   GDI 21   export 0 ms
+559 suspect=8 DEBUG LAB  D   145 visits   322 ms/gen   cache 0/146   F8 prefetch True 144/144   errors 0
+40.8 fps   p95 40.6 ms   max 232.9 ms   RAM 151/183 MiB   GDI 21   export 0 ms
+560 suspect=8 DEBUG LAB  D   145 visits   322 ms/gen   cache 0/146   F8 prefetch True 144/144   errors 0
+40.8 fps   p95 40.6 ms   max 232.9 ms   RAM 151/183 MiB   GDI 21   export 0 ms
+561 suspect=8 DEBUG LAB  D   145 visits   322 ms/gen   cache 0/146   F8 prefetch True 144/144   errors 0
+40.9 fps   p95 40.5 ms   max 232.9 ms   RAM 151/183 MiB   GDI 21   export 0 ms
+562 suspect=8 DEBUG LAB  D   146 visits   322 ms/gen   cache 0/147   F8 prefetch True 145/145   errors 0
+40.8 fps   p95 40.5 ms   max 232.9 ms   RAM 156/183 MiB   GDI 21   export 0 ms
+563 suspect=8 DEBUG LAB  D   146 visits   323 ms/gen   cache 0/147   F8 prefetch True 145/145   errors 0
+40.9 fps   p95 40.5 ms   max 232.9 ms   RAM 160/183 MiB   GDI 21   export 0 ms
+564 suspect=8 DEBUG LAB  D   146 visits   323 ms/gen   cache 0/147   F8 prefetch True 145/145   errors 0
+40.9 fps   p95 40.5 ms   max 232.9 ms   RAM 160/183 MiB   GDI 21   export 0 ms
+565 suspect=8 DEBUG LAB  D   146 visits   323 ms/gen   cache 0/147   F8 prefetch True 146/146   errors 0
+40.9 fps   p95 40.5 ms   max 232.9 ms   RAM 170/183 MiB   GDI 21   export 0 ms
+566 suspect=8 DEBUG LAB  D   147 visits   323 ms/gen   cache 0/148   F8 prefetch True 146/146   errors 0
+40.9 fps   p95 40.5 ms   max 232.9 ms   RAM 172/183 MiB   GDI 21   export 0 ms
+567 suspect=8 DEBUG LAB  D   147 visits   324 ms/gen   cache 0/148   F8 prefetch True 146/146   errors 0
+40.9 fps   p95 40.5 ms   max 232.9 ms   RAM 162/183 MiB   GDI 21   export 0 ms
+568 suspect=8 DEBUG LAB  D   147 visits   324 ms/gen   cache 0/148   F8 prefetch True 146/146   errors 0
+40.9 fps   p95 40.5 ms   max 232.9 ms   RAM 162/183 MiB   GDI 21   export 0 ms
+569 suspect=8 DEBUG LAB  D   147 visits   324 ms/gen   cache 0/148   F8 prefetch True 147/147   errors 0
+40.9 fps   p95 40.5 ms   max 232.9 ms   RAM 173/184 MiB   GDI 21   export 0 ms
+570 suspect=8 DEBUG LAB  D   148 visits   324 ms/gen   cache 0/149   F8 prefetch True 147/147   errors 0
+40.9 fps   p95 40.5 ms   max 232.9 ms   RAM 167/187 MiB   GDI 21   export 0 ms
+571 suspect=8 DEBUG LAB  D   148 visits   324 ms/gen   cache 0/149   F8 prefetch True 147/147   errors 0
+41.0 fps   p95 40.4 ms   max 232.9 ms   RAM 167/187 MiB   GDI 21   export 0 ms
+572 suspect=8 DEBUG LAB  D   148 visits   324 ms/gen   cache 0/149   F8 prefetch True 147/147   errors 0
+41.0 fps   p95 40.4 ms   max 232.9 ms   RAM 167/187 MiB   GDI 21   export 0 ms
+573 suspect=8 DEBUG LAB  D   148 visits   324 ms/gen   cache 0/149   F8 prefetch True 148/148   errors 0
+41.0 fps   p95 40.4 ms   max 232.9 ms   RAM 177/189 MiB   GDI 21   export 0 ms
+574 suspect=8 DEBUG LAB  D   149 visits   324 ms/gen   cache 0/150   F8 prefetch True 148/148   errors 0
+41.0 fps   p95 40.4 ms   max 232.9 ms   RAM 164/189 MiB   GDI 21   export 0 ms
+575 suspect=8 DEBUG LAB  D   149 visits   324 ms/gen   cache 0/150   F8 prefetch True 148/148   errors 0
+41.1 fps   p95 40.4 ms   max 232.9 ms   RAM 164/189 MiB   GDI 21   export 0 ms
+576 suspect=8 DEBUG LAB  D   149 visits   324 ms/gen   cache 0/150   F8 prefetch True 148/148   errors 0
+41.1 fps   p95 40.4 ms   max 232.9 ms   RAM 164/189 MiB   GDI 21   export 0 ms
+577 suspect=8 DEBUG LAB  D   149 visits   324 ms/gen   cache 0/150   F8 prefetch True 149/149   errors 0
+41.1 fps   p95 40.3 ms   max 232.9 ms   RAM 171/189 MiB   GDI 21   export 0 ms
+578 suspect=8 DEBUG LAB  D   150 visits   322 ms/gen   cache 0/151   F8 prefetch True 149/149   errors 0
+41.1 fps   p95 40.3 ms   max 232.9 ms   RAM 155/189 MiB   GDI 21   export 0 ms
+579 suspect=8 DEBUG LAB  D   150 visits   322 ms/gen   cache 0/151   F8 prefetch True 149/149   errors 0
+41.1 fps   p95 40.3 ms   max 232.9 ms   RAM 155/189 MiB   GDI 21   export 0 ms
+580 suspect=8 DEBUG LAB  D   150 visits   322 ms/gen   cache 0/151   F8 prefetch True 149/149   errors 0
+41.2 fps   p95 40.2 ms   max 232.9 ms   RAM 155/189 MiB   GDI 21   export 0 ms
+581 suspect=8 DEBUG LAB  D   150 visits   322 ms/gen   cache 0/151   F8 prefetch True 150/150   errors 0
+41.2 fps   p95 40.2 ms   max 232.9 ms   RAM 161/189 MiB   GDI 21   export 0 ms
+582 suspect=8 DEBUG LAB  D   151 visits   321 ms/gen   cache 0/152   F8 prefetch True 150/150   errors 0
+41.2 fps   p95 40.2 ms   max 232.9 ms   RAM 152/189 MiB   GDI 21   export 0 ms
+583 suspect=8 DEBUG LAB  D   151 visits   321 ms/gen   cache 0/152   F8 prefetch True 150/150   errors 0
+41.3 fps   p95 40.2 ms   max 232.9 ms   RAM 152/189 MiB   GDI 21   export 0 ms
+584 suspect=8 DEBUG LAB  D   151 visits   321 ms/gen   cache 0/152   F8 prefetch True 150/150   errors 0
+41.3 fps   p95 40.2 ms   max 232.9 ms   RAM 152/189 MiB   GDI 21   export 0 ms
+585 suspect=8 DEBUG LAB  D   152 visits   321 ms/gen   cache 0/152   F8 prefetch True 151/151   errors 0
+41.3 fps   p95 40.1 ms   max 232.9 ms   RAM 151/189 MiB   GDI 21   export 0 ms
+586 suspect=8 DEBUG LAB  D   152 visits   320 ms/gen   cache 0/153   F8 prefetch True 151/151   errors 0
+41.3 fps   p95 40.1 ms   max 232.9 ms   RAM 153/189 MiB   GDI 21   export 0 ms
+587 suspect=8 DEBUG LAB  D   152 visits   320 ms/gen   cache 0/153   F8 prefetch True 151/151   errors 0
+41.3 fps   p95 40.0 ms   max 232.9 ms   RAM 153/189 MiB   GDI 21   export 0 ms
+588 suspect=8 DEBUG LAB  D   152 visits   320 ms/gen   cache 0/153   F8 prefetch True 151/151   errors 0
+41.4 fps   p95 40.0 ms   max 232.9 ms   RAM 154/189 MiB   GDI 21   export 0 ms
+589 suspect=8 DEBUG LAB  D   153 visits   319 ms/gen   cache 0/154   F8 prefetch True 152/152   errors 0
+41.4 fps   p95 40.0 ms   max 232.9 ms   RAM 150/189 MiB   GDI 21   export 0 ms
+590 suspect=8 DEBUG LAB  D   153 visits   319 ms/gen   cache 0/154   F8 prefetch True 152/152   errors 0
+41.4 fps   p95 40.0 ms   max 232.9 ms   RAM 150/189 MiB   GDI 21   export 0 ms
+591 suspect=8 DEBUG LAB  D   153 visits   319 ms/gen   cache 0/154   F8 prefetch True 152/152   errors 0
+41.4 fps   p95 40.0 ms   max 232.9 ms   RAM 150/189 MiB   GDI 21   export 0 ms
+592 suspect=8 DEBUG LAB  D   153 visits   319 ms/gen   cache 0/154   F8 prefetch True 153/153   errors 0
+41.5 fps   p95 39.9 ms   max 232.9 ms   RAM 156/189 MiB   GDI 21   export 0 ms
+593 suspect=8 DEBUG LAB  D   154 visits   318 ms/gen   cache 0/155   F8 prefetch True 153/153   errors 0
+41.5 fps   p95 39.9 ms   max 232.9 ms   RAM 147/189 MiB   GDI 21   export 0 ms
+594 suspect=8 DEBUG LAB  D   154 visits   318 ms/gen   cache 0/155   F8 prefetch True 153/153   errors 0
+41.5 fps   p95 39.9 ms   max 232.9 ms   RAM 144/189 MiB   GDI 21   export 0 ms
+595 suspect=8 DEBUG LAB  D   154 visits   318 ms/gen   cache 0/155   F8 prefetch True 153/153   errors 0
+41.5 fps   p95 39.9 ms   max 232.9 ms   RAM 144/189 MiB   GDI 21   export 0 ms
+596 suspect=8 DEBUG LAB  D   154 visits   318 ms/gen   cache 0/155   F8 prefetch True 154/154   errors 0
+41.6 fps   p95 39.9 ms   max 232.9 ms   RAM 153/189 MiB   GDI 21   export 0 ms
+597 suspect=8 DEBUG LAB  D   155 visits   318 ms/gen   cache 0/156   F8 prefetch True 154/154   errors 0
+41.6 fps   p95 39.9 ms   max 232.9 ms   RAM 152/189 MiB   GDI 21   export 0 ms
+598 suspect=8 DEBUG LAB  D   155 visits   318 ms/gen   cache 0/156   F8 prefetch True 154/154   errors 0
+41.6 fps   p95 39.9 ms   max 232.9 ms   RAM 152/189 MiB   GDI 21   export 0 ms
+599 suspect=8 DEBUG LAB  D   155 visits   318 ms/gen   cache 0/156   F8 prefetch True 154/154   errors 0
+41.6 fps   p95 39.9 ms   max 232.9 ms   RAM 152/189 MiB   GDI 21   export 0 ms
+600 suspect=8 DEBUG LAB  D   155 visits   318 ms/gen   cache 0/156   F8 prefetch True 155/155   errors 0
+41.7 fps   p95 39.8 ms   max 232.9 ms   RAM 163/189 MiB   GDI 21   export 0 ms

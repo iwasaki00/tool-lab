@@ -5,7 +5,7 @@
 |対象|状態|判断範囲|
 |---|---|---|
 |ローカル開発|COMPLETE|既存の制作・鑑賞・動画・ゲームを保守対象として確定。大規模追加は停止|
-|自動検証|CONDITIONAL|代表操作と障害模擬に限定。旧版の負荷試験を継承。配布物の最終照合記録は開発側の evidence10/verification.md|
+|自動検証|CONDITIONAL|代表操作と障害模擬に限定。旧版の負荷試験を継承。配布物の最終照合記録は開発側の evidence/v1.0/verification.md|
 |ユーザー実機受入|PENDING|[実機・受入手順](docs/iphone.md)。実写真、動画の滑らかさ、遊びやすさも確認対象|
 |第三者配布・公開|NOT READY|[依存と素材](docs/licenses.md)の再配布条件・特許等の確認待ち。外部公開なし|
 
@@ -28,4 +28,4 @@
 
 ## 配布と再確認
 
-Windows x64、.NET Framework 4.8。dist/PhotoMosaicLab-1.0.0-win-x64.zip 全体を展開して「起動.cmd」、サンプル鑑賞は「Webビューアー起動.cmd」。FFmpegとffprobeは別途用意。開発用の FinalCheck.cs、final-*.cjs は旧データ、ローカルの試験素材やブラウザ環境を必要とする。通常の起動では使わない。旧版ZIP・作業動画はローカル保管。Git取得だけでは付属しない。
+Windows x64、.NET Framework 4.8。dist/PhotoMosaicLab-1.0.0-win-x64.zip 全体を展開して「起動.cmd」、サンプル鑑賞は「Webビューアー起動.cmd」。FFmpegとffprobeは別途用意。開発用の src/FinalCheck.cs、tests/final-*.cjs は旧データ、ローカルの試験素材やブラウザ環境を必要とする。通常の起動では使わない。旧版ZIP・作業動画はローカル保管。Git取得だけでは付属しない。

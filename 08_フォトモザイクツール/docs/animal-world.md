@@ -1,6 +1,6 @@
 # ANIMAL WORLD　実写真デモ
 
-PHOTO MOSAIC LAB v1.0.0 のローカル鑑賞用です。起動ファイルはプロジェクト直下にあります。
+v1.1.2 の現行目録は metadata/manifest.json と manifest.csv（270枚）。旧出典は manifest-1000.json と manifest-1000.csv。写真図鑑は現行版、比較結果と独立したWeb世界は過去の記録です。旧版用の再生成スクリプトは1,000枚が前提です。写真の自動取得はしません。以下は過去の PHOTO MOSAIC LAB v1.0.0 のローカル鑑賞用です。起動ファイルはプロジェクト直下にあります。
 
 |ダブルクリック|動作|
 |---|---|
