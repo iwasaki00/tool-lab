@@ -64,7 +64,7 @@ partial class MainWindow {
                     pool.Add(choice);
                 }
                 var options=Option7.Rank(pool,(int)tolerance7.Value,(int)minimum7.Value);
-                using(var f=new Form{Text="条件を満たす最良案（現在を含む5候補）",Width=860,Height=310,Font=Font,StartPosition=FormStartPosition.CenterParent}){
+                using(var f=new LabForm{Text="条件を満たす最良案（現在を含む5候補）",Width=860,Height=310,Font=Font,StartPosition=FormStartPosition.CenterParent}){
                     var list=new ListBox{Dock=DockStyle.Fill,HorizontalScrollbar=true,ItemHeight=26};
                     list.Items.AddRange(options);list.SelectedIndex=0;
                     var header=LabelOf(pool[0].ToString());header.Dock=DockStyle.Top;

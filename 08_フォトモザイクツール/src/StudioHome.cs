@@ -10,7 +10,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-partial class StudioHome:Form {
+partial class StudioHome:LabForm {
     static readonly Color Ink=Color.FromArgb(23,44,59),Teal=Color.FromArgb(0,111,107);
     const string DemoLabel="ANIMAL WORLD   /   選定済みの動物写真";
     static readonly string Recent=Path.Combine(LiveEngine.Home,"folders.txt");
@@ -51,7 +51,7 @@ partial class StudioHome:Form {
             scaleFactor=simulated>0?simulated:g.DpiX/96f;
             fontFactor=simulated>0?simulated*96/g.DpiX:1;
         }
-        Text="PHOTO MOSAIC LAB   /   v1.1.2   REALTIME MOSAIC STUDIO";
+        Text="PHOTO MOSAIC LAB   /   v1.1.3   FINAL RELEASE";
         Font=new Font("Yu Gothic UI",11*fontFactor);BackColor=Color.FromArgb(244,247,247);ForeColor=Ink;
         StartPosition=FormStartPosition.CenterScreen;var work=Screen.FromControl(this).WorkingArea;
         MinimumSize=new Size(Math.Min(650,work.Width),Math.Min(460,work.Height));
@@ -65,7 +65,7 @@ partial class StudioHome:Form {
         var heading=new Panel{Dock=DockStyle.Fill,Margin=Padding.Empty};
         titleLabel.Font=new Font("Yu Gothic UI",23*fontFactor,FontStyle.Bold);
         heading.Controls.Add(titleLabel);
-        heading.Controls.Add(new Label{Text="PHOTO MOSAIC LAB     /     1.1.2",Dock=DockStyle.Top,
+        heading.Controls.Add(new Label{Text="PHOTO MOSAIC LAB     /     1.1.3",Dock=DockStyle.Top,
             Height=Px(26),ForeColor=Teal,Font=new Font("Yu Gothic UI",10*fontFactor)});
         row.Controls.Add(heading,0,0);
         homeButton.MinimumSize=new Size(Px(125),Px(42));
@@ -376,7 +376,7 @@ partial class StudioHome:Form {
     }
     void Export(Form owner,LiveMap m){using(var dialog=new StudioExport(engine,m))dialog.ShowDialog(owner);}
 }
-class StudioExport:Form {
+class StudioExport:LabForm {
     readonly LiveEngine engine;
     readonly LiveMap map;
     readonly ComboBox pixels=new ComboBox{Width=120,Text="128"};

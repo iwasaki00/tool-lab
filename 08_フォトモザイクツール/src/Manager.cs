@@ -17,7 +17,7 @@ partial class MainWindow {
             }
         }catch(Exception ex){MessageBox.Show(ex.Message);}
     }
-    partial class Manager:Form {
+    partial class Manager:LabForm {
         MainWindow host;
         Shelf shelf;
         public Project Edit;

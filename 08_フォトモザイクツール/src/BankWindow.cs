@@ -18,7 +18,7 @@ partial class MainWindow {
         }catch(Exception e){MessageBox.Show(e.Message);}
         finally{Enabled=true;}
     }
-    sealed partial class BankWindow : Form {
+    sealed partial class BankWindow : LabForm {
         readonly PhotoBank bank;
         readonly TabControl tabs=new TabControl{Dock=DockStyle.Fill};
         readonly TabPage library=new TabPage("  素材バンク  "),world=new TabPage("  AUTO WORLD  "),lab=new TabPage("  分布  /  DEBUG LAB  ");
@@ -54,7 +54,7 @@ partial class MainWindow {
         }
         static int Tone(Photo p){return p.Brightness<85?0:p.Brightness<170?1:2;}
         public BankWindow(PhotoBank b){
-            bank=b;Text="PHOTO MOSAIC LAB    /    REALTIME MOSAIC STUDIO    1.1.2";
+            bank=b;Text="PHOTO MOSAIC LAB    /    REALTIME MOSAIC STUDIO    1.1.3";
             BackColor=paper;ForeColor=ink;Font=new Font("Yu Gothic UI",10);ClientSize=new Size(1260,818);
             MinimumSize=new Size(1080,710);StartPosition=FormStartPosition.CenterScreen;AllowDrop=true;
             var logo=LabelOf("PHOTO  /  BANK     08");logo.Font=new Font("Segoe UI",13,FontStyle.Bold);logo.ForeColor=Color.Turquoise;
@@ -248,7 +248,7 @@ partial class MainWindow {
                 }finally{bank.Db.Run("COMMIT");bank.Groups();}
                 progress(list.Length+" 種の設定を保存",100);
             });
-            if(action==4)Guard6(()=>{using(var f=new Form{Width=860,Height=500,Text="許可取消の影響　既存の出力は削除されません"}){var a=TextArea();a.Dock=DockStyle.Fill;a.Text=BankAdmin.History(bank,list);f.Controls.Add(a);f.ShowDialog(this);}});
+            if(action==4)Guard6(()=>{using(var f=new LabForm{Width=860,Height=500,Text="許可取消の影響　既存の出力は削除されません"}){var a=TextArea();a.Dock=DockStyle.Fill;a.Text=BankAdmin.History(bank,list);f.Controls.Add(a);f.ShowDialog(this);}});
         }
     }
 }

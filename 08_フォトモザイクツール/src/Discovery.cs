@@ -10,7 +10,7 @@ using System.Collections.Generic;
 partial class MainWindow {
     void Games9(){using(var d=new DiscoveryManager())d.ShowDialog(this);}
     void Home9(){
-        using(var f=new Form{Text="PHOTO MOSAIC LAB   /   1.1.2",Font=Font,StartPosition=FormStartPosition.CenterParent,ClientSize=new Size(590,360),BackColor=paper}){
+        using(var f=new LabForm{Text="PHOTO MOSAIC LAB   /   1.1.3",Font=Font,StartPosition=FormStartPosition.CenterParent,ClientSize=new Size(590,360),BackColor=paper}){
             var grid=new TableLayoutPanel{Dock=DockStyle.Fill,Padding=new Padding(14),ColumnCount=3,RowCount=3};
             f.Controls.Add(grid);
             string[] names={"写真を登録する","世界を作る\r\nかんたん作成","作品を編集する","世界を育てる\r\n素材バンク → MEGA","世界を鑑賞する\r\n探索して遊ぶ","ゲームを作る","動画を作る","バックアップ\r\n素材バンク → MEGA","詳細・DEBUG LAB"};
@@ -22,7 +22,7 @@ partial class MainWindow {
             f.ShowDialog(this);
         }
     }
-    internal class DiscoveryManager:Form {
+    internal class DiscoveryManager:LabForm {
         public class Question {
             public string id;public int i;public bool auto;
             public override string ToString(){return (auto?"自動":"手動")+"　"+id.Substring(0,8)+"　配置 "+(i+1);}

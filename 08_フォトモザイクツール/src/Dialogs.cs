@@ -8,7 +8,7 @@ using System.Linq;
 using System.Threading.Tasks;
 
 partial class MainWindow {
-    Form Dialog(string title){return new Form{Text=title,Font=Font,StartPosition=FormStartPosition.CenterParent,ClientSize=new Size(800,420),BackColor=paper,ForeColor=ink,Padding=new Padding(16)};}
+    Form Dialog(string title){return new LabForm{Text=title,Font=Font,StartPosition=FormStartPosition.CenterParent,ClientSize=new Size(800,420),BackColor=paper,ForeColor=ink,Padding=new Padding(16)};}
     TextBox Info(string text){return new TextBox{ReadOnly=true,Text=text,Dock=DockStyle.Fill,Multiline=true,ScrollBars=ScrollBars.Vertical,BackColor=Color.White,BorderStyle=BorderStyle.None};}
     void ShowText(string title,string text){using(var f=Dialog(title)){f.Controls.Add(Info(text));f.ShowDialog(this);}}
     void Detail(Photo a){

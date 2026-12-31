@@ -2,7 +2,7 @@ param([switch]$CompileOnly,[switch]$Trial,[switch]$CheckCinema)
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 $compiler = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
-$folder = 'dist\PhotoMosaicLab-1.1.2-win-x64'
+$folder = 'dist\PhotoMosaicLab-1.1.3-win-x64'
 if($Trial){$folder='lab\density112\bin'}
 if($CheckCinema){$Trial=$true;$folder='lab\density112\verify'}
 New-Item -ItemType Directory -Path $folder -Force | Out-Null
@@ -11,7 +11,7 @@ Copy-Item vendor\QRCoder* $folder -Force
 Copy-Item vendor\codecs\* $folder -Force
 $fw=Split-Path $compiler
 $symbol=if($Trial){'/define:LAB8'}else{'/define:RELEASE'}
-& $compiler $symbol /r:System.Xaml.dll /r:"$fw\netstandard.dll" /r:"$fw\WPF\PresentationCore.dll" /r:"$fw\WPF\WindowsBase.dll" /r:vendor\codecs\Magick.NET.Core.dll /r:vendor\codecs\Magick.NET-Q8-x64.dll /r:vendor\QRCoder.dll /nologo /target:winexe /platform:x64 /optimize+ /unsafe /debug- /codepage:65001 /out:"$folder\PhotoMosaicLab.exe" /r:System.Web.Extensions.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll src\*.cs
+& $compiler $symbol /r:System.Xaml.dll /r:"$fw\netstandard.dll" /r:"$fw\WPF\PresentationCore.dll" /r:"$fw\WPF\WindowsBase.dll" /r:vendor\codecs\Magick.NET.Core.dll /r:vendor\codecs\Magick.NET-Q8-x64.dll /r:vendor\QRCoder.dll /nologo /target:winexe /win32icon:assets\icons\PhotoMosaicLab.ico /resource:assets\icons\PhotoMosaicLab.ico,PhotoMosaicLab.ico /platform:x64 /optimize+ /unsafe /debug- /codepage:65001 /out:"$folder\PhotoMosaicLab.exe" /r:System.Web.Extensions.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll src\*.cs
 if ($LASTEXITCODE -ne 0) { throw 'Release build failed' }
 if($CompileOnly){return}
 $launcher = [char]0x8d77 + [string][char]0x52d5 + '.cmd'

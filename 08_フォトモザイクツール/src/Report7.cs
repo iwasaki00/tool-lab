@@ -62,7 +62,7 @@ partial class MainWindow {
             if(data!=null)Guard6(()=>ShowReport7(data,false));
         }
         void ShowReport7(Report7Data data,bool shot){
-            using(var f=new Form{Text="WORLD QUALITY REPORT   /   NETWORK",Size=new Size(1150,735),Font=Font,BackColor=paper,StartPosition=FormStartPosition.CenterParent}){
+            using(var f=new LabForm{Text="WORLD QUALITY REPORT   /   NETWORK",Size=new Size(1150,735),Font=Font,BackColor=paper,StartPosition=FormStartPosition.CenterParent}){
                 var list=new ListView{Dock=DockStyle.Fill,View=View.Details,FullRowSelect=true,HideSelection=false,MultiSelect=false};
                 foreach(var title in new[]{"作品","到達","成分","入リンク","接続先","自己参照","訪問","RMSE","SSIM","作品 ID"})list.Columns.Add(title,title=="作品 ID"?305:title=="作品"?150:80);
                 var header=TextArea();header.Dock=DockStyle.Top;header.Height=86;

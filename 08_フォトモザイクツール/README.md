@@ -1,4 +1,6 @@
-# PHOTO MOSAIC LAB v1.1.2 — HIGH DENSITY MOSAIC & STORAGE OPTIMIZATION
+# PHOTO MOSAIC LAB v1.1.3 — FINAL RELEASE
+
+専用アイコンを組み込んだ正式開発完了版です。[開発完了記録](docs/PROJECT_COMPLETION_v1.1.3.md) に検証範囲と保守方針を記載しています。
 
 標準40列、最大300列。動物サンプルは既存の270枚を使います。操作方法と上限は [簡易版ガイド](docs/realtime.md) を参照してください。
 

@@ -75,7 +75,7 @@ class WorldReview {
     }
 }
 partial class MainWindow {
-    internal class Quality6:Form {
+    internal class Quality6:LabForm {
         readonly PhotoBank bank;readonly BankWorld world;
         readonly ListView grid=new ListView{View=View.Details,Dock=DockStyle.Fill,FullRowSelect=true,MultiSelect=false,HideSelection=false};
         readonly TextBox label=new TextBox{Dock=DockStyle.Top,Height=75,Multiline=true,ReadOnly=true,BackColor=ink,ForeColor=Color.White,BorderStyle=BorderStyle.None};

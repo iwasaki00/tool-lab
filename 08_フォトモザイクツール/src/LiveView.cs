@@ -10,7 +10,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-partial class LiveView:Form {
+partial class LiveView:LabForm {
     readonly LiveEngine engine;
     readonly LiveProject project;
     Visit Here {get{return project.Visits[project.Current];}}
@@ -38,7 +38,7 @@ partial class LiveView:Form {
     public static int Gdi(){using(var p=Process.GetCurrentProcess())return GetGuiResources(p.Handle,0);}
     public LiveView(LiveEngine e,LiveFrame first,bool start){
         engine=e;project=e.P;frame=first.Copy();
-        Text="無限モザイク  /  PHOTO MOSAIC LAB  1.1.2";
+        Text="無限モザイク  /  PHOTO MOSAIC LAB  1.1.3";
         StartPosition=FormStartPosition.CenterScreen;ClientSize=new Size(1152,720);MinimumSize=new Size(740,480);
         Font=new Font("Yu Gothic UI",10);BackColor=Color.FromArgb(9,17,26);DoubleBuffered=true;KeyPreview=true;
         Controls.Add(panel);
@@ -159,7 +159,7 @@ partial class LiveView:Form {
     }
     void History(){
         Stop();
-        using(var f=new Form{Text="履歴  /  ★ お気に入りを含む   •   ダブルクリックで移動",Size=new Size(550,440),StartPosition=FormStartPosition.CenterParent,Font=Font})
+        using(var f=new LabForm{Text="履歴  /  ★ お気に入りを含む   •   ダブルクリックで移動",Size=new Size(550,440),StartPosition=FormStartPosition.CenterParent,Font=Font})
         using(var list=new ListBox{Dock=DockStyle.Fill}){
             int i=0;
             foreach(var v in project.Visits)list.Items.Add((v.Star?"★ ":"　 ")+(++i)+"    "+Path.GetFileName(engine.Source(v.Id).Path)+"    "+v.Columns+" × "+v.Rows);

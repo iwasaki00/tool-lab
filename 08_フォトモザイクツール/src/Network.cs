@@ -109,7 +109,7 @@ partial class MainWindow {
             }
         }
     }
-    class Network:Form {
+    class Network:LabForm {
         Shelf shelf;
         Placement plan;
         Atlas view;

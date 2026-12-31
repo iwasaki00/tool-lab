@@ -10,7 +10,7 @@ using System.Diagnostics;
 
 partial class MainWindow {
     void SimpleMode(){using(var w=new Simple(this))w.ShowDialog(this);}
-    sealed class Simple : Form {
+    sealed class Simple : LabForm {
         readonly string[] steps={"素材フォルダ","最初の画像","作品数と画質","自動生成","自動関連付け","結果の確認","Web 出力","鑑賞開始"};
         readonly Label[] nav=new Label[8];
         readonly Label title=LabelOf(""),message=LabelOf(""),status=LabelOf("");

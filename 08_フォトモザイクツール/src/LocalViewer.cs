@@ -173,7 +173,7 @@ partial class MainWindow {
         try{
             owner.Enabled=false;
             using(var server=await Task.Run(()=>new LocalViewer(folder)))
-            using(var window=new Form{Text=lan?"LAN 閲覧  /  iPhone Safari":"PC 内で鑑賞",ClientSize=new Size(660,530),StartPosition=FormStartPosition.CenterParent,Font=owner.Font,BackColor=paper,ForeColor=ink})
+            using(var window=new LabForm{Text=lan?"LAN 閲覧  /  iPhone Safari":"PC 内で鑑賞",ClientSize=new Size(660,530),StartPosition=FormStartPosition.CenterParent,Font=owner.Font,BackColor=paper,ForeColor=ink})
             using(var timer=new System.Windows.Forms.Timer{Interval=500}){
                 owner.Enabled=true;
                 var panel=new FlowLayoutPanel{Dock=DockStyle.Fill,Padding=new Padding(22),FlowDirection=FlowDirection.TopDown,WrapContents=false,AutoScroll=true};

@@ -18,7 +18,7 @@ partial class MainWindow {
     static void Image6(PictureBox p,Image im){var old=p.Image;p.Image=im;if(old!=null)old.Dispose();}
     static PictureBox Picture6(){return new PictureBox{BackColor=ink,SizeMode=PictureBoxSizeMode.Zoom,Dock=DockStyle.Fill};}
     internal static void Shot6(Form f,string name){using(var b=new Bitmap(f.Width,f.Height)){f.DrawToBitmap(b,new Rectangle(0,0,f.Width,f.Height));b.Save("evidence/v0.6/"+name+".png",ImageFormat.Png);}}
-    internal sealed partial class Editor6:Form {
+    internal sealed partial class Editor6:LabForm {
         readonly Studio d;readonly PictureBox art=Picture6(),before=Picture6(),best=Picture6(),curve=Picture6();
         readonly FlowLayoutPanel side=new FlowLayoutPanel{Dock=DockStyle.Right,Width=416,AutoScroll=true,Padding=new Padding(6),BackColor=paper};
         readonly Label stats=LabelOf(""),hint=LabelOf("");
@@ -100,7 +100,7 @@ partial class MainWindow {
                 art.Invalidate();
             });
         }
-        void Original(){if(running!=null)return;Guard6(()=>{var p=d.Pool[d.M.Cells[first].MaterialId];using(var f=new Form{Width=960,Height=720,Text=Path.GetFileName(p.Path)})using(var file=File.OpenRead(p.Path))using(var im=Images.Decode(file,new Photo())){var v=Picture6();v.Image=im;f.Controls.Add(v);f.ShowDialog(this);}});}
+        void Original(){if(running!=null)return;Guard6(()=>{var p=d.Pool[d.M.Cells[first].MaterialId];using(var f=new LabForm{Width=960,Height=720,Text=Path.GetFileName(p.Path)})using(var file=File.OpenRead(p.Path))using(var im=Images.Decode(file,new Photo())){var v=Picture6();v.Image=im;f.Controls.Add(v);f.ShowDialog(this);}});}
         void RefreshArt(){
             hot=-1;Image6(art,compare?new Bitmap(before.Image):d.Render());Populate();ShowStats(d.Metrics((Bitmap)art.Image),compare?"編集前":"編集中");
         }

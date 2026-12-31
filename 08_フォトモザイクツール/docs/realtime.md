@@ -1,4 +1,8 @@
-# PHOTO MOSAIC LAB 1.1.2　Windows で作成・鑑賞する
+# PHOTO MOSAIC LAB 1.1.3　Windows で作成・鑑賞する
+
+## 専用アイコンで起動する
+
+「起動.cmd」は従来どおり使えます。CMD のアイコンは Windows 標準です。専用アイコンで起動するには、展開先の PhotoMosaicLab.exe を右クリックして「ショートカットの作成」を選びます。開発フォルダでは dist\PhotoMosaicLab-1.1.3-win-x64 内の EXE を指定します。古いアイコンが残る場合はリンク先の版を確認してください。
 
 ## まず体験する
 

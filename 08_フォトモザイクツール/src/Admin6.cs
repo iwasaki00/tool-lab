@@ -72,7 +72,7 @@ partial class MainWindow {
         readonly NumericUpDown bright6=Num(0,100,90),sat6=Num(0,100,65),hue6=Num(0,100,50),texture6=Num(0,100,75),edge6=Num(0,100,70),quality6=Num(0,100,80),family6=Num(0,160000,0),cap6=Num(0,160000,0),radius6=Num(0,20,1);
         readonly TrackBar mix6=new TrackBar{Minimum=0,Maximum=100,TickFrequency=10,Value=50,Width=250};
         void Settings6(){
-            using(var f=new Form{Text="新規世界の詳細設定",ClientSize=new Size(495,655),StartPosition=FormStartPosition.CenterParent,Font=Font}){
+            using(var f=new LabForm{Text="新規世界の詳細設定",ClientSize=new Size(495,655),StartPosition=FormStartPosition.CenterParent,Font=Font}){
                 var box=new FlowLayoutPanel{Dock=DockStyle.Fill,AutoScroll=true,BackColor=paper,Padding=new Padding(8)};
                 f.Controls.Add(box);
                 var first=Flow(dynamicBox,protection,reselect);first.Dock=DockStyle.None;first.Width=460;box.Controls.Add(first);
@@ -101,7 +101,7 @@ partial class MainWindow {
         void Admin6(){
             if(run!=null)return;
             var photos=Selected().Where(r=>r.P!=null).Select(r=>r.P).GroupBy(p=>p.Id).Select(g=>g.First()).ToList();
-            using(var f=new Form{Text="素材管理　／　選択 "+photos.Count+" 種",Font=Font,ClientSize=new Size(940,685),StartPosition=FormStartPosition.CenterParent}){
+            using(var f=new LabForm{Text="素材管理　／　選択 "+photos.Count+" 種",Font=Font,ClientSize=new Size(940,685),StartPosition=FormStartPosition.CenterParent}){
                 var view=new FlowLayoutPanel{Dock=DockStyle.Top,Height=148,AutoScroll=true};
                 var output=TextArea();output.Dock=DockStyle.Fill;
                 var flags=photos.Count>0?bank.Flags(photos[0].Id):new BankFlags();
