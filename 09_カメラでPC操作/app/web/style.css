@@ -1,0 +1,37 @@
+*{box-sizing:border-box}body{margin:0;background:#0a101a;color:#dfe9f4;font:14px 'Segoe UI','Yu Gothic UI',sans-serif}
+header,.row,.brand,nav{display:flex;align-items:center;gap:12px}header{padding:15px 4vw;border-bottom:1px solid #263345;background:#101a28;flex-wrap:wrap}
+.brand{margin-right:auto;font-size:18px;font-weight:700;letter-spacing:1.5px}.brand b{font: bold 32px/36px monospace;text-align:center;background:#5ce5cf;color:#0c1924;border-radius:10px;width:38px}small,#link,#cameraState{font:13px monospace;color:#92aac2}
+main{max-width:1320px;margin:auto;padding:14px 3vw}nav{overflow:auto}button,select,input{font:inherit;color:inherit;background:#202e40;border:1px solid #36475e;border-radius:7px;padding:9px;min-width:0}
+button,summary{cursor:pointer;white-space:nowrap}button:hover{border-color:#65ecd6}button:disabled{opacity:.45;cursor:default}nav button{background:none;border:none;border-radius:0;padding:12px;color:#9fb3ca;font-weight:bold}
+nav .active{color:#5ce5cf;border-bottom:2px solid}.primary{background:#5ce5cf;color:#09222b;font-weight:bold;flex:1}.red,#banner.live{background:#421f2b;color:#ff9a9e;border-color:#a94453}
+#banner{background:#133034;color:#82efdb;padding:12px 18px;border-radius:8px;margin:14px 0;font-weight:600}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 345px;gap:18px}.card{padding:18px;background:#131e2d;border:1px solid #283749;border-radius:13px;margin-bottom:14px}
+.row{justify-content:space-between;flex-wrap:wrap}h2{font-size:17px;margin:0 0 15px}h3{margin:5px 0;color:#67ead3}#cameraState{margin-right:auto}.stage{position:relative;background:#080f18;margin:14px 0;border-radius:9px;overflow:hidden;display:grid;place-items:center;min-height:210px}
+.stage:has(#empty:not([hidden])){height:clamp(245px,43vh,590px);background:radial-gradient(#213043 1px,transparent 1px) center/20px 20px,#0b1420}
+video{width:100%;display:block}#overlay{position:absolute;width:100%;height:100%;inset:0}
+#empty{position:absolute;text-align:center;color:#93a8bf}#empty svg{color:#65dfce}#empty h2{margin:14px;color:white}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);color:#99adc3;font-size:12px}.stats b{display:block;color:white;font:20px monospace;margin-top:6px}
+label{display:block;color:#afc2d9;font-size:13px;min-width:0}input,select{display:block;width:100%;margin-top:5px;color:#eff6ff}input[type=checkbox]{width:18px;height:18px;accent-color:#62e7ce}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 17px}#source label:first-child{grid-column:span 2}#reset{margin-top:14px}pre{white-space:pre-wrap;overflow:auto;max-height:370px;color:#a7c6e0;line-height:1.65}li{margin:12px;line-height:1.7}
+#board{width:100%;background:#091320;border-radius:10px}#preview.large{position:fixed;inset:0;z-index:3;overflow:auto}#preview.large .stage{width:min(100%,105vh);margin:12px auto}
+body.compact section{display:flex;flex-direction:column}body.compact .page{order:-1}body.compact #preview{max-width:460px}
+#banner{position:sticky;top:0;z-index:2}
+#coach button{flex:none;min-width:86px}
+#profiles label{font-size:0}
+#profiles select{font-size:14px}
+main{max-width:1470px}aside details{margin-top:14px}
+#profiles label:first-child,#actions label:last-child{grid-column:span 2}
+#summary{color:#a8c6de;line-height:1.8;margin:10px 0}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font:13px monospace;white-space:nowrap}
+td,th{text-align:right;padding:10px;border-bottom:1px solid #2c4057}td:first-child,th:first-child{text-align:left}
+th{color:#9eb2c9}#chart>div{display:grid;grid-template-columns:155px 1fr 85px;align-items:center;margin:7px}
+#chart i{display:block;background:#58e6ca;height:9px;border-radius:6px}
+#chart .gpu{background:#89a9ff}#lab p,#conflict{color:#b7cbe0}
+.act{outline:3px solid #ff9c45;outline-offset:3px}.check{outline:3px solid #509dff;outline-offset:3px}
+#coach{position:sticky;top:46px;z-index:2;border-color:#516d91}
+#coach:not([hidden]){display:flex;align-items:center;gap:15px}#coach div{flex:1}#coach h2{margin:0 0 5px}
+body.mini header,body.mini nav,body.mini aside,body.mini section>.card:not(#preview),body.mini .page,body.mini #coach{display:none!important}
+body.mini .layout{display:block}body.mini main{padding:0}body.mini #preview{padding:5px}
+body.mini #banner{margin:0}body.mini .stage{margin:3px}
+#preview.large{top:48px}
+@media(max-width:920px){.layout{grid-template-columns:1fr}.brand{font-size:14px}header{padding:10px}nav{gap:0}.card{padding:12px}}

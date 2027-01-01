@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion Control Lab</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="easy.css">
+<header><div class="brand"><b>∿</b> MOTION CONTROL LAB <small>v0.2.1</small></div><span id="link">接続待ち</span><button id="menu">メニュー</button><button id="panic" class="red">■　緊急停止　Ctrl + Alt + F11</button></header>
+<main>
+<div id="welcome">
+<div id="intro"><div><small>MOTION CONTROL LAB　 /　 はじめに</small><h1>手を動かして、<br>カーソルを動かそう。</h1><p>まずは片手をカメラに映します。<br>練習中は Windows のマウスは動きません。</p></div><div id="hero"></div></div>
+<div class="choices"><button data-easy="learn" class="primary">はじめて使う <small>11 ステップで練習　→</small></button><button data-easy="free">すぐに操作練習 <small>指先で円を追いかける</small></button><button data-easy="live">Windows を操作する <small>開始後に別途許可が必要です</small></button></div>
+<div class="more"><button data-easy="check">手の形を確認</button><button data-easy="range">自分の操作範囲を測る</button><button id="expert">詳細設定</button><button id="diagnose">DEBUG LAB</button></div></div>
+<div id="easy" hidden>
+<div id="lesson"><div id="sample"></div><div class="brief"><small id="stepNo"></small><h2 id="instruction"></h2><div id="criterion"></div></div><div id="progress"><label><input id="advance" type="checkbox"> 自動で進む</label><div><button id="back">戻る</button> <button id="forward">次へ →</button></div></div><select id="goal"></select></div>
+<div id="toolbar"><button class="primary" id="power">カメラ開始</button><select id="device" aria-label="カメラ"></select><select id="choose"><option value="Auto">手を自動選択</option><option value="Right">右手固定</option><option value="Left">左手固定</option></select><button id="relock">手を選び直す</button>
+<select id="pointer"><option value="C">C　指先追従（練習）</option><option value="B">B　手のひら</option><option value="A">A　人差し指</option></select><button id="playBtn"></button></div>
+<div id="panes"><div class="pane" id="camPane"><div class="caption">カメラ <span id="detected"></span></div><div id="feed"></div><div id="poseText">手を探しています</div></div>
+<div class="pane" id="targetPane"><div class="caption"><span id="rightTitle">練習エリア</span><span id="position"></span></div><div class="playfield"><canvas id="field" width="760" height="450"></canvas><div id="example"></div></div><div id="footnote"></div></div></div>
+<div id="feedback"><strong id="status"></strong><span id="reason"></span></div>
+<div id="bottom"><span id="security"></span><button id="traceButton">どこで止まっている？</button></div>
+</div>
+<dialog id="traces"><div class="row"><h2>処理の確認</h2><button id="dismiss">閉じる</button></div><ol id="pipeline"></ol></dialog>
+<nav><button data-tab="home">詳細設定</button><button data-easy="free">かんたん練習</button><button data-tab="practice">応用練習</button><button data-tab="cal">操作範囲</button><button data-tab="bind">割り当て</button><button data-tab="lab">性能比較 LAB</button><button data-tab="debug">DEBUG LAB</button><button data-easy="learn">操作ガイド</button><button id="detailsTrace">処理の確認</button></nav>
+<div id="banner">Windows 入力なし</div>
+<div class="card page" id="lab">
+<div class="row"><h2>性能比較 LAB</h2><button id="bench" class="primary">代表条件を比較</button><button id="single">現在の設定を追加測定</button><button id="cancel">中断</button><button id="export">JSON 保存</button></div>
+<p id="report">カメラを開始し、手を同じ位置に保ってください。各条件で準備後 3 秒を測ります。</p>
+<div id="chart"></div><div class="scroll"><table id="results"></table></div>
+<p>時間は ms。CPU とメモリはホストのみ。GPU 使用率は取得対象外。揺れは静止時の補正後座標の標準偏差です。</p>
+</div>
+<div class="card page" id="bind"><h2>ジェスチャー割り当て</h2><div id="actions" class="grid"></div><p id="conflict"></p><button id="restore">標準に戻す</button></div>
+
+<div class="layout"><section>
+<div class="card" id="preview"><div class="row"><strong>カメラプレビュー</strong><span id="cameraState">停止中</span><button id="zoom">⛶　拡大</button></div>
+<div class="stage"><video muted playsinline></video><canvas id="overlay"></canvas>
+<div id="empty"><svg width="76" height="60" viewBox="0 0 76 60" fill="none" stroke="currentColor" stroke-width="3"><rect x="6" y="10" width="44" height="40" rx="9"/><path d="M50 24L69 15V45L50 36"/><circle cx="19" cy="23" r="3"/></svg><h2>カメラを開始してください</h2>映像はこの PC 内だけで処理されます</div></div>
+<div class="stats"><div>カメラ FPS<b id="cam">—</b></div><div>認識 FPS<b id="rec">—</b></div><div>推論時間<b id="ms">—</b></div><div>認識した手<b id="hands">—</b></div></div>
+</div>
+<div class="card row"><div>候補<h3 id="candidate">未確定</h3></div><div>確定<h3 id="stable">未確定</h3></div><div id="handInfo">手を画面に映してください</div></div>
+<div id="practice" class="card page"><h2 id="task"></h2><canvas width="800" height="390" id="board"></canvas><p id="result"></p><button id="retry">最初から練習</button></div>
+<div id="debug" class="card page"><div class="row"><h2>DEBUG LAB</h2><button id="seeLab">性能比較 LAB を開く</button></div><pre id="metrics"></pre><details open><summary>手指の座標と角度</summary><pre id="points"></pre></details><h3>イベント履歴 ・ 直近 150 件</h3><pre id="logs"></pre></div>
+</section>
+<aside><div class="card"><h2>認識モード</h2><div id="profiles" class="grid"></div><div id="summary"></div><div class="row"><button id="start" class="primary">▶　カメラ開始</button><button id="end">停止</button></div><details><summary>カメラ・推論の設定</summary><div id="source" class="grid"></div></details></div>
+<div class="card"><h2>操作設定</h2><label>操作モード<select id="mode"><option value="practice">練習（仮想カーソル）</option><option value="live">Windows（要許可）</option></select></label><div class="grid" id="control"></div>
+<div class="row"><button class="primary" id="go">操作開始</button><button id="pause">一時停止</button><button id="stop">停止</button></div></div>
+<div class="card page" id="cal"><h2>操作範囲 ・ %</h2><div class="grid" id="range"></div></div>
+<div class="card" id="advanced"><details><summary>補正・判定の調整</summary><div class="grid" id="tuning"></div></details><button id="reset">設定を初期化</button></div></aside></div>
+</main><script type="module" src="main.mjs"></script></html>

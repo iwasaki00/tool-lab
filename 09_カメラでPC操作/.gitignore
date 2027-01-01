@@ -1,0 +1,7 @@
+.sdk/
+.tools/
+sdk.zip
+bin/
+obj/
+dist/
+*.zip

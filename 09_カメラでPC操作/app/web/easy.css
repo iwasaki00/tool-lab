@@ -1,0 +1,58 @@
+#welcome,#easy:not([hidden]){max-width:1520px;margin:auto}
+#welcome{max-width:1060px}
+[hidden]{display:none!important}
+body.simple{height:100dvh;display:flex;flex-direction:column}
+body.simple main{width:100%;min-height:0;flex:1;padding:clamp(6px,1.4vh,20px) 2.5vw}
+body.simple main>:not(#welcome,#easy,dialog){display:none}
+body.simple header{padding:8px 2.5vw;flex-wrap:nowrap}
+body.simple header button,#easy button,#easy select{padding:8px 13px}
+#intro{display:flex;align-items:center;justify-content:space-between;margin:5vh 0;background:linear-gradient(110deg,#152738,#10212b);border:1px solid #2d4656;border-radius:20px;padding:4vh 5vw}
+#hero{width:min(25vw,27vh);transform:rotate(12deg)}
+#intro small,#lesson small{color:#6af0d8;letter-spacing:1px;font-weight:bold}
+h1{font-size:clamp(26px,3.3vw,52px);line-height:1.3;margin:2vh 0}
+#intro p{color:#bfcede;line-height:1.8;font-size:16px}
+.choices,.more{display:flex;justify-content:center;gap:12px}
+.choices button{flex:1;text-align:left;padding:clamp(12px,2.2vw,30px);font-size:clamp(15px,1.6vw,21px);font-weight:650;border-radius:14px}
+.choices small{display:block;color:inherit;margin-top:10px;font:13px 'Yu Gothic UI';opacity:.85}
+.more{margin-top:3vh}
+#easy:not([hidden]){display:grid;height:100%;grid-template-rows:auto auto minmax(0,1fr) auto auto;gap:clamp(6px,1.4vh,16px)}
+#lesson,#toolbar,#feedback,#bottom,.caption{display:flex;align-items:center;gap:12px}
+#lesson,#feedback{background:#142336;border:1px solid #32465d;border-radius:12px;padding:8px 18px}
+#sample{height:clamp(62px,11vh,125px);aspect-ratio:1}
+#sample svg,#example svg{height:100%;width:100%}
+.brief{flex:1}#instruction{font-size:clamp(17px,1.7vw,27px);margin:3px 0}#criterion,#footnote,#poseText{color:#bdd0e4}
+#progress label{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+#advance{margin:0}
+#toolbar{gap:8px}#easy select{width:auto;margin:0;max-width:23vw}
+#device{flex:1}#power,#playBtn{flex:none}
+#playBtn,#forward{color:#142738;background:#ffbb75;font-weight:650}
+#panes{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;min-height:0}
+.pane{display:grid;grid-template-rows:auto minmax(0,1fr) auto;border:2px solid #4f9eff;background:#111f2e;border-radius:14px;padding:10px;gap:8px;min-width:0}
+#targetPane{border-color:#ffac56}
+.caption,#bottom{justify-content:space-between}
+.caption{font-weight:bold}
+.caption span:last-child,#bottom{color:#abc4da;font-size:13px}
+#feed,.playfield{position:relative;min-height:0;overflow:hidden;background:#08121e;border-radius:8px;display:grid;place-items:center}
+#feed .stage,#feed .stage:has(#empty:not([hidden])){height:100%;width:100%;margin:0;min-height:0;position:absolute}
+#feed video,#feed canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#feed #empty svg{height:34px}
+#field{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#example{position:absolute;inset:5%}
+#feedback strong{color:#70e6d6;white-space:nowrap;font-size:16px}
+#easy.pass #targetPane,#easy.pass #feedback{border-color:#51eb9f}
+#easy.pass #status{color:#51eb9f}
+#bottom button{padding:4px 10px}
+#traces{background:#142336;color:white;border:1px solid #4f6982;border-radius:12px;width:min(660px,95vw);max-height:92vh}
+#traces::backdrop{background:#030a15bb}
+#pipeline li{margin:3px 0;padding:3px;border-bottom:1px solid #344458}
+#pipeline b{display:inline-block;width:156px;color:#64ebd4}
+body.mini.simple #easy{display:block}body.mini.simple #easy>:not(#panes),body.mini.simple #targetPane{display:none}
+body.mini.simple #panes{display:block;height:100%}body.mini.simple #camPane{height:100%}
+@media(max-height:690px),(max-width:1020px){
+ body.simple header{padding:4px 2vw}body.simple header button,#easy button,#easy select{font-size:12px;padding:5px 7px}
+ body.simple{font-size:12px}#intro{margin:2vh 0;padding:2vh 4vw}#intro p{font-size:13px}
+ #easy:not([hidden]){gap:5px}#lesson,#feedback{padding:4px 10px}#sample{height:56px}
+ #panes{gap:9px}.pane{padding:6px;gap:4px}#feedback strong{font-size:14px}#bottom{font-size:11px}
+ #toolbar{gap:4px}#easy #device{max-width:15vw}
+}
+@media(max-width:780px){.brand small,#link{display:none}.choices,.more,#toolbar{flex-wrap:wrap}.choices button{padding:8px}.choices small{white-space:normal}.brand{font-size:11px}#hero{display:none}}
