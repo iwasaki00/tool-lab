@@ -1,0 +1,31 @@
+{
+  "source": "synthetic Edge fixture, no camera",
+  "comparisons": [
+    {
+      "hold": 390,
+      "frames": 209,
+      "down": 2,
+      "up": 1,
+      "cancel": 1
+    },
+    {
+      "hold": 900,
+      "frames": 209,
+      "down": 1,
+      "up": 1,
+      "cancel": 0
+    }
+  ],
+  "offsets": {
+    "A": 70,
+    "B": 110,
+    "C": 0,
+    "D": 70
+  },
+  "deformation": {
+    "tip": 100,
+    "palm": 0,
+    "mix": 0,
+    "hybrid": 0
+  }
+}

@@ -1,0 +1,83 @@
+body.bc{height:100dvh;display:flex;flex-direction:column}
+.bc header{padding:7px 2.4vw}.bc main{flex:1;min-height:0;max-width:1670px;width:100%;padding:10px 2.4vw}
+.bc main>:not(#browserLab,dialog){display:none}
+#browserLab{height:100%;display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:10px}
+.bcTop,#bcTabs,.bcSignal,.tools,.neighbors,.album{display:flex;align-items:center;gap:8px}
+.bcTop b{font-size:21px;letter-spacing:.4px}.bcTop span{color:#60e6cb;margin-right:auto;font-size:13px}
+.bcTop .primary{flex:none}
+#bcTabs{overflow:auto}#bcTabs button{font:600 13px monospace;letter-spacing:1px;flex:1}
+#bcTabs .selected,#surface .chosen{background:#254d52;border-color:#70ebd4;color:#87f7dd}
+.bcGrid{display:grid;grid-template-columns:clamp(280px,26vw,395px) minmax(0,1fr);min-height:0;gap:14px}
+.bcPanel,.bcWork{background:#131f2e;border:1px solid #2b4056;border-radius:15px;padding:12px;min-width:0;min-height:0}
+.bcPanel{overflow:auto;scrollbar-width:thin}.bcPanel label{font-size:12px}.bcPanel select,.bcPanel input{padding:6px;font-size:13px}
+.bcPanel details{margin:11px 0;border-block:1px solid #35495d;padding:10px 0}
+.bcPanel button{white-space:normal;font-size:12px}
+#bcLens .stage,#bcLens .stage:has(#empty:not([hidden])){height:clamp(124px,26vh,300px);min-height:0;margin:0}
+#bcLens video,#bcLens #overlay{position:absolute;inset:0;height:100%;width:100%;object-fit:contain}
+#bcLens #empty{font-size:11px}#bcLens #empty svg{height:32px}#bcLens #empty h2{font-size:14px;margin:8px}
+#bcReading{font-size:13px;margin:9px 0;color:#79ead4}#bcSettingsText,#bcTip,#bcNote{color:#bfd0e3;line-height:1.6}
+#bcSettingsText{font-size:12px}#bcControls,#bcTune{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:9px 0}
+.bcWork{display:flex;flex-direction:column;gap:9px}
+#bcTip{padding:0 6px}
+#bcBox{position:relative;flex:1;min-height:0;isolation:isolate;overflow:hidden;border-radius:11px;border:1px solid #385269;background:radial-gradient(#243748 1px,transparent 1.3px) 0 0/20px 20px,#0b1521}
+#surface{position:absolute;inset:0;padding:clamp(10px,2.2vw,36px);overflow:hidden;color:#e4eef9;user-select:none}
+#surface button{padding:12px 20px;font-size:16px;margin:4px}
+#surface .over{outline:3px solid #ffc078;outline-offset:3px}
+#bcCursor{position:absolute;z-index:8;transform:translate(-50%,-50%);width:30px;height:30px;pointer-events:none;border:4px solid #162c48;border-radius:50%;box-shadow:0 0 0 3px #54ebcf,0 0 24px #34f3cc80;background:white}
+#bcCursor.held{background:#ffbf68;border-radius:8px;box-shadow:0 0 0 3px white}
+#bcCursor.ready{background:#62e5cc}#bcCursor.unseen{background:#95a5ba;opacity:.55}
+#bcState{font-size:clamp(16px,1.6vw,24px);color:#6fedcf}
+#bcGauge{accent-color:#ffbf72;flex:1;min-width:36px;height:16px}#bcScore{color:#a6bad0}
+#bcNote{font-size:15px}#bcReport{width:min(1200px,94vw);color:white;background:#142134;border:1px solid #34566f;border-radius:14px}
+#bcReport::backdrop{background:#020711b8}
+#bcReport td{padding:9px}#bcReport tr:first-child{color:#7beed8}
+#surface svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.movable,.dropzone{display:grid;place-items:center;position:absolute;border-radius:14px;font-weight:bold;transform:translate(-50%,-50%)}
+.movable{left:21%;top:35%;width:24%;height:22%;background:linear-gradient(130deg,#7662e9,#4758bf);font-size:clamp(14px,1.6vw,23px);z-index:2;box-shadow:0 9px 24px #06132199}
+.movable.image{top:71%;overflow:hidden}
+.dropzone{border:2px dashed #52d9bb;background:#103438c9;left:80%;top:52%;width:27%;height:46%;color:#84edd8}
+.movable img,.album img,.news img,.entry img{height:100%;width:100%;object-fit:cover;pointer-events:none}
+.button-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;height:55%}
+#surface .xl{font-size:24px;background:#28766e}#surface .neighbors button{padding:7px 14px;margin:0}
+.news{height:100%;overflow:auto;background:#f0ebe4;color:#21334a;padding:22px;border-radius:8px;line-height:1.85}
+.news>img{height:220px}.reel{display:flex;overflow:auto;gap:10px;height:140px}.reel img{width:38%;flex:none}
+.entry{margin:20px 0;background:#243a50;padding:14px;height:110px}.entry img{width:110px;float:right}
+.popup{position:absolute;left:22%;top:35%;padding:22px;background:#203e57;border:1px solid #6bcabe;border-radius:14px;box-shadow:0 18px 40px #0009}
+#surface label{font-size:17px;margin:2vh 2vw}#surface input{height:30px;accent-color:#57edd5}
+.album{height:23%}#surface .album button{height:100%;padding:2px;width:24%;overflow:hidden}
+.photoBox{height:53%;position:relative;overflow:hidden;margin:5px auto}
+.movable.photo{top:50%;left:50%;height:90%;width:47%;overflow:hidden}
+.tools{justify-content:center}.file{display:block;width:68%;text-align:left}
+#surface .orb{position:absolute;left:46%;top:46%;font-size:38px;border-radius:50%;color:#142234;background:#6deacf}
+.moving{animation:drift 5s ease-in-out infinite alternate}
+.star{background:#d69b46;font-size:46px;top:55%}
+@keyframes drift{from{left:12%;top:33%}to{left:74%;top:65%}}
+@media(max-height:700px),(max-width:1000px){
+ .bc main{padding:5px 1.3vw}.bc header{padding:4px 1.3vw}.bcTop b{font-size:16px}
+ #browserLab{gap:5px}.bc button,#bcTabs button,#surface button{font-size:12px;padding:6px 9px}
+ .bcPanel,.bcWork{padding:7px;gap:5px}.bcGrid{gap:8px}.bcTop span,#bcNote,#bcScore,#bcTip{font-size:12px}
+ .bcPanel label{font-size:11px}#surface label{margin:1vh}#surface input{height:23px}
+ .news{padding:10px}.reel{height:90px}
+}
+
+#personal,#review{flex:1;overflow:auto;padding:1.4vw;background:#0c1724;border-radius:12px;min-height:0}
+#personal pre,#pValues{white-space:pre-wrap;overflow-wrap:anywhere;color:#abccde;line-height:1.6;margin:10px 0}
+#personal h2,#personal h3,#bcLast{color:#80e2ca;margin:6px 0}
+#personal input,#personal select,#challenge select{width:auto;max-width:95%;padding:6px}
+#rCanvas{display:block;background:#08111b;max-width:100%;max-height:32vh;margin:8px auto}
+#rSpeed{width:72px}#rSeek{display:block;width:100%}
+#rSave{margin-left:auto;font-size:12px;padding:5px 10px}
+#surface.large button{font-size:1.25em;padding:1.2em 1.6em}
+#surface .carried{outline:4px solid #ffbc5e}
+#bcLast{font-size:13px}#bcNote{min-height:1.6em}
+.bcTop button,#personal button,#review button,#challenge button{padding:7px 9px;font-size:13px}
+#bcCursor:after{content:'';position:absolute;inset:-12px;border-radius:50%;background:conic-gradient(#ffae53 var(--arc,0%),transparent 0);mask:radial-gradient(transparent 56%,black 58%)}
+.bcPanel label,.bcPanel select{min-width:0}
+#bcTable td{white-space:nowrap}#bcTable td:first-child{white-space:normal;min-width:230px}
+#bcReport .scroll{overflow:auto}
+@media(max-width:1150px){.bcTop b{display:none}.bcTop{gap:4px}.bcTop button{font-size:12px;padding:5px}.bcTop span{font-size:11px}}
+@media(max-height:660px){#intro{margin:1vh 0;padding:1vh 4vw}.more{margin-top:1vh}.choices button{padding:10px}#bcLens .stage{height:21vh}#bcNote,#bcLast{font-size:11px;margin:0}}
+
+.bcPanel{display:flex;flex-direction:column;overflow:hidden}.settingsPane{overflow:auto;scrollbar-width:thin;padding-right:6px}#bcLens,#bcReading{flex:none}
+
+#personal input,#personal select,#review input[type=file],#rSpeed{display:inline-block;width:auto;max-width:42%}#rCanvas{max-height:28vh}#review button{margin:4px}#review p{color:#6fedcf;margin:4px}

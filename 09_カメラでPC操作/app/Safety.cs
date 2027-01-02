@@ -24,6 +24,7 @@ public class WindowsMouse : IMouse {
 // All calls serialized by the host. No replay queue, including across re-arming.
 public class Safety(IMouse mouse, Func<Rectangle[]> screens,Action<string> log) {
  public bool Active {get;private set;}
+ public bool Lab {get;private set;}
  public double InputMs {get;private set;}
  public long Executions {get;private set;}
  public string? Executed {get;private set;}
@@ -47,13 +48,15 @@ public class Safety(IMouse mouse, Func<Rectangle[]> screens,Action<string> log) 
   if(!Active && Held)Release();
   if(Active && (now-beat>650 || now-frame>300 || now<frame || now<beat)) Stop("通信・認識タイムアウト");
  }
- public bool Ready(long now)=>!Held && !Active && frame>0 && now-frame is >=0 and <200 && now-beat is >=0 and <500;
+ public bool Ready(long now)=>!Lab && !Held && !Active && frame>0 && now-frame is >=0 and <200 && now-beat is >=0 and <500;
  public void Arm(long now,bool hotkey){
   if(hotkey && Ready(now)){Active=true; armed=now; State="Windows 操作中"; log(State);}
  }
  public void Accept(Packet p,long now){
   Check(now);
   if(p.Type=="beat"){beat=now;return;}
+  if(p.Type is "labEnter" or "labExit"){Lab=p.Type=="labEnter";Stop(Lab?"LAB 入力禁止":"停止中");return;}
+  if(Lab){if(p.Type=="stop")Stop("LAB 入力禁止");else if(Held)Release();return;}
   if(p.Type=="stop"){Stop("停止中");return;}
   var displays=screens();
   if(p.Type!="frame" || now-p.Frame is <0 or >220 || p.Frame<=lastCapture ||

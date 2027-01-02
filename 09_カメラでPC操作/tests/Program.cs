@@ -29,15 +29,21 @@ Enable();for(int i=0;i<18;i++)Msg("idle");Test(!g.Active,"beat");
 Enable();Msg("down");m.fail=true;g.Stop("disconnect");Test(g.Held,"failed release");m.fail=false;g.Check(t);Test(!g.Held,"retry");
 g.Arm(t,false);Test(!g.Active,"no hotkey");
 
-var host=new Host(m,Path.Combine(AppContext.BaseDirectory,"test-settings.json"));
+var host=new Host(m,Path.Combine(AppContext.BaseDirectory,args.Contains("bc")?"bc-settings.json":"test-settings.json"));
 await using var app=await host.Start();
 var uri=new Uri(host.Url);
 var origin=uri.GetLeftPart(UriPartial.Authority);
-if(args.Contains("easy")){
+if(args.Contains("easy")||args.Contains("bc")){
+ if(args.Contains("bc")){
+  Enable();Msg("down");g.Accept(new(1,"",1,t,"labEnter"),t);
+  Test(g.Lab&&!g.Held&&!g.Active,"lab entry release");
+  Enable();Msg("left");Test(!g.Active&&!g.Held,"lab lock");
+ }
  var before=m.flags.Count;
  var pi=new ProcessStartInfo("node"){UseShellExecute=false};
  pi.ArgumentList.Add("tests/easy.cjs");pi.Environment["LAB_URL"]=host.Url;
- using var p=Process.Start(pi);await p.WaitForExitAsync();Test(p.ExitCode==0&&!host.Gate.Active&&m.flags.Count==before,"easy mock");
+ if(args.Contains("bc"))pi.Environment["BROWSER_TEST"]="1";
+ using var p=Process.Start(pi);await p.WaitForExitAsync();Test(!host.Gate.Active&&m.flags.Count==before&&host.Gate.Executions==0,"no Windows events");Test(p.ExitCode==0,"browser scenario");
  await app.StopAsync();return;
 }
 if(args.Contains("demo")){

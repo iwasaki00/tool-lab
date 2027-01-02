@@ -69,7 +69,7 @@ public class Host {
    }
    await Send(new{v=1,session,seq=sent,time=Now,monitors=Screen.AllScreens.Select(s=>s.DeviceName+" "+s.Bounds.Width+"×"+s.Bounds.Height),
     settings=File.Exists(file)?File.ReadAllText(file):""});
-   byte[] buf=new byte[8192];
+   byte[] buf=new byte[65536];
    while(true){
     using var timeout=new CancellationTokenSource(3000);
     var r=await ws.ReceiveAsync(buf,timeout.Token);
@@ -101,6 +101,6 @@ public class Host {
     await Send(ack);
    }
   }catch(Exception ex){Last=ex.Message;}
-  finally{lock(Gate)Gate.Stop("通信切断");Interlocked.Exchange(ref busy,0);}
+  finally{lock(Gate){Gate.Accept(new Packet(1,"",0,Now,"labExit"),Now);Gate.Stop("通信切断");}Interlocked.Exchange(ref busy,0);}
  }
 }

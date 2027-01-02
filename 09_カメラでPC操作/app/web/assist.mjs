@@ -1,9 +1,9 @@
 import {limits,clamp} from './engine.mjs'
 export const jp={'OPEN PALM':'手を開く',POINTING:'人差し指だけ',PINCH:'親指と人差し指でつまむ','RIGHT PINCH':'親指と中指でつまむ','TWO FINGERS':'人差し指と中指',FIST:'握る','THUMB UP':'親指を上に','THUMB DOWN':'親指を下に',NONE:'未確定',AMBIGUOUS:'つまむ指が不明'}
 export const sideName=s=>s==='Right'?'右手':s==='Left'?'左手':'自動'
-export function sidesOf(data){
- // Image pixels sent to MediaPipe are never mirrored. CSS and canvas alone reflect X.
- return data.handedness.map(([s])=>({side:s.categoryName==='Left'?'Right':'Left',score:s.score}))
+export function sidesOf(data,swap=false){
+ // The model reads the source pixels. Display transforms never change physical labels.
+ return data.handedness.map(([s])=>({raw:s.categoryName,side:swap?(s.categoryName==='Left'?'Right':'Left'):s.categoryName,score:s.score}))
 }
 export class HandLock {
  reset(){this.lock=this.pending=null;this.frames=0}

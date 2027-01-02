@@ -17,7 +17,7 @@ class Program {
   var gate=host.Gate;
   var server=host.Start().GetAwaiter().GetResult();
   var panel=new StackPanel{Margin=new Thickness(22)};
-  var w=new Window{Title="Motion Control Lab   /   0.2.1",Width=420,SizeToContent=SizeToContent.Height,
+  var w=new Window{Title="Motion Control Lab   /   0.2.3",Width=420,SizeToContent=SizeToContent.Height,
    ResizeMode=ResizeMode.CanMinimize,Background=new SolidColorBrush(Color.FromRgb(16,28,42)),Content=panel,WindowStartupLocation=WindowStartupLocation.CenterScreen};
   TextBlock Label(string text,int size){
    var t=new TextBlock{Text=text,FontSize=size,Foreground=Brushes.White,Margin=new Thickness(0,5,0,9),TextWrapping=TextWrapping.Wrap};

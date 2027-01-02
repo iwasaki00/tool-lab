@@ -1,5 +1,11 @@
 # 構成・モジュール仕様・開発手順
 
+## v0.2.2 の追加仕様
+
+app/web/browser.mjs は LAB 内の認識結果を処理し、grip.mjs が保持と解除、scenes.mjs が専用 DOM のヒット判定と操作を担当。MediaPipe には入力画素をそのまま渡す。assist.mjs の物理ラベル補正 swap は mirror と独立。LAB の設定は browser キーに保存する。接続内の labEnter で Safety.Lab を立てて既存押下を解放する。labExit または切断まで Ready と frame 入力を拒否し、退出時に許可をリセットする。詳しくは [0.2.2 検証とロードマップ](v022.md) を参照。
+
+風景写真は [Unsplash License](https://unsplash.com/license) の [湖畔](https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=600&fm=jpg&q=80)、[山岳](https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&fm=jpg&q=80)、[森林](https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&fm=jpg&q=80) をローカル同梱。実行中の外部取得は行わない。
+
 ## v0.2.1 の追加仕様
 
 起動時は RecognitionWindow がメニューを表示し、カメラの開始は待機する。assist.mjs は手の固定、手の形と理由、範囲提案、映像上の位置表示を担当する。easy.mjs は初心者向け画面と練習判定を管理する。設定に hand=Auto と easyVersion を追加。旧版からの初回移行時には手の指定のみ自動選択に変更する。ホスト応答に executions（成功操作の累計）と executed（直近の操作種別）を追加した。詳細と限定検証コマンドは [v0.2.1 の調査結果](v021.md) に記載。

@@ -1,0 +1,194 @@
+[
+  {
+    "grip": "pinch",
+    "delay": 0,
+    "heldAfterOpen80": false,
+    "heldAfterLoss80": false,
+    "heldAfterLoss320": false,
+    "heldAfterReplacement": false
+  },
+  {
+    "grip": "pinch",
+    "delay": 50,
+    "heldAfterOpen80": true,
+    "heldAfterLoss80": false,
+    "heldAfterLoss320": false,
+    "heldAfterReplacement": false
+  },
+  {
+    "grip": "pinch",
+    "delay": 100,
+    "heldAfterOpen80": true,
+    "heldAfterLoss80": true,
+    "heldAfterLoss320": false,
+    "heldAfterReplacement": false
+  },
+  {
+    "grip": "pinch",
+    "delay": 150,
+    "heldAfterOpen80": true,
+    "heldAfterLoss80": true,
+    "heldAfterLoss320": false,
+    "heldAfterReplacement": false
+  },
+  {
+    "grip": "pinch",
+    "delay": 200,
+    "heldAfterOpen80": true,
+    "heldAfterLoss80": true,
+    "heldAfterLoss320": false,
+    "heldAfterReplacement": false
+  },
+  {
+    "grip": "pinch",
+    "delay": 300,
+    "heldAfterOpen80": true,
+    "heldAfterLoss80": true,
+    "heldAfterLoss320": false,
+    "heldAfterReplacement": false
+  },
+  {
+    "grip": "fist",
+    "delay": 0,
+    "heldAfterOpen80": false,
+    "heldAfterLoss80": false,
+    "heldAfterLoss320": false,
+    "heldAfterReplacement": false
+  },
+  {
+    "grip": "fist",
+    "delay": 50,
+    "heldAfterOpen80": true,
+    "heldAfterLoss80": false,
+    "heldAfterLoss320": false,
+    "heldAfterReplacement": false
+  },
+  {
+    "grip": "fist",
+    "delay": 100,
+    "heldAfterOpen80": true,
+    "heldAfterLoss80": true,
+    "heldAfterLoss320": false,
+    "heldAfterReplacement": false
+  },
+  {
+    "grip": "fist",
+    "delay": 150,
+    "heldAfterOpen80": true,
+    "heldAfterLoss80": true,
+    "heldAfterLoss320": false,
+    "heldAfterReplacement": false
+  },
+  {
+    "grip": "fist",
+    "delay": 200,
+    "heldAfterOpen80": true,
+    "heldAfterLoss80": true,
+    "heldAfterLoss320": false,
+    "heldAfterReplacement": false
+  },
+  {
+    "grip": "fist",
+    "delay": 300,
+    "heldAfterOpen80": true,
+    "heldAfterLoss80": true,
+    "heldAfterLoss320": false,
+    "heldAfterReplacement": false
+  },
+  {
+    "grip": "toggle",
+    "delay": 0,
+    "heldAfterOpen80": true,
+    "heldAfterLoss80": false,
+    "heldAfterLoss320": false,
+    "heldAfterReplacement": false
+  },
+  {
+    "grip": "toggle",
+    "delay": 50,
+    "heldAfterOpen80": true,
+    "heldAfterLoss80": false,
+    "heldAfterLoss320": false,
+    "heldAfterReplacement": false
+  },
+  {
+    "grip": "toggle",
+    "delay": 100,
+    "heldAfterOpen80": true,
+    "heldAfterLoss80": true,
+    "heldAfterLoss320": false,
+    "heldAfterReplacement": false
+  },
+  {
+    "grip": "toggle",
+    "delay": 150,
+    "heldAfterOpen80": true,
+    "heldAfterLoss80": true,
+    "heldAfterLoss320": false,
+    "heldAfterReplacement": false
+  },
+  {
+    "grip": "toggle",
+    "delay": 200,
+    "heldAfterOpen80": true,
+    "heldAfterLoss80": true,
+    "heldAfterLoss320": false,
+    "heldAfterReplacement": false
+  },
+  {
+    "grip": "toggle",
+    "delay": 300,
+    "heldAfterOpen80": true,
+    "heldAfterLoss80": true,
+    "heldAfterLoss320": false,
+    "heldAfterReplacement": false
+  },
+  {
+    "grip": "dual",
+    "delay": 0,
+    "heldAfterOpen80": false,
+    "heldAfterLoss80": false,
+    "heldAfterLoss320": false,
+    "heldAfterReplacement": false
+  },
+  {
+    "grip": "dual",
+    "delay": 50,
+    "heldAfterOpen80": true,
+    "heldAfterLoss80": false,
+    "heldAfterLoss320": false,
+    "heldAfterReplacement": false
+  },
+  {
+    "grip": "dual",
+    "delay": 100,
+    "heldAfterOpen80": true,
+    "heldAfterLoss80": true,
+    "heldAfterLoss320": false,
+    "heldAfterReplacement": false
+  },
+  {
+    "grip": "dual",
+    "delay": 150,
+    "heldAfterOpen80": true,
+    "heldAfterLoss80": true,
+    "heldAfterLoss320": false,
+    "heldAfterReplacement": false
+  },
+  {
+    "grip": "dual",
+    "delay": 200,
+    "heldAfterOpen80": true,
+    "heldAfterLoss80": true,
+    "heldAfterLoss320": false,
+    "heldAfterReplacement": false
+  },
+  {
+    "grip": "dual",
+    "delay": 300,
+    "heldAfterOpen80": true,
+    "heldAfterLoss80": true,
+    "heldAfterLoss320": false,
+    "heldAfterReplacement": false
+  }
+]

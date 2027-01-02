@@ -12,7 +12,10 @@ const lessons=[
  ['水色の円から黄色の円まで運びましょう','水色の円でつまんで保持。つかんだら右へ運び、黄色の円で離します。','PINCH','A'],
  ['2本指で上下にスクロールしましょう','人差し指と中指を伸ばし、ほかの指を曲げて上下に動かします。','TWO FINGERS','A'],
  ['緊急停止を試しましょう','上の赤いボタンを押すか、Ctrl + Alt + F11 を押してください。','FIST','A'],
- ['Windows 操作の前に','練習はここまでです。実際に動かすには専用画面を開き、開始と許可を行います。','POINTING','A']
+ ['右手だけを映してください','表示が逆なら「左右判定を交換」。映像の反転とは独立しています。','OPEN PALM','C'],
+ ['左手だけを映してください','右手を下ろし、左手の表示を確認します。逆なら判定を交換してください。','OPEN PALM','C'],
+ ['一度手を映してから外しましょう','白い点が消えたら、同じ手を戻して再認識を確認してください。','POINTING','C'],
+ ['Browser Control Lab で試しましょう','DRAG でカードを右へ。途中で離れたら比較結果の理由を確認し、保持方式を変えて試します。','PINCH','C']
 ]
 const corners=['中央','左上','右上','左下','右下']
 const label={free:'操作練習',check:'手の形を確認',range:'操作範囲の測定',live:'Windows 操作'}
@@ -20,6 +23,7 @@ export function setup(c,api){
  const stage=document.querySelector('.stage'),ctx=$('field').getContext('2d')
  let kind='',i=0,mode='C',paused=false,ok=false,until=0,points=[],current,extents,start,held=false,offset=0
  let xy=[.5,.5],visible=false,filter=new Filter(),panic=false
+ let lossStep=0
  const goal=()=>kind==='check'?$('goal').value:kind==='learn'?lessons[i][2]:mode==='B'?'OPEN PALM':'POINTING'
  const number=()=>kind==='learn'?i:-1
  handArt($('hero'),'OPEN PALM')
@@ -48,6 +52,8 @@ export function setup(c,api){
     const v=225+j*86+offset
     text('↕　スクロール　'+(j+4),380,v,j?'#537a94':'#57e7cb',30)
    }
+  }else if(n>=10){
+   text(n===12?'手を外して、同じ手を戻す':'ピンチ ／ グー・パー ／ 切替 ／ 両手',380,110,'#65e7cc')
   }else if(kind==='live'||n>8){
    text(kind==='live'?'Windows 操作':'安全の確認',380,170,'#61e3cf',29)
    text('緊急停止　Ctrl + Alt + F11',380,248,'#ffc194',27)
@@ -59,7 +65,7 @@ export function setup(c,api){
    text(held?'保持中':n===6?'クリック':n===7?'つかむ':'ここへ',tx,ty+8,'#102c36')
    if(!visible)text('手を映すと白い点が現れます',380,379)
   }
-  if(visible&&kind!=='live'&&n<9){
+  if(visible&&kind!=='live'&&(n<9||n===12)){
    disc(x,y,22,'#102136');disc(x,y,18,'#57eccf');disc(x,y,14,'#234970');disc(x,y,9,'white')
   }
   $('position').textContent=visible&&kind!=='live'?'X '+Math.round(x)+'　Y '+Math.round(y):''
@@ -70,20 +76,20 @@ export function setup(c,api){
   if(kind==='learn')mode=lessons[i][3]
   const g=goal()
   const [title,condition]=kind==='learn'?lessons[i]:kind==='check'?[jp[g],'見本をまねて、緑の枠が出るまで手の形を保ちます。']:kind==='range'?[points.length===5?'測定結果を確認してください':corners[points.length]+'に人差し指を移動','楽に届く位置で静止し、反対の手で「この位置を記録」を押します。']:kind==='live'?['手を映し「操作開始」を押します','次に上部または Windows アプリの「実操作を許可」を押します。']:[mode==='C'?'人差し指の先を動かしましょう':mode==='B'?'手を開いて、手のひらを動かしましょう':'人差し指だけを伸ばして動かしましょう','右の白い点が水色の円に入れば成功です。'+(mode==='C'?' 指の形は自由です。':'')]
-  $('stepNo').textContent=kind==='learn'?'ステップ '+(i+1)+' / 11':label[kind]
+  $('stepNo').textContent=kind==='learn'?'ステップ '+(i+1)+' / 14':label[kind]
   $('instruction').textContent=title;$('criterion').textContent=condition
   handArt($('sample'),g);handArt($('example'),g)
   $('goal').hidden=kind!=='check';$('progress').hidden=kind!=='learn'
-  const sample=kind==='check'||[0,1,4].includes(number())
+  const sample=kind==='check'||[0,1,4,10,11].includes(number())
   $('example').hidden=!sample;$('field').hidden=sample
-  $('back').disabled=!i;$('forward').textContent=i===10?'終了':'次へ →'
+  $('back').disabled=!i;$('forward').textContent=i===13?'LABへ →':'次へ →'
   $('pointer').hidden=!['free','live'].includes(kind)
   $('pointer').options[0].disabled=kind==='live';$('pointer').value=mode
   $('rightTitle').textContent=sample?'見本　'+jp[g]:kind==='range'?'測定する位置':kind==='live'?'安全の確認':'練習エリア'
   $('security').textContent=kind==='live'?'実操作には Windows 側の許可が必要です':'練習専用　・　Windows のマウスは動きません'
   $('footnote').textContent=sample?'見本と現在の手の形を比べてください':kind==='live'?'操作を止めるには手を外してください':'橙の輪＝検出位置　 緑の点＝補正後　 白い点＝カーソル'
   $('playBtn').hidden=kind==='check'
-  $('playBtn').textContent=kind==='live'?'操作開始':kind==='range'?(points.length===5?'範囲を適用':'この位置を記録'):number()===10?'Windows 操作画面へ':paused?'練習再開':'一時停止'
+  $('playBtn').textContent=kind==='live'?'操作開始':kind==='range'?(points.length===5?'範囲を適用':'この位置を記録'):[10,11].includes(number())?'左右判定を交換':number()===13?'LAB へ進む':paused?'練習再開':'一時停止'
   $('choose').value=c.hand
   status('カメラ停止中','「カメラ開始」を押して、カメラの使用を許可してください。')
   draw()
@@ -101,6 +107,7 @@ export function setup(c,api){
   $('easy').hidden=true;$('welcome').hidden=true;document.body.classList.remove('simple')
  }
  function change(j){
+  if(j>=10){api.unlock();lossStep=0}
   api.stop('ステップ変更');i=j;paused=false;panic=false;refresh();state()
  }
  function success(){
@@ -122,6 +129,7 @@ export function setup(c,api){
  }
  function invalid(why,sides){
   if(!kind)return
+  if(number()===12&&lossStep===1&&!sides.length&&api.state().ready)lossStep=2
   if(kind==='live'){$('security').textContent='Windows 入力は停止中です';$('playBtn').textContent='操作開始'}
   current=null;held=false;visible=false;filter=new Filter();draw()
   $('detected').textContent=sides.map(s=>sideName(s.side)+'を検出しました').join('、')||'手を探しています'
@@ -160,7 +168,18 @@ export function setup(c,api){
   }
   if(paused)return
   if(ok&&kind==='learn'&&n<9&&$('advance').checked&&performance.now()>until){change(i+1);return}
-  if(n===10)return status('練習終了','Windows 操作には別途許可が必要です。')
+  if(n===10||n===11){
+   if(side===(n===10?'Right':'Left'))success()
+   else status('左右を確認してください','今の表示は'+sideName(side)+'です。実際と逆なら判定を交換してください。')
+   return
+  }
+  if(n===12){
+   xy=fixed;visible=true;draw()
+   if(lossStep===2)success()
+   else{lossStep=1;status('手を認識しました','カメラから手を外してください。')}
+   return
+  }
+  if(n===13)return status('次はブラウザー練習です','LAB で「カメラ開始」を押してください。')
   if(n===9)return status('緊急停止の練習','赤い「緊急停止」を押してください。')
   if(mode==='C'){
    xy=fixed;visible=true
@@ -197,7 +216,7 @@ export function setup(c,api){
   status('緊急停止中',number()===9?'停止に成功しました。「次へ」で進めます。':'再開するには、メニューから選び直してください。')
   $('playBtn').hidden=true
  }
- $('forward').onclick=()=>i===10?$('menu').click():change(i+1)
+ $('forward').onclick=()=>i===13?api.openBrowser():change(i+1)
  $('back').onclick=()=>change(i-1)
  $('goal').onchange=refresh
  $('pointer').onchange=()=>{api.stop('方式変更');mode=$('pointer').value;paused=false;refresh();state()}
@@ -213,12 +232,13 @@ export function setup(c,api){
    else return status('手を確認してください','先にカメラに片手を映してください。')
    refresh();return
   }
-  if(number()===10){enter('live');return}
+  if([10,11].includes(number())){api.apply({swap:!c.swap});api.unlock();refresh();return}
+  if(number()===13){api.openBrowser();return}
   paused=!paused;refresh();state()
  }
  $('choose').onchange=()=>{api.apply({hand:$('choose').value});api.unlock();refresh();state()}
  $('relock').onclick=()=>{api.stop('手を選び直しています');api.unlock();refresh();state()}
  $('device').onchange=()=>{const el=$('camera');el.value=$('device').value;el.onchange()}
  $('power').onclick=()=>{api.power();state()}
- return {enter,leave,update,state,invalid,emergency,get kind(){return kind},get mode(){return mode},get cursor(){return visible?xy:null},get blocked(){return panic}}
+ return {enter,leave,update,state,invalid,emergency,get sideCheck(){return number()>=10},get kind(){return kind},get mode(){return mode},get cursor(){return visible?xy:null},get blocked(){return panic}}
 }

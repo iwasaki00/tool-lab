@@ -3,9 +3,10 @@ import {lab,profiles} from './lab.mjs'
 import {Camera} from './camera.mjs'
 import {practice} from './practice.mjs'
 import {setup} from './easy.mjs'
+import {browserLab} from './browser.mjs'
 import {HandLock,sidesOf,controlPoint,inBounds,jp,sideName,hint} from './assist.mjs'
 const lock=new HandLock()
-let easy,why='',lastFailure='',nativeStop=false,waiting=false
+let easy,browser,why='',lastFailure='',nativeStop=false,waiting=false
 const unlock=()=>{lock.reset();wrist=null;found=false;mapping=new Mapping()}
 const $=id=>document.getElementById(id), video=document.querySelector('video')
 const c={...defaults},game=practice($('board'),$('task'),$('result'))
@@ -62,6 +63,7 @@ function log(text){
  if(tab==='debug')$('logs').textContent=historyLog.join('\n')
 }
 function send(type,data={}){
+ if(browser?.active&&type==='frame')return
  if(!session||ws.readyState!==1)return
  if(seq-ack>12){ws.close();return}
  const payload=JSON.stringify({v:1,session,seq:++seq,time:Date.now(),type,...data})
@@ -191,7 +193,15 @@ for(const label of traceNames){
 }
 $('traceButton').onclick=$('detailsTrace').onclick=()=>{$('traces').showModal();pipeline(trace.slice(1))}
 $('dismiss').onclick=()=>$('traces').close()
+browser=browserLab(c,{save,unlock,close:closeCamera,open:n=>openCamera(false,n),running:()=>!!camera.stream&&!!session})
+function openBrowser(){
+ if(!session||compare.testing)return
+ closeCamera('LAB 切り替え');easy.leave();send('labEnter');browser.enter()
+}
+$('openBrowser').onclick=openBrowser
+for(const b of document.querySelectorAll('[data-lab]'))b.onclick=()=>{openBrowser();if(browser.active)$(b.dataset.lab).click()}
 easy=setup(c,{
+ openBrowser,
  stop,unlock,point:controlPoint,clear(){mapping=new Mapping()},
  apply(p){stop('設定変更');Object.assign(c,p);sync();save()},
  live(){if(run)stop('操作停止');else $('go').click()},
@@ -208,6 +218,7 @@ easy=setup(c,{
  }
 })
 function menu(){
+ if(browser.active){closeCamera('LAB 終了');browser.leave();send('labExit')}
  if(compare.testing)compare.abort()
  if(camera.stream||waiting)closeCamera()
  easy.leave();show('home');$('welcome').hidden=false;document.body.classList.add('simple')
@@ -226,7 +237,7 @@ devices().catch(e=>log(e.message))
 $('reset').onclick=()=>{closeCamera();Object.assign(c,defaults);sync();save()}
 $('retry').onclick=game.reset
 $('mode').onchange=()=>stop('モード変更')
-$('panic').onclick=()=>{if(compare.testing)$('cancel').click();stop('緊急停止');easy.emergency()}
+$('panic').onclick=()=>{if(compare.testing)$('cancel').click();if(browser.active)closeCamera('緊急停止');stop('緊急停止');easy.emergency()}
 $('pause').onclick=()=>stop('一時停止')
 $('stop').onclick=()=>stop()
 $('zoom').onclick=()=>{$('preview').classList.toggle('large')}
@@ -240,6 +251,7 @@ $('go').onclick=()=>{
  run=true;mapping=new Mapping();lastFrame=Date.now()
 }
 function closeCamera(reason='カメラ停止'){
+ browser?.stop(reason)
  waiting=false;unlock()
  stop(reason);camera.close();found=false
  $('cameraState').textContent=reason;$('empty').hidden=false
@@ -250,12 +262,12 @@ function closeCamera(reason='カメラ停止'){
  if(easy?.kind){easy.invalid('カメラ停止中',[]);easy.state()}
  pipeline()
 }
-async function openCamera(reuse=false){
+async function openCamera(reuse=false,count=c.count){
  if(!reuse)closeCamera('準備中')
  else stop('推論変更')
  $('start').disabled=true
  waiting=true;easy.state()
- await camera.open(c,reuse)
+ await camera.open(browser.active?{...c,count}:c,reuse)
  waiting=false;easy.state()
  $('start').disabled=compare.testing
  if(!camera.stream)return
@@ -266,7 +278,7 @@ async function openCamera(reuse=false){
 }
 $('start').onclick=()=>c.profile==='AUTO'&&!c.auto?startLab(true):openCamera()
 $('end').onclick=()=>{compare.abort();closeCamera()}
-document.onvisibilitychange=()=>{if(document.hidden){if(compare.testing)$('cancel').click();stop('画面非表示')}}
+document.onvisibilitychange=()=>{if(document.hidden){if(compare.testing)$('cancel').click();if(browser.active)closeCamera('画面非表示');stop('画面非表示')}}
 window.onpagehide=()=>{closeCamera();ws?.close()}
 function connect(){
  const token=location.hash.slice(1)
@@ -282,6 +294,8 @@ function connect(){
    options($('monitor'),m.monitors.map((name,i)=>[i,(i+1)+' ・ '+name.split(' ').pop()]))
    try{
     const saved=JSON.parse(m.settings||'{}')
+    c.swap=saved.swap===true
+    c.people=Array.isArray(saved.people)?saved.people.slice(0,12):[];c.prior=saved.prior;c.browser=saved.browser||{}
     c.assign={...bindings}
     for(const k of Object.keys(bindings))if(Object.hasOwn(labels,saved.assign?.[k]))c.assign[k]=saved.assign[k]
     for(const k of Object.keys(c)){
@@ -298,11 +312,11 @@ function connect(){
     c.easyVersion=1
     if(saved.auto&&Object.keys(profiles.BALANCED).every(k=>{const e=$(k);return typeof saved.auto[k]===typeof defaults[k]&&(e.type==='checkbox'||Array.from(e.options).some(o=>o.value===String(saved.auto[k]))) }))c.auto=Object.fromEntries(Object.keys(profiles.BALANCED).map(k=>[k,saved.auto[k]]))
    }catch{log('設定読み込み失敗')}
-   sync();$('choose').value=c.hand;devices();send('beat');easy.state();return
+   sync();$('openBrowser').disabled=false;$('choose').value=c.hand;devices();send('beat');easy.state();return
   }
   if(m.session!==session||m.seq!==ack+1)return ws.close()
   ack=m.seq;rt=Date.now()-m.echo;server=m
-  if(m.state==='緊急停止'&&!nativeStop){nativeStop=true;stop('緊急停止');easy.emergency();return}
+  if(m.state==='緊急停止'&&!nativeStop){nativeStop=true;if(browser.active)closeCamera('緊急停止');stop('緊急停止');easy.emergency();return}
   if(m.state!=='緊急停止')nativeStop=false
   if(m.last!==lastAction){log(m.last);lastAction=m.last}
   if(!run||$('mode').value!=='live')return
@@ -330,7 +344,7 @@ function draw(data){
  else ctx.clearRect(0,0,w,h)
  const [[x,a],[y,b]]=limits(c)
  ctx.lineWidth=2;ctx.strokeStyle='#57e7db';ctx.setLineDash([8,6]);ctx.strokeRect(x*w,y*h,a*w,b*h);ctx.setLineDash([])
- if(!c.skeleton&&!easy.kind)return
+ if(!c.skeleton&&!easy.kind&&!browser.active)return
  data.landmarks.forEach((hand,i)=>{
   const pts=hand.map(p=>[(c.mirror?1-p.x:p.x)*w,(c.flip?1-p.y:p.y)*h])
   const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1])
@@ -352,7 +366,8 @@ function recognize(data){
  $('hands').textContent=data.landmarks.length+' / '+c.count
  const start=performance.now()
  // Unmirrored pixels are passed to MediaPipe, which assumes selfie input.
- const sides=sidesOf(data),selection=lock.select(sides,c,data.frame)
+ const sides=sidesOf(data,c.swap),selection=lock.select(sides,easy.sideCheck?{...c,hand:'Auto'}:c,data.frame)
+ if(browser.active){browser.frame(data,sides,selection);return}
  const {id,side}=selection,hand=data.landmarks[id]
  const g=describe(hand,video.videoWidth/video.videoHeight,{...c,hand:side},mapping.candidate)
  const summary=sides.map(s=>sideName(s.side)+' '+(s.score*100).toFixed(0)+'%').join('  ')||'手が見つかりません'

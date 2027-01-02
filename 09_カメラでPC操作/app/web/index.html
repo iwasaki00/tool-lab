@@ -2,12 +2,46 @@
 <html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Motion Control Lab</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="easy.css">
-<header><div class="brand"><b>∿</b> MOTION CONTROL LAB <small>v0.2.1</small></div><span id="link">接続待ち</span><button id="menu">メニュー</button><button id="panic" class="red">■　緊急停止　Ctrl + Alt + F11</button></header>
+<link rel="stylesheet" href="browser.css">
+<header><div class="brand"><b>∿</b> MOTION CONTROL LAB <small>v0.2.3</small></div><span id="link">接続待ち</span><button id="menu">メニュー</button><button id="panic" class="red">■　緊急停止　Ctrl + Alt + F11</button></header>
 <main>
 <div id="welcome">
-<div id="intro"><div><small>MOTION CONTROL LAB　 /　 はじめに</small><h1>手を動かして、<br>カーソルを動かそう。</h1><p>まずは片手をカメラに映します。<br>練習中は Windows のマウスは動きません。</p></div><div id="hero"></div></div>
-<div class="choices"><button data-easy="learn" class="primary">はじめて使う <small>11 ステップで練習　→</small></button><button data-easy="free">すぐに操作練習 <small>指先で円を追いかける</small></button><button data-easy="live">Windows を操作する <small>開始後に別途許可が必要です</small></button></div>
-<div class="more"><button data-easy="check">手の形を確認</button><button data-easy="range">自分の操作範囲を測る</button><button id="expert">詳細設定</button><button id="diagnose">DEBUG LAB</button></div></div>
+<div id="intro"><div><small>MOTION CONTROL LAB　 /　 はじめに</small><h1>手を動かして、<br>カーソルを動かそう。</h1><p>初回は「自分の手に合わせる」がおすすめです。<br>練習中は Windows のマウスは動きません。</p></div><div id="hero"></div></div>
+<div class="choices"><button data-easy="learn">はじめて使う <small>14 ステップで練習　→</small></button><button data-easy="free">すぐに操作練習 <small>指先で円を追いかける</small></button><button id="openBrowser" class="primary" disabled>Browser Control Lab <small>つかむ・離すを試す　→</small></button></div>
+<div class="more"><button data-lab="pCal">自分の手に合わせる</button><button data-lab="compare23">操作方式を比較する</button><button data-lab="diag">認識がうまくいかない場合</button></div><div class="more"><button data-easy="check">手の形を確認</button><button data-easy="range">操作範囲を測る</button><button id="expert">詳細設定</button><button id="diagnose">DEBUG LAB</button><button data-easy="live">Windows を操作する</button></div></div>
+<div id="browserLab" hidden>
+ <div class="bcTop"><b>Browser Control Lab</b><span>練習専用　／　Windows 入力禁止</span><button id="pCal">個人調整</button><button id="diag">診断</button><button id="compare23">比較試験</button><button id="replay">ログ再生</button><button id="bcShow">比較結果・ログ</button><button class="primary" id="bcGo">カメラ開始</button></div>
+ <div id="bcTabs"></div>
+ <div class="bcGrid">
+ <div class="bcPanel">
+ <div id="bcLens"></div><div id="bcReading">片手を映してください</div>
+ <div class="settingsPane"><div id="bcControls"></div><label>移動する手<select id="bcHand"><option value="Auto">自動 ・ 最初の手</option><option value="Right">右手固定</option><option value="Left">左手固定</option></select></label>
+ <div id="bcSettingsText"></div>
+ <details><summary>精密補助・感度・ピンチ・音・左右</summary><div id="bcTune"></div><div class="tools"><button id="bcFlip">映像を反転</button><button id="bcSwap">左右判定を交換</button><button id="bcReset">LAB初期化</button></div></details>
+ <div class="tools"><button id="baseline">従来設定</button><button id="undo23">変更前に戻す</button></div>
+<label>疲れやすさ<select id="fatigue"><option value="0">未評価</option><option value="1">1 楽</option><option>2</option><option>3</option><option>4</option><option value="5">5 疲れる</option></select></label>
+<label>操作しやすさ<select id="bcRate"><option value="0">未評価</option><option value="1">1 難しい</option><option>2</option><option>3</option><option>4</option><option value="5">5 簡単</option></select></label></div>
+ </div><div class="bcWork"><div id="bcTip"></div><div id="challenge" hidden>保持試験　<select id="bcTask"></select> <span id="taskHint"></span> <button id="endTask">終了</button></div>
+<section id="personal" hidden>
+<h2 id="pTitle"></h2><div id="pDiag">条件 <select id="pCondition"></select> 実施する形（自己申告） <select id="pGoal"><option value="">指定なし</option><option>PINCH</option><option>POINTING</option><option>OPEN PALM</option><option>FIST</option><option>RIGHT PINCH</option></select></div>
+<h3 id="pStep"></h3><button id="pMeasure" class="primary">測定開始</button> <button id="pRestart">最初から再測定</button> <button id="pData">測定結果 JSON</button> <button id="pBack">練習に戻る</button>
+<p id="pStatus"></p><pre id="pSummary"></pre>
+<div id="pProfiles"><input id="pName" maxlength="24"><button id="pSave">候補を新規保存</button> <select id="pList"></select>
+<div id="pValues"></div><button id="pApply">適用して練習</button> <button id="pRename">改名</button> <button id="pClone">複製</button> <button id="pDelete">削除</button> <button id="pOut">JSON 出力</button> <label>読み込み<input type="file" id="pIn" accept=".json"></label></div>
+<pre id="pResults"></pre></section>
+<section id="review" hidden>
+<b>ログ再生 LAB</b>　<input id="rFile" type="file" accept=".json"><button id="rBack">練習に戻る</button>
+<canvas id="rCanvas" width="800" height="360"></canvas>
+骨格（鏡像） ／ 白＝記録位置　緑＝保持開始　橙＝解除　青＝ピンチ距離
+<input type="range" min="0" max="0" id="rSeek">
+<button id="rPlay">再生</button><button id="rNext">1コマ</button><select id="rSpeed"><option>0.25</option><option>0.5</option><option selected>1</option><option>2</option></select>倍
+<button id="rFail">次の失敗</button><button id="rUpdate">左の設定で保持を再判定</button>
+<p id="rInfo">カメラ推論・DOM 操作は再実行しません。保持判定のみ比較します。</p></section>
+<div id="bcBox"><div id="surface"></div><div id="bcCursor" hidden></div></div><div id="bcSafety"><button id="bcInterrupt">推論停止を試す</button> カメラ停止・緊急停止は上部のボタンで試します。</div>
+ <div class="bcSignal"><strong id="bcState"></strong><progress id="bcGauge" max="1" value="0"></progress><span id="bcScore"></span></div><div id="bcNote"></div><div class="bcSignal"><span id="bcLast">前回の結果なし</span><button id="rSave">直前の操作ログを保存</button></div></div>
+ </div>
+</div>
+<dialog id="bcReport"><div class="row"><h2>方式別の比較</h2><button id="bcExport">JSON 保存</button><button id="bcHide">閉じる</button></div><div class="scroll"><table id="bcTable"></table></div><p>試行数が少ない条件は参考値です。直近の操作・判定履歴（UTC）</p><pre id="bcHistory"></pre></dialog>
 <div id="easy" hidden>
 <div id="lesson"><div id="sample"></div><div class="brief"><small id="stepNo"></small><h2 id="instruction"></h2><div id="criterion"></div></div><div id="progress"><label><input id="advance" type="checkbox"> 自動で進む</label><div><button id="back">戻る</button> <button id="forward">次へ →</button></div></div><select id="goal"></select></div>
 <div id="toolbar"><button class="primary" id="power">カメラ開始</button><select id="device" aria-label="カメラ"></select><select id="choose"><option value="Auto">手を自動選択</option><option value="Right">右手固定</option><option value="Left">左手固定</option></select><button id="relock">手を選び直す</button>

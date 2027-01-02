@@ -15,7 +15,7 @@ test('stable first hand, no replacement, explicit reset',()=>{
  assert.equal(l.lock,'Left')
 })
 test('mirror only changes the position',()=>{
- const fixture={handedness:[[{categoryName:'Left',score:.97}]]}
+ const fixture={handedness:[[{categoryName:'Right',score:.97}]]}
  for(const mirror of [true,false]){
   assert.equal(sidesOf(fixture)[0].side,'Right')
   assert.equal(mapPoint({x:.2,y:.5},{...defaults,mirror})[0]>.5,mirror)
